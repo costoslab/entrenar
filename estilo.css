@@ -32,3 +32,4 @@ nav a{min-height:58px;display:grid;place-items:center;color:var(--mut);text-deco
 .ctl{display:grid;grid-template-columns:1.25fr 1fr .8fr .9fr 1.3fr;gap:6px;margin-top:8px}.ctl button{padding:6px 2px;font-size:15px;background:#ffdc7d;color:#17130a}.ctl button[aria-pressed=true]{background:#17130a;color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 details{margin-top:10px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}ol{margin:0;padding-left:22px}li{margin-bottom:6px}
+.fila>.btn{justify-content:center}
