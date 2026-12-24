@@ -12,7 +12,7 @@ function limpiar(o){
  let rutinas=arr(o.rutinas).map(r=>({id:String(r.id),nombre:String(r.nombre),items:arr(r.items).map(String)}));
  if(!rutinas.length)rutinas=[{id:'a',nombre:'Día A',items:['face-pull']}];
  const sesiones=arr(o.sesiones).map(s=>({id:String(s.id),fecha:Number(s.fecha)||0,rutina:String(s.rutina),items:arr(s.items).map(i=>({id:String(i.id),nombre:String(i.nombre),sets:arr(i.sets).map(t=>({kg:num(t.kg),reps:num(t.reps)||0}))}))}));
- return{v:1,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0};
+ return{v:1,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0,copia:Number(o.copia)||0};
 }
 let S;try{S=limpiar(JSON.parse(localStorage.getItem(CL)))}catch{S=limpiar()}
 function guardar(){try{localStorage.setItem(CL,JSON.stringify(S))}catch{avisar('No se pudo guardar. Revisá el espacio del teléfono.')}}
@@ -38,7 +38,7 @@ function rutina(){const r=rut();return`<header><h1>Editar rutina</h1></header><s
  <section class="fila"><button class="crece" data-a="nuevarut">Nueva rutina</button><button class="crece" data-a="borrarut">Borrar esta</button></section><section><a class="btn pri ancho" style="justify-content:center" href="#hoy">Listo</a></section>`}
 function historial(){return`<header><h1>Historial</h1><p>${S.sesiones.length} ${S.sesiones.length===1?'entrenamiento':'entrenamientos'}</p></header>
  <section>${S.sesiones.slice(-60).reverse().map(s=>`<div class="ej"><div class="fila"><h3>${esc(new Date(s.fecha).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</h3><button data-a="borrases" data-e="${esc(s.id)}">Borrar</button></div><p class="mut">${esc(s.rutina)}</p>${s.items.map(i=>`<p><b>${esc(i.nombre)}:</b> ${esc(txt(i.sets))}</p>`).join('')}</div>`).join('')||'<p>Acá van a aparecer tus entrenamientos cuando toques Terminar.</p>'}</section>
- <section><h2>Copia de seguridad</h2><p>Los datos están solo en este teléfono. Guardá una copia cada tanto, por ejemplo en Drive.</p><div class="fila"><button class="crece pri" data-a="exportar">Exportar</button><button class="crece" data-a="importar">Importar</button></div><input type="file" id="arch" accept=".json,application/json" hidden></section>`}
+ <section><h2>Copia de seguridad</h2><p>Los datos están solo en este teléfono. Guardá una copia por semana.</p><p class="mut">${S.copia?'Última copia: '+new Date(S.copia).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'}):'Todavía no hiciste ninguna copia.'}</p><div class="lista"><button class="pri" data-a="drive"><b>Guardar en Google Drive</b>Se abre el menú Compartir: elegí Drive. Necesita internet.</button><button data-a="exportar"><b>Guardar en el teléfono</b>Queda en Descargas.</button><button data-a="importar"><b>Restaurar una copia</b>Elegí el archivo del teléfono o de Drive.</button></div><input type="file" id="arch" accept=".json,.txt,application/json,text/plain" hidden></section>`}
 let apagar=null;
 function pintar(){if(apagar){apagar();apagar=null}
  const h=location.hash.slice(1)||'hoy',V=$('vista');
@@ -59,6 +59,8 @@ function tic(){if(!S.fin)return;const q=Math.ceil((S.fin-Date.now())/1000),R=$('
  else if(q<-20)parar();else if(!R.classList.contains('fin')){R.classList.add('fin');$('seg').textContent='A la próxima';pitar()}}
 setInterval(tic,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tic();if(S.fin)despierta()}});
 // ---- acciones ----
+const nomCopia=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`entrenar-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+function copiado(m){S.copia=Date.now();guardar();pintar();avisar(m)}
 const A={
  mas15(){S.fin=Math.max(S.fin,Date.now())+15000;guardar();tic()},saltar:parar,
  hecha(b){const e=ej(b.dataset.e),s=series(e)[b.dataset.i];
@@ -75,7 +77,11 @@ const A={
  borrarut(){if(S.rutinas.length<2)return avisar('Tiene que quedar al menos una rutina.');if(!confirm('¿Borrar esta rutina? El historial se conserva.'))return;S.rutinas=S.rutinas.filter(r=>r.id!==S.actual);S.actual=S.rutinas[0].id;guardar();pintar()},
  borraej(b){if(!confirm('¿Borrar el ejercicio? El historial se conserva.'))return;const id=b.dataset.e;S.propios=S.propios.filter(e=>e.id!==id);S.rutinas.forEach(r=>r.items=r.items.filter(x=>x!==id));delete S.borr[id];guardar();pintar()},
  borrases(b){if(!confirm('¿Borrar este entrenamiento?'))return;S.sesiones=S.sesiones.filter(s=>s.id!==b.dataset.e);guardar();pintar()},
- exportar(){const d=new Date(),n=`entrenar-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);avisar('Copia guardada en Descargas.')},
+ exportar(){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),x=document.createElement('a');x.href=u;x.download=nomCopia()+'.json';x.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);copiado('Copia guardada en Descargas.')},
+ // Se comparte como .txt porque Chrome no permite compartir archivos .json
+ async drive(){const f=new File([JSON.stringify(S)],nomCopia()+'.txt',{type:'text/plain'});
+  if(!navigator.canShare?.({files:[f]}))return avisar('Este navegador no puede compartir archivos. Usá Guardar en el teléfono y subilo a Drive.');
+  try{await navigator.share({files:[f],title:f.name});copiado('Copia enviada. Fijate en Drive que haya quedado.')}catch(e){if(e.name!=='AbortError')avisar('No se pudo compartir. Usá Guardar en el teléfono.')}},
  importar(){$('arch').click()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
