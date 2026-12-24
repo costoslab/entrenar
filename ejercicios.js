@@ -25,4 +25,18 @@ const EJERCICIOS=[{
  {n:'Error: rebotar la barra en el pecho',d:'Le quita trabajo al músculo y es peligroso. Bajá en 2 segundos y hacé una micropausa.',fases:[.3,.45,.02,.6],hunde:5},
  {n:'Error: levantar la cola del banco',d:'Carga la espalda baja. Glúteos pegados al banco y pies firmes contra el piso.',cola:30},
  {n:'Error: hombros adelantados',d:'Los hombros se despegan del banco al subir. Mantené los omóplatos juntos y abajo toda la serie.',suelto:14}]
+},{
+ id:'sentadilla-goblet',nombre:'Sentadilla goblet',grupo:'Piernas: cuádriceps y glúteos',series:3,rmin:8,rmax:15,desc:90,rir:2,suma:'a una mancuerna más pesada',tipo:'sentadilla',
+ musculos:'Cuádriceps. Ayudan glúteo mayor, aductores y abdomen.',
+ armado:'Sostené una mancuerna o pesa rusa en vertical contra el pecho, con las dos manos, como una copa. Pies al ancho de hombros con las puntas un poco hacia afuera. Codos hacia abajo, cerca del cuerpo.',
+ seguridad:'Hacé la primera serie sin peso. Bajá solo hasta donde mantengas la espalda recta y los talones apoyados: la profundidad se gana de a poco.',
+ molestia:'Fijate que sigan la línea de los pies y bajá menos, sin peso. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',-38,.2],['Lado',0,.06],['Frente',-90,.1]],giro:[-90,20],fases:[.8,2.1,.5,1.3],
+ pasos:[['Preparate','Pecho erguido y mancuerna pegada al cuerpo. Tomá aire y contraé el abdomen.',0],['Bajá la cadera','Hacia atrás y abajo. Las rodillas siguen la línea de los pies.',.55],['Llegá al fondo','La cadera apenas por debajo de las rodillas, si tu movilidad lo permite. Talones apoyados.',1],['Subí','Empujá con toda la planta del pie. Exhalá al final del esfuerzo.',.45]],
+ modos:[
+ {n:'Técnica correcta',d:'Pecho erguido, talones apoyados y rodillas en línea con los pies.'},
+ {n:'Error: rodillas hacia adentro',d:'Se ve mejor de frente. Empujá las rodillas hacia afuera, en línea con la punta del pie.',rodilla:-10},
+ {n:'Error: dejar caer el pecho',d:'Carga la espalda baja. Mantené la mancuerna bien pegada al cuerpo.',pecho:62},
+ {n:'Error: bajar muy poco',d:'Trabaja menos el músculo. Usá menos peso y bajá todo lo que puedas sin perder la forma.',prof:.5},
+ {n:'Error: levantar los talones',d:'Perdés estabilidad. Repartí el peso en toda la planta del pie.',talon:17}]
 }];

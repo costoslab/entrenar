@@ -43,7 +43,7 @@ function historial(){return`<header><h1>Historial</h1><p>${S.sesiones.length} ${
 let apagar=null;
 function pintar(){if(apagar){apagar();apagar=null}
  const h=location.hash.slice(1)||'hoy',V=$('vista');
- if(h.startsWith('ver-')){const e=EJERCICIOS.find(x=>x.id===h.slice(4));if(e){V.innerHTML=`<header><h1>${e.nombre}</h1></header><div id="visor"></div><section><h2>Cómo se arma</h2><p>${e.armado}</p>${e.seguridad?`<p><b>Seguridad:</b> ${e.seguridad}</p>`:''}${e.molestia?`<p><b>Si te molesta el hombro:</b> ${e.molestia}</p>`:''}</section><section><h2>Qué trabaja</h2><p>${e.musculos}</p></section><section><h2>Cuánto</h2><p>${dosis(e)}. Cuando hacés ${e.rmax} cómodas en todas las series, subís ${e.suma||'el peso'}.</p></section>`;apagar=crearVisor($('visor'),e)}else V.innerHTML=lista()}
+ if(h.startsWith('ver-')){const e=EJERCICIOS.find(x=>x.id===h.slice(4));if(e){V.innerHTML=`<header><h1>${e.nombre}</h1></header><div id="visor"></div><section><h2>Cómo se arma</h2><p>${e.armado}</p>${e.seguridad?`<p><b>Seguridad:</b> ${e.seguridad}</p>`:''}${e.molestia?`<p><b>Si te molesta ${e.zona||'el hombro'}:</b> ${e.molestia}</p>`:''}</section><section><h2>Qué trabaja</h2><p>${e.musculos}</p></section><section><h2>Cuánto</h2><p>${dosis(e)}. Cuando hacés ${e.rmax} cómodas en todas las series, subís ${e.suma||'el peso'}.</p></section>`;apagar=crearVisor($('visor'),e)}else V.innerHTML=lista()}
  else V.innerHTML=({ejercicios:lista,rutina,historial}[h]||hoy)();
  const t=h==='historial'?h:h==='ejercicios'||h.startsWith('ver-')?'ejercicios':'hoy';
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
