@@ -1,0 +1,91 @@
+'use strict';
+const $=i=>document.getElementById(i),CL='entrenar-v1';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=x=>{const n=parseFloat(String(x??'').replace(',','.'));return Number.isFinite(n)&&n>=0?n:null};
+const ver=n=>String(n).replace('.',','),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ent=(x,a,b,d)=>{const n=Math.round(num(x)??d);return Math.min(b,Math.max(a,n))};
+const arr=x=>Array.isArray(x)?x:[];
+// ---- datos (quedan solo en este teléfono) ----
+function limpiar(o){
+ o=o&&typeof o==='object'?o:{};
+ const propios=arr(o.propios).map(e=>({id:String(e.id),nombre:String(e.nombre),grupo:'Sin animación',series:ent(e.series,1,10,3),rmin:ent(e.rmin,1,100,8),rmax:ent(e.rmax,1,100,12),desc:ent(e.desc,0,600,60)}));
+ let rutinas=arr(o.rutinas).map(r=>({id:String(r.id),nombre:String(r.nombre),items:arr(r.items).map(String)}));
+ if(!rutinas.length)rutinas=[{id:'a',nombre:'Día A',items:['face-pull']}];
+ const sesiones=arr(o.sesiones).map(s=>({id:String(s.id),fecha:Number(s.fecha)||0,rutina:String(s.rutina),items:arr(s.items).map(i=>({id:String(i.id),nombre:String(i.nombre),sets:arr(i.sets).map(t=>({kg:num(t.kg),reps:num(t.reps)||0}))}))}));
+ return{v:1,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0};
+}
+let S;try{S=limpiar(JSON.parse(localStorage.getItem(CL)))}catch{S=limpiar()}
+function guardar(){try{localStorage.setItem(CL,JSON.stringify(S))}catch{avisar('No se pudo guardar. Revisá el espacio del teléfono.')}}
+const todos=()=>[...EJERCICIOS,...S.propios],ej=id=>todos().find(e=>e.id===id),rut=()=>S.rutinas.find(r=>r.id===S.actual);
+const ultima=id=>{for(let i=S.sesiones.length-1;i>=0;i--){const x=S.sesiones[i].items.find(t=>t.id===id);if(x)return x}};
+const txt=s=>s.map(t=>(t.kg?ver(t.kg)+' kg':'sin peso')+' × '+t.reps).join(', ');
+const subir=(e,u)=>u&&u.sets.length>=e.series&&u.sets.every(t=>t.reps>=e.rmax);
+function series(e){if(!Array.isArray(S.borr[e.id])){const u=ultima(e.id);S.borr[e.id]=Array.from({length:e.series},(_,i)=>({kg:u?.sets[Math.min(i,u.sets.length-1)]?.kg??'',reps:'',ok:false}))}return S.borr[e.id]}
+const dosis=e=>`${e.series} × ${e.rmin} a ${e.rmax} reps, descanso ${e.desc} s`+(e.rir!=null?`, RIR ${e.rir}`:'');
+// ---- pantallas ----
+function hoy(){const r=rut(),L=r.items.map(ej).filter(Boolean);
+ return`<header><h1>${esc(r.nombre)}</h1><p>${new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}</p></header>
+ <section><div class="fila"><select class="crece" id="selrut" aria-label="Rutina">${S.rutinas.map(x=>`<option value="${esc(x.id)}" ${x.id===r.id?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select><a class="btn" href="#rutina">Editar</a></div></section>
+ <section>${L.map(e=>{const u=ultima(e.id);return`<div class="ej"><div class="fila"><h3>${esc(e.nombre)}</h3>${e.modos?`<a class="btn" href="#ver-${esc(e.id)}">Ver técnica</a>`:''}</div><p class="mut">${dosis(e)}</p>${u?`<p>Última vez: ${esc(txt(u.sets))}</p>`:''}${subir(e,u)?'<p class="ok">Completaste el máximo de reps en todas las series. Hoy subí el peso.</p>':''}
+ <div class="set cab"><span></span><span>Peso (kg)</span><span>Reps</span><span></span></div>${series(e).map((s,i)=>`<div class="set"><b>${i+1}</b><input inputmode="decimal" data-c="kg" data-e="${esc(e.id)}" data-i="${i}" value="${esc(ver(s.kg??''))}" aria-label="Peso serie ${i+1}"><input inputmode="numeric" data-c="reps" data-e="${esc(e.id)}" data-i="${i}" value="${esc(s.reps)}" placeholder="${e.rmax}" aria-label="Repeticiones serie ${i+1}"><button data-a="hecha" data-e="${esc(e.id)}" data-i="${i}" aria-pressed="${!!s.ok}">Hecha</button></div>`).join('')}</div>`}).join('')||'<p>Esta rutina está vacía. Tocá Editar para sumar ejercicios.</p>'}</section>
+ ${L.length?'<section><button class="pri ancho" data-a="terminar">Terminar entrenamiento</button></section>':''}`}
+function lista(){return`<header><h1>Ejercicios</h1></header><section><h2>Con animación</h2><div class="lista">${EJERCICIOS.map(e=>`<a class="btn" href="#ver-${e.id}"><b>${e.nombre}</b>${e.grupo}</a>`).join('')}</div></section>
+ <section><h2>Tuyos, sin animación</h2>${S.propios.map(e=>`<div class="ej"><div class="fila"><div><b>${esc(e.nombre)}</b><br><span class="mut">${dosis(e)}</span></div><button data-a="borraej" data-e="${esc(e.id)}">Borrar</button></div></div>`).join('')||'<p class="mut">Cargá acá el resto de lo que hacés, para llevar el registro aunque todavía no tenga animación.</p>'}</section>
+ <section><h2>Agregar ejercicio</h2><form id="fej"><label>Nombre<input id="f-n" required maxlength="50"></label><div class="trio"><label>Series<input id="f-s" inputmode="numeric" value="3"></label><label>Reps mín.<input id="f-a" inputmode="numeric" value="8"></label><label>Reps máx.<input id="f-b" inputmode="numeric" value="12"></label><label>Desc. (s)<input id="f-d" inputmode="numeric" value="60"></label></div><button class="pri ancho">Agregar a mi lista y a ${esc(rut().nombre)}</button></form></section>`}
+function rutina(){const r=rut();return`<header><h1>Editar rutina</h1></header><section><label>Nombre<input id="rn" maxlength="40" value="${esc(r.nombre)}"></label>
+ ${r.items.map((id,i)=>{const e=ej(id);return e?`<div class="ej"><div class="fila"><b class="crece">${esc(e.nombre)}</b><button data-a="sube" data-i="${i}" ${i?'':'disabled'}>Subir</button><button data-a="saca" data-i="${i}">Sacar</button></div></div>`:''}).join('')}</section>
+ <section><h2>Sumar a esta rutina</h2><div class="lista">${todos().filter(e=>!r.items.includes(e.id)).map(e=>`<button data-a="suma" data-e="${esc(e.id)}"><b>${esc(e.nombre)}</b>${esc(e.grupo)}</button>`).join('')||'<p class="mut">Ya están todos. Podés crear más en Ejercicios.</p>'}</div></section>
+ <section class="fila"><button class="crece" data-a="nuevarut">Nueva rutina</button><button class="crece" data-a="borrarut">Borrar esta</button></section><section><a class="btn pri ancho" style="justify-content:center" href="#hoy">Listo</a></section>`}
+function historial(){return`<header><h1>Historial</h1><p>${S.sesiones.length} ${S.sesiones.length===1?'entrenamiento':'entrenamientos'}</p></header>
+ <section>${S.sesiones.slice(-60).reverse().map(s=>`<div class="ej"><div class="fila"><h3>${esc(new Date(s.fecha).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</h3><button data-a="borrases" data-e="${esc(s.id)}">Borrar</button></div><p class="mut">${esc(s.rutina)}</p>${s.items.map(i=>`<p><b>${esc(i.nombre)}:</b> ${esc(txt(i.sets))}</p>`).join('')}</div>`).join('')||'<p>Acá van a aparecer tus entrenamientos cuando toques Terminar.</p>'}</section>
+ <section><h2>Copia de seguridad</h2><p>Los datos están solo en este teléfono. Guardá una copia cada tanto, por ejemplo en Drive.</p><div class="fila"><button class="crece pri" data-a="exportar">Exportar</button><button class="crece" data-a="importar">Importar</button></div><input type="file" id="arch" accept=".json,application/json" hidden></section>`}
+let apagar=null;
+function pintar(){if(apagar){apagar();apagar=null}
+ const h=location.hash.slice(1)||'hoy',V=$('vista');
+ if(h.startsWith('ver-')){const e=EJERCICIOS.find(x=>x.id===h.slice(4));if(e){V.innerHTML=`<header><h1>${e.nombre}</h1></header><div id="visor"></div><section><h2>Cómo se arma</h2><p>${e.armado}</p></section><section><h2>Qué trabaja</h2><p>${e.musculos}</p></section><section><h2>Cuánto</h2><p>${dosis(e)}. Cuando hacés ${e.rmax} cómodas en todas las series, subís el peso.</p></section>`;apagar=crearVisor($('visor'),e)}else V.innerHTML=lista()}
+ else V.innerHTML=({ejercicios:lista,rutina,historial}[h]||hoy)();
+ const t=h==='historial'?h:h==='ejercicios'||h.startsWith('ver-')?'ejercicios':'hoy';
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{pintar();scrollTo(0,0)});
+let tav;function avisar(m,b){const a=$('aviso');a.textContent=m;if(b){const x=document.createElement('button');x.textContent=b[0];x.onclick=b[1];a.append(x)}a.hidden=false;clearTimeout(tav);if(!b)tav=setTimeout(()=>a.hidden=true,3500)}
+// ---- descanso ----
+let audio,candado;
+async function despierta(){try{candado??=await navigator.wakeLock?.request('screen');candado?.addEventListener('release',()=>candado=null)}catch{}}
+function descansar(s){if(!s)return;S.fin=Date.now()+s*1000;guardar();$('reloj').classList.remove('fin');try{audio??=new AudioContext();audio.resume()}catch{}despierta();tic()}
+function parar(){S.fin=0;guardar();$('reloj').hidden=true;$('reloj').classList.remove('fin');candado?.release().catch(()=>{})}
+function pitar(){try{navigator.vibrate?.([300,150,300,150,500])}catch{}if(audio)[0,.3,.6].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+d;o.frequency.value=880;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.22)})}
+function tic(){if(!S.fin)return;const q=Math.ceil((S.fin-Date.now())/1000),R=$('reloj');R.hidden=false;
+ if(q>0){R.classList.remove('fin');$('seg').textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0')}
+ else if(q<-20)parar();else if(!R.classList.contains('fin')){R.classList.add('fin');$('seg').textContent='A la próxima';pitar()}}
+setInterval(tic,250);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tic();if(S.fin)despierta()}});
+// ---- acciones ----
+const A={
+ mas15(){S.fin=Math.max(S.fin,Date.now())+15000;guardar();tic()},saltar:parar,
+ hecha(b){const e=ej(b.dataset.e),s=series(e)[b.dataset.i];
+  if(!s.ok&&!num(s.reps)){avisar('Anotá cuántas repeticiones hiciste.');b.previousElementSibling.focus();return}
+  s.ok=!s.ok;b.setAttribute('aria-pressed',s.ok);const n=series(e)[+b.dataset.i+1];
+  if(s.ok){if(n&&!n.ok&&(n.kg===''||n.kg==null)&&s.kg!==''){n.kg=s.kg;const i=document.querySelector(`[data-c=kg][data-e="${CSS.escape(e.id)}"][data-i="${+b.dataset.i+1}"]`);if(i)i.value=ver(s.kg)}descansar(e.desc)}guardar()},
+ terminar(){const r=rut(),L=r.items.map(ej).filter(Boolean),items=L.map(e=>({id:e.id,nombre:e.nombre,sets:series(e).filter(s=>s.ok).map(s=>({kg:num(s.kg),reps:num(s.reps)||0}))})).filter(i=>i.sets.length);
+  if(!items.length)return avisar('Marcá al menos una serie como hecha.');
+  const f=L.reduce((a,e)=>a+series(e).filter(s=>!s.ok).length,0);if(f&&!confirm(`Quedan ${f} series sin marcar. ¿Terminar igual?`))return;
+  S.sesiones.push({id:uid(),fecha:Date.now(),rutina:r.nombre,items});L.forEach(e=>delete S.borr[e.id]);parar();navigator.storage?.persist?.();location.hash='historial';avisar('Entrenamiento guardado.')},
+ suma(b){rut().items.push(b.dataset.e);guardar();pintar()},saca(b){rut().items.splice(b.dataset.i,1);guardar();pintar()},
+ sube(b){const t=rut().items,i=+b.dataset.i;[t[i-1],t[i]]=[t[i],t[i-1]];guardar();pintar()},
+ nuevarut(){const r={id:uid(),nombre:'Día '+String.fromCharCode(65+S.rutinas.length%26),items:[]};S.rutinas.push(r);S.actual=r.id;guardar();pintar()},
+ borrarut(){if(S.rutinas.length<2)return avisar('Tiene que quedar al menos una rutina.');if(!confirm('¿Borrar esta rutina? El historial se conserva.'))return;S.rutinas=S.rutinas.filter(r=>r.id!==S.actual);S.actual=S.rutinas[0].id;guardar();pintar()},
+ borraej(b){if(!confirm('¿Borrar el ejercicio? El historial se conserva.'))return;const id=b.dataset.e;S.propios=S.propios.filter(e=>e.id!==id);S.rutinas.forEach(r=>r.items=r.items.filter(x=>x!==id));delete S.borr[id];guardar();pintar()},
+ borrases(b){if(!confirm('¿Borrar este entrenamiento?'))return;S.sesiones=S.sesiones.filter(s=>s.id!==b.dataset.e);guardar();pintar()},
+ exportar(){const d=new Date(),n=`entrenar-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),9e3);avisar('Copia guardada en Descargas.')},
+ importar(){$('arch').click()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c){const s=series(ej(t.dataset.e))[t.dataset.i];s[t.dataset.c]=t.value.replace(',','.');guardar()}else if(t.id==='rn'){rut().nombre=t.value.trim()||'Rutina';guardar()}});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='selrut'){S.actual=t.value;guardar();pintar()}
+ if(t.id==='arch'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(!Array.isArray(o.sesiones)||!Array.isArray(o.rutinas))throw 0;if(confirm(`La copia tiene ${o.sesiones.length} entrenamientos y reemplaza todo lo que hay ahora. ¿Seguir?`)){S=limpiar(o);S.fin=0;guardar();pintar();avisar('Copia restaurada.')}}catch{avisar('Ese archivo no es una copia válida.')}t.value=''}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='fej')return;const n=$('f-n').value.trim();if(!n)return;const a=ent($('f-a').value,1,100,8),x={id:uid(),nombre:n,grupo:'Sin animación',series:ent($('f-s').value,1,10,3),rmin:a,rmax:Math.max(a,ent($('f-b').value,1,100,12)),desc:ent($('f-d').value,0,600,60)};S.propios.push(x);rut().items.push(x.id);guardar();pintar();avisar(n+' agregado.')});
+pintar();tic();
+// ---- uso sin conexión y actualizaciones ----
+if('serviceWorker'in navigator){const habia=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(r=>{const w=()=>r.waiting&&habia&&avisar('Hay una versión nueva.',['Actualizar',()=>r.waiting.postMessage('ya')]);w();r.addEventListener('updatefound',()=>r.installing?.addEventListener('statechange',w))}).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>habia&&location.reload())}
