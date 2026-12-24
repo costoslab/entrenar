@@ -11,4 +11,18 @@ const EJERCICIOS=[{
  {n:'Error: usar el impulso del cuerpo',d:'El tronco se tira hacia atrás. Bajá el peso y anclá los pies.',lean:.36,u:[[.45,.05,.9],[-.25,.05,.97]],f:[[.78,.3,-.55],[.25,.72,-.65]]},
  {n:'Error: codos hacia abajo',d:'Se vuelve un remo. Subí los codos hasta la altura del hombro.',guia:'mal',u:[[.5,-.6,.5],[-.35,-.85,.4]],f:[[.85,.5,-.2],[.6,.78,-.1]]},
  {n:'Error: no rotar al final',d:'Las manos quedan adelante del cuello. Al final, rotá los hombros hacia atrás.',u:[[.45,.02,.9],[-.15,.02,.98]],f:[[.8,.05,-.6],[.76,-.08,-.62]]}]
+},{
+ id:'press-plano-barra',nombre:'Press plano con barra',grupo:'Pecho',series:3,rmin:8,rmax:12,desc:90,rir:2,suma:'2,5 kg',tipo:'banco',
+ musculos:'Pectoral mayor. Ayudan el deltoides anterior y el tríceps.',
+ armado:'Acostate con los ojos debajo de la barra y los pies firmes en el piso. Agarrala un poco más ancho que los hombros, con el pulgar rodeándola: abajo, los antebrazos tienen que quedar verticales. Juntá los omóplatos y llevalos hacia abajo, con un arco natural en la espalda baja.',
+ seguridad:'Usá topes de seguridad regulados a la altura del pecho o pedí que alguien te cuide. No llegues al fallo si estás solo.',
+ molestia:'Probá con mancuernas o con un agarre algo más cerrado y menos peso. Si el dolor sigue, pará y consultá.',
+ vistas:[['3/4',-32,.6],['Lado',0,.13],['Arriba',0,1.38]],giro:[-60,60],fases:[.8,2.2,.6,1.3],
+ pasos:[['Barra arriba','Codos extendidos y barra sobre los hombros. Omóplatos juntos y abajo. Inspirá.',0],['Bajá controlado','Llevá la barra a la parte media-baja del pecho, con los codos entre 45 y 60 grados del cuerpo.',.55],['Pausa de medio segundo','La barra toca el pecho sin rebotar. Antebrazos verticales.',1],['Empujá','Hacia arriba y un poco hacia atrás, sin trabar los codos de golpe. Exhalá.',.45]],
+ modos:[
+ {n:'Técnica correcta',d:'Codos en diagonal, glúteos apoyados y pausa abajo.'},
+ {n:'Error: codos a 90 grados',d:'Carga mucho el hombro. Meté los codos hasta que apunten en diagonal hacia abajo.',codos:88},
+ {n:'Error: rebotar la barra en el pecho',d:'Le quita trabajo al músculo y es peligroso. Bajá en 2 segundos y hacé una micropausa.',fases:[.3,.45,.02,.6],hunde:5},
+ {n:'Error: levantar la cola del banco',d:'Carga la espalda baja. Glúteos pegados al banco y pies firmes contra el piso.',cola:30},
+ {n:'Error: hombros adelantados',d:'Los hombros se despegan del banco al subir. Mantené los omóplatos juntos y abajo toda la serie.',suelto:14}]
 }];

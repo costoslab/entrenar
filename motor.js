@@ -1,16 +1,20 @@
 // Dibuja y anima la figura de un ejercicio dentro de "caja". Devuelve una función para apagarla.
 function crearVisor(caja,E0){
 const INK='#17130a',SK='#f7e3cf',STEPS=E0.pasos,M=E0.modos,UP0=E0.u0,FO0=E0.f0,q=s=>caja.querySelector(s),qa=s=>caja.querySelectorAll(s);
-let mode=0,yaw=45,goal=45,T=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,fix=playing?-1:2,last=0,vivo=true,dx=null;
-caja.innerHTML=`<div class="escena"><svg class="fig" viewBox="-215 -165 430 475" role="img" aria-label="Figura haciendo el ejercicio"></svg><p class="cap"></p><div class="ctl"><button data-p>Pausar</button><button data-s aria-pressed="false">Lento</button><button data-v="45">3/4</button><button data-v="0">Lado</button><button data-v="90">Espalda</button></div></div><section><h2>Comparar con los errores</h2><div class="lista modos">${M.map(m=>`<button><b>${m.n}</b>${m.d}</button>`).join('')}</div></section><section><h2>Paso a paso</h2><div class="lista pasos">${STEPS.map((x,i)=>`<button><b>${i+1}. ${x[0]}</b>${x[1]}</button>`).join('')}</div></section>`;
+const VS=E0.vistas||[['3/4',45,0],['Lado',0,0],['Espalda',90,0]],[YA,YB]=E0.giro||[0,90];
+let mode=0,vi=0,yaw=VS[0][1],goal=yaw,pit=VS[0][2],gp=pit,T=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=false,fix=playing?-1:2,last=0,vivo=true,dx=null;
+caja.innerHTML=`<div class="escena"><svg class="fig" viewBox="-215 -165 430 475" role="img" aria-label="Figura haciendo el ejercicio"></svg><p class="cap"></p><div class="ctl"><button data-p>Pausar</button><button data-s aria-pressed="false">Lento</button>${VS.map((v,i)=>`<button data-v="${i}">${v[0]}</button>`).join('')}</div></div><section><h2>Comparar con los errores</h2><div class="lista modos">${M.map(m=>`<button><b>${m.n}</b>${m.d}</button>`).join('')}</div></section><section><h2>Paso a paso</h2><div class="lista pasos">${STEPS.map((x,i)=>`<button><b>${i+1}. ${x[0]}</b>${x[1]}</button>`).join('')}</div></section>`;
 const fig=q('.fig'),cap=q('.cap');
 const mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),nrm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)},ez=k=>k*k*(3-2*k);
 const dir=(a,ks,t)=>nrm(t<.5?mix(a,ks[0],t*2):mix(ks[0],ks[1],t*2-1));
 const add=(p,d,l)=>p.map((v,i)=>v+d[i]*l);
-function phase(){ // 0.9 inicio, 1.5 tirón, 1.1 pausa, 2.6 vuelta
- let s=T%6.1;if(s<.9)return[0,0];s-=.9;if(s<1.5)return[ez(s/1.5),1];s-=1.5;if(s<1.1)return[1,2];s-=1.1;return[1-ez(s/2.6),3]}
-function draw(){
- let[t,st]=phase();if(fix>=0){st=fix;t=STEPS[fix][2]}
+const FS=()=>M[mode].fases||E0.fases||[.9,1.5,1.1,2.6];
+function phase(){ // quieto, ida, pausa, vuelta
+ const f=FS();let x=T%(f[0]+f[1]+f[2]+f[3]);if(x<f[0])return[0,0];x-=f[0];if(x<f[1])return[ez(x/f[1]),1];x-=f[1];if(x<f[2])return[1,2];x-=f[2];return[1-ez(x/f[3]),3]}
+function textos(st){const m=M[mode],key=mode+'/'+st;if(cap.dataset.k!==key){cap.dataset.k=key;cap.innerHTML=mode?`<b>${m.n}</b>${m.d}`:`<b>${st+1}. ${STEPS[st][0]}</b>${STEPS[st][1]}`;qa('.pasos button').forEach((b,i)=>b.setAttribute('aria-pressed',!mode&&i===st))}}
+const cruz=()=>mode?'<g transform="translate(-180 -130)" stroke="#b8152f" stroke-width="10" stroke-linecap="round"><path d="M-14-14 14 14M14-14-14 14"/></g>':'';
+const draw=()=>{let[t,st]=phase();if(fix>=0){st=fix;t=STEPS[fix][2]}(E0.tipo==='banco'?dibBanco:dibParado)(t,st);textos(st)};
+function dibParado(t){
  const m=M[mode],a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),off=95*c;
  const P=p=>[p[0]*c+p[2]*s-off,-p[1]+(p[2]*c-p[0]*s)*.12,p[2]*c-p[0]*s];
  const L=(m.lean||0)*t,hy=-118,ln=p=>{const y=p[1]-hy,x=p[0];return[x*Math.cos(L)-y*Math.sin(L),hy+x*Math.sin(L)+y*Math.cos(L),p[2]]};
@@ -56,17 +60,69 @@ function draw(){
  const g=t>.3&&!m.lean?`<path d="M${f(x0-105)} ${f(lvY)}H${f(x0+105)}" stroke="${m.guia==='mal'?'#b8152f':INK}" stroke-width="2" stroke-dasharray="6 6" opacity="${f((t-.3)/.7)}"/>`:'';
  const v=m.lean?`<path d="M${f(P([0,hy,0])[0])} ${f(P([0,hy,0])[1])}V-90" stroke="#b8152f" stroke-width="2.5" stroke-dasharray="6 6"/>`:'';
  fig.innerHTML=`<path d="M-215 ${f(fl[1]+6)}H215V310H-215Z" fill="#dc9c14"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">${it.map(x=>x[1]).join('')}${g}${v}</g>`+(mode?`<g transform="translate(-180 -130)" stroke="#b8152f" stroke-width="10" stroke-linecap="round"><path d="M-14-14 14 14M14-14-14 14"/></g>`:'');
- const key=mode+'/'+st;if(cap.dataset.k!==key){cap.dataset.k=key;cap.innerHTML=mode?`<b>${m.n}</b>${m.d}`:`<b>${st+1}. ${STEPS[st][0]}</b>${STEPS[st][1]}`;qa('.pasos button').forEach((b,i)=>b.setAttribute('aria-pressed',!mode&&i===st))}
 }
-function ui(){q('[data-p]').textContent=playing?'Pausar':'Seguir';q('[data-s]').setAttribute('aria-pressed',slow);qa('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===goal));qa('.modos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));draw()}
+// envolvente convexa de puntos en pantalla
+function casco(p){p=[...p].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const h=q=>{const o=[];for(const c of q){while(o.length>1){const a=o[o.length-2],b=o[o.length-1];if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<=0)o.pop();else break}o.push(c)}o.pop();return o};return[...h(p),...h(p.reverse())]}
+// Acostado boca arriba: x va de la cabeza (-) a los pies (+), y es altura, z es ancho.
+function dibBanco(t){
+ const m=M[mode],a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cp=Math.cos(pit),sp=Math.sin(pit),BR='#6b5a2a';
+ const P=([x,y,z])=>{x-=70;y-=20;const d=z*c-x*s;return[x*c+z*s,-y*cp+d*sp,d*cp+y*sp]};
+ const f=n=>n.toFixed(1),path=(ps,k)=>'M'+ps.map(p=>f(p[0])+' '+f(p[1])).join('L')+(k?'Z':''),it=[],put=(d,h)=>it.push([d,h]);
+ const seg=(A,B,w,col,k=0,bor=1)=>{const p=P(A),q=P(B),d=path([p,q]);put((p[2]+q[2])/2+k,(bor?`<path d="${d}" stroke="${INK}" stroke-width="${w+4}"/>`:'')+`<path d="${d}" stroke="${col}" stroke-width="${w}"/>`)};
+ const pol=(ps,col,o=1)=>`<path d="${path(casco(ps),1)}" fill="${col}" fill-opacity="${o}" stroke="${INK}" stroke-width="3"/>`;
+ const caja=(x0,x1,y0,y1,z)=>[x0,x1].flatMap(x=>[y0,y1].flatMap(y=>[-z,z].map(w=>P([x,y,w]))));
+ const G=-92,U=52,F=48,ang=(m.codos||52)*Math.PI/180,cola=(m.cola||0)*Math.min(1,t*1.6);
+ // fondo: piso, soporte y banco
+ let fondo=`<path d="${path([[-85,G,-95],[232,G,-95],[232,G,95],[-85,G,95]].map(P),1)}" fill="#dc9c14"/>`;
+ const fl=(A,B,w)=>fondo+=`<path d="${path([P(A),P(B)])}" stroke="${BR}" stroke-width="${w}"/>`;
+ for(const z of[-1,1]){fl([-58,G,78*z],[-58,92,78*z],8);fl([-58,86,78*z],[-46,86,78*z],7)}fl([-58,G,-78],[-58,G,78],8);
+ fl([112,G,-34],[112,G,34],9);fl([112,G,0],[112,-12,0],10);fl([-40,G,0],[-40,-12,0],10);
+ fondo+=pol(caja(-66,138,-15,-3,23),'#5b4b86');
+ // tronco
+ const an=[[-6,20,13,14],[14,31,17,14],[50,27,17,14],[88,22,14,18+cola*.55],[124,25,16,14+cola]];
+ const aro=([x,w,d,y])=>Array.from({length:14},(_,i)=>P([x,y+d*Math.sin(i*Math.PI/7),w*Math.cos(i*Math.PI/7)]));
+ let tr=pol(an.slice(3).flatMap(aro),'#2a4b9b')+pol(an.slice(0,4).flatMap(aro),'#fff');
+ const op=(.35+.65*t)*(mode?.6:1),Y=(x,z)=>{const i=x<14?0:1,A=an[i],B=an[i+1],k=(x-A[0])/(B[0]-A[0]),w=A[1]+(B[1]-A[1])*k,d=A[2]+(B[2]-A[2])*k;return 14+d*Math.sqrt(Math.max(0,1-(z/w)**2))};
+ if(pit>.05)for(const z of[-1,1])tr+=`<path d="${path([[6,3],[7,15],[13,26],[28,27],[42,20],[48,10],[47,3]].map(([x,w])=>P([x,Y(x,w),w*z])),1)}" fill="#d4213d" fill-opacity="${f(op)}" stroke="#d4213d" stroke-width="1.5"/>`;
+ put(P([50,14,0])[2],tr);
+ // barra y brazos (codo por geometría: la barra manda)
+ const sh=[0,18+(m.suelto||0)*(1-t),27],hor=42.5,cb=[hor*Math.cos(ang),-30,hor*Math.sin(ang)],zg=27+cb[2],yb=36-(m.hunde||0);
+ const alto=18+(m.suelto||0)+Math.sqrt(99*99-cb[2]**2-25),bar=[5+(cb[0]-5)*t,alto+(yb-alto)*t,0],E=[],S=[],H=[];
+ for(const z of[1,-1]){const h=[bar[0],bar[1],zg],v=h.map((q,i)=>q-sh[i]),D=Math.min(U+F-.2,Math.hypot(...v)),n=nrm(v),k=(U*U-F*F+D*D)/(2*D),R=Math.sqrt(Math.max(0,U*U-k*k)),pj=cb.reduce((o,q,i)=>o+q*n[i],0),pe=nrm(cb.map((q,i)=>q-n[i]*pj));
+  const e=sh.map((q,i)=>q+n[i]*k+pe[i]*R);for(const[o,p]of[[S,sh],[E,e],[H,h]])o.push([p[0],p[1],p[2]*z])}
+ [0,1].forEach(i=>{const z=i?-1:1;seg(S[i],E[i],18,SK,3);seg(E[i],H[i],14,SK,4);
+  const A=mix(S[i],E[i],.04),B=mix(S[i],E[i],.3),C=mix(S[i],E[i],.45),D=mix(S[i],E[i],.9),dp=(P(S[i])[2]+P(E[i])[2])/2+3.5;
+  put(dp,`<path d="${path([P(A),P(B)])}" stroke="#d4213d" stroke-width="16" opacity="${f(op*.8)}"/><path d="${path([P(C),P(D)])}" stroke="#d4213d" stroke-width="7" opacity="${f(op*.6)}"/>`);
+  const g=P(H[i]);put(g[2]+6,`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="9" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`);
+  // discos: el que tapa la vista se ve translúcido
+  const di=w=>Array.from({length:20},(_,k)=>P([bar[0]+31*Math.cos(k*Math.PI/10),bar[1]+31*Math.sin(k*Math.PI/10),w*z]));
+  const pc=P([bar[0],bar[1],104*z]);put(pc[2]+(z*c>0?60:-60),pol([...di(100),...di(109)],INK,z*c*cp>.6?.18:.92))
+ });
+ seg([bar[0],bar[1],-128],[bar[0],bar[1],128],5,'#fff',5);
+ // piernas
+ for(const z of[1,-1]){const h=[124,13+cola,13*z],k=[196,10+cola*.4,30*z],w=[190,-78,34*z];seg(k,w,17,SK);seg(h,k,26,'#2a4b9b',1);seg([186,-84,34*z],[212,-85,39*z],12,'#fff',1)}
+ // cabeza
+ seg([-2,14,0],[-18,15,0],17,SK,-1);
+ {const h=P([-38,19,0]),r=P([-44,12,0]);let x=`<circle cx="${f(r[0])}" cy="${f(r[1])}" r="23" fill="#4a3a2c" stroke="${INK}" stroke-width="3"/>`;const n=P([-37,43,0]);
+  x+=`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="21" fill="${SK}"/><circle cx="${f(n[0])}" cy="${f(n[1])}" r="4.5" fill="${SK}" stroke="${INK}" stroke-width="2"/>`;
+  for(const z of[1,-1]){const o=P([-44,38,8*z]),e=P([-38,15,22*z]);if(sp>.25)x+=`<circle cx="${f(o[0])}" cy="${f(o[1])}" r="2.4" fill="${INK}"/>`;if(e[2]>h[2]-6)x+=`<ellipse cx="${f(e[0])}" cy="${f(e[1])}" rx="6" ry="5" fill="${SK}" stroke="${INK}" stroke-width="2"/>`}
+  put(h[2]+1,x)}
+ it.sort((x,y)=>x[0]-y[0]);
+ // guía del ángulo del codo, al bajar
+ let g='';if(t>.45&&(!mode||m.codos)){const i=c-s>0||s<0?0:1,z=i?-1:1,col=m.codos?'#b8152f':INK,o=S[i],R=74,pt=k=>P([o[0]+R*Math.cos(k),34,o[2]*1+z*R*Math.sin(k)]);
+  const arc=Array.from({length:9},(_,k)=>pt(ang*k/8)),l=P([o[0]+(R+20)*Math.cos(ang*.5),34,o[2]+z*(R+20)*Math.sin(ang*.5)]);
+  g=`<g opacity="${f(Math.min(1,(t-.45)*3))}"><path d="${path([P([o[0],34,o[2]]),...arc,P([o[0],34,o[2]])])}" stroke="${col}" stroke-width="2.5" stroke-dasharray="5 6"/>${sp>.4?`<text x="${f(l[0])}" y="${f(l[1]+6)}" text-anchor="middle" fill="${col}" stroke="#f4b92f" stroke-width="5" paint-order="stroke" font-size="18" font-weight="600" font-family="Barlow,sans-serif">${m.codos?'90°':'45 a 60°'}</text>`:''}</g>`}
+ fig.innerHTML=`<g transform="translate(0 78) scale(1.22)" fill="none" stroke-linecap="round" stroke-linejoin="round">${fondo}${it.map(x=>x[1]).join('')}${g}</g>`+cruz();
+}
+function ui(){q('[data-p]').textContent=playing?'Pausar':'Seguir';q('[data-s]').setAttribute('aria-pressed',slow);qa('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===vi));qa('.modos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));draw()}
 const up=()=>scrollTo(0,0);
 qa('.modos button').forEach((b,i)=>b.onclick=()=>{mode=i;fix=-1;T=.6;playing=true;ui();up()});
 qa('.pasos button').forEach((b,i)=>b.onclick=()=>{mode=0;fix=i;playing=false;ui();up()});
-q('[data-p]').onclick=()=>{playing=!playing;if(playing&&fix>=0){T=[0,1.6,2.5,4.8][fix];fix=-1}ui()};
+q('[data-p]').onclick=()=>{playing=!playing;if(playing&&fix>=0){const f=FS();T=[0,f[0]+f[1]*.5,f[0]+f[1],f[0]+f[1]+f[2]+f[3]*.5][fix];fix=-1}ui()};
 q('[data-s]').onclick=()=>{slow=!slow;ui()};
-qa('[data-v]').forEach(b=>b.onclick=()=>{goal=+b.dataset.v;ui()});
-fig.onpointerdown=e=>{dx=e.clientX;fig.setPointerCapture(e.pointerId)};fig.onpointermove=e=>{if(dx===null)return;goal=yaw=Math.max(0,Math.min(90,yaw+(e.clientX-dx)*.4));dx=e.clientX;ui()};fig.onpointerup=fig.onpointercancel=()=>dx=null;
-function loop(n){if(!vivo)return;const d=Math.min(.05,(n-last)/1000);last=n;const mv=Math.abs(goal-yaw)>.2;if(mv)yaw+=(goal-yaw)*Math.min(1,d*8);if(playing)T+=d*(slow?.45:1);if(playing||mv)draw();requestAnimationFrame(loop)}
+qa('[data-v]').forEach(b=>b.onclick=()=>{vi=+b.dataset.v;goal=VS[vi][1];gp=VS[vi][2];ui()});
+fig.onpointerdown=e=>{dx=e.clientX;fig.setPointerCapture(e.pointerId)};fig.onpointermove=e=>{if(dx===null)return;vi=-1;goal=yaw=Math.max(YA,Math.min(YB,yaw+(e.clientX-dx)*.4));dx=e.clientX;ui()};fig.onpointerup=fig.onpointercancel=()=>dx=null;
+function loop(n){if(!vivo)return;const d=Math.min(.05,(n-last)/1000);last=n;const mv=Math.abs(goal-yaw)>.2||Math.abs(gp-pit)>.005;if(mv){const k=Math.min(1,d*8);yaw+=(goal-yaw)*k;pit+=(gp-pit)*k};if(playing)T+=d*(slow?.45:1);if(playing||mv)draw();requestAnimationFrame(loop)}
 ui();requestAnimationFrame(loop);
 return()=>{vivo=false};
 }
