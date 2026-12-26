@@ -1,7 +1,7 @@
 // Biblioteca de ejercicios animados. Para sumar uno se agrega otro bloque a esta lista.
 // u = dirección del brazo, f = dirección del antebrazo: [adelante, arriba, afuera], en la mitad y al final del recorrido.
 const EJERCICIOS=[{
- id:'face-pull',nombre:'Face pull',grupo:'Hombro y espalda alta',series:3,rmin:12,rmax:15,desc:60,rir:2,
+ id:'face-pull',nombre:'Face pull',grupo:'Hombro y espalda alta',series:2,rmin:12,rmax:15,desc:60,rir:2,
  musculos:'Deltoides posterior, trapecio medio e inferior y romboides. Ayuda el manguito rotador.',
  armado:'Polea alta con soga. Agarrá los extremos con las palmas hacia abajo y da uno o dos pasos atrás para generar tensión.',
  polea:[250,112,0],u0:[.95,.27,-.1],f0:[.95,.27,-.12],
@@ -40,7 +40,7 @@ const EJERCICIOS=[{
  {n:'Error: bajar muy poco',d:'Trabaja menos el músculo. Usá menos peso y bajá todo lo que puedas sin perder la forma.',prof:.5},
  {n:'Error: levantar los talones',d:'Perdés estabilidad. Repartí el peso en toda la planta del pie.',talon:17}]
 },{
- id:'sentadilla-bulgara',nombre:'Sentadilla búlgara',grupo:'Piernas: cuádriceps y glúteos',series:3,rmin:8,rmax:12,desc:90,rir:'1 a 2',lado:' por pierna',suma:'el peso de las mancuernas',tipo:'bulgara',
+ id:'sentadilla-bulgara',nombre:'Sentadilla búlgara',grupo:'Piernas: cuádriceps y glúteos',series:2,rmin:8,rmax:12,desc:90,rir:'1 a 2',lado:' por pierna',suma:'el peso de las mancuernas',tipo:'bulgara',
  musculos:'Cuádriceps y glúteo mayor de la pierna de adelante. Ayudan isquiotibiales y abdomen.',
  armado:'De espaldas a un banco a la altura de la rodilla, apoyá encima el empeine de un pie. Adelantá el otro lo suficiente para que, abajo, la rodilla no se pase mucho de la punta. Una mancuerna en cada mano, a los lados. Una serie son las dos piernas: descansá 60 s al cambiar de pierna y 90 s al terminar la serie.',
  seguridad:'Es un ejercicio de nivel intermedio. Empezá sin peso, agarrado de algo firme o con un banco más bajo, hasta dominar el equilibrio. Arrancá siempre con la pierna más débil y repetí la misma cantidad con la otra.',
@@ -66,4 +66,96 @@ const EJERCICIOS=[{
  {n:'Error: redondear la espalda',d:'Carga la zona baja. Sacá pecho y flexioná un poco más las rodillas.',curva:42},
  {n:'Error: encoger los hombros',d:'Trabaja de más el trapecio superior. Bajá los hombros antes de tirar.',encoge:15},
  {n:'Error: recorrido corto',d:'Los codos no pasan el tronco y los omóplatos no se juntan. Usá menos peso y llegá al abdomen.',corto:.5}]
+},{
+ id:'press-hombros',nombre:'Press de hombros con mancuernas',grupo:'Hombros',series:3,rmin:8,rmax:12,desc:90,rir:2,suma:'el peso de las mancuernas',tipo:'fig',pose:'hombros',centro:[14,168,1.08],piso:[-70,115,60],mus:{delt:1,triceps:.7},
+ musculos:'Deltoides anterior y lateral. Ayudan el tríceps y el trapecio superior.',
+ armado:'Sentate en un banco con el respaldo casi vertical, espalda apoyada y pies firmes. Mancuernas a la altura de las orejas, codos debajo de las manos y apenas adelante del cuerpo.',
+ seguridad:'Subí las mancuernas apoyándolas primero en los muslos y ayudándote con las rodillas. Si no podés terminar una repetición, bajalas a los hombros, no las tires hacia atrás.',
+ molestia:'Bajá el peso, girá las palmas para que se enfrenten y no bajes tanto. Si el dolor sigue, pará y consultá.',
+ vistas:[['3/4',-42,.12],['Lado',0,.06],['Frente',-90,.06]],giro:[-90,20],fases:[.7,1.2,.4,2],
+ pasos:[['Acomodate','Espalda contra el respaldo, abdomen firme y mancuernas a la altura de las orejas.',0],['Empujá hacia arriba','Las manos suben y se acercan un poco entre sí. Exhalá.',.5],['Brazos arriba','Casi extendidos, sin chocar las mancuernas ni trabar los codos.',1],['Bajá en 2 segundos','Frená el peso hasta la altura de las orejas. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'Espalda apoyada y codos apenas adelante del cuerpo.'},
+ {n:'Error: arquear la espalda',d:'Carga la zona baja. Bajá el peso y apretá abdomen y glúteos.',arquea:1},
+ {n:'Error: codos muy atrás',d:'Se ve mejor de lado. Incomoda el hombro: llevalos un poco adelante.',atras:1},
+ {n:'Error: no terminar arriba',d:'Queda medio recorrido. Usá menos peso y extendé los brazos.',corto:.5}]
+},{
+ id:'triceps-polea',nombre:'Tríceps en polea',grupo:'Brazos: tríceps',series:2,rmin:10,rmax:15,desc:60,rir:2,tipo:'fig',pose:'triceps',centro:[50,175,1.08],piso:[-50,162,55],cab:115,mus:{triceps:1},
+ musculos:'Tríceps.',
+ armado:'Polea alta con barra corta. Parate cerca, con el tronco apenas inclinado, y agarrá con las palmas hacia abajo. Pegá los codos a los costados.',
+ molestia:'Probá con la soga en lugar de la barra y bajá el peso. Si el dolor sigue, pará y consultá.',zona:'el codo o la muñeca',
+ vistas:[['3/4',35,.1],['Lado',0,.05],['Espalda',80,.08]],giro:[0,90],fases:[.5,1,.7,1.8],
+ pasos:[['Codos al cuerpo','Antebrazos arriba y hombros lejos de las orejas.',0],['Empujá hacia abajo','Se mueve solo el antebrazo. Exhalá.',.5],['Brazos extendidos','Apretá el tríceps un segundo.',1],['Volvé lento','Subí hasta que el antebrazo pase la horizontal, sin despegar los codos.',.4]],
+ modos:[{n:'Técnica correcta',d:'Codos quietos al costado: solo se mueve el antebrazo.'},
+ {n:'Error: mover los codos',d:'Ayudan los hombros y la espalda. Dejalos clavados al costado.',codos:1},
+ {n:'Error: empujar con el cuerpo',d:'Te colgás de la barra. Bajá el peso y dejá el tronco quieto.',cuerpo:1},
+ {n:'Error: no extender del todo',d:'Se pierde la parte final. Usá menos peso y estirá los brazos.',corto:.55}]
+},{
+ id:'gemelos',nombre:'Elevación de talones',grupo:'Piernas: gemelos',series:3,rmin:10,rmax:15,desc:60,rir:2,tipo:'fig',pose:'gemelos',centro:[14,180,1.06],piso:[-50,85,60],mus:{gemelo:1},
+ musculos:'Gemelos y sóleo.',
+ armado:'Apoyá la mitad delantera de los pies en un escalón firme, con los talones en el aire. Agarrate de algo con una mano y sostené una mancuerna en la otra. Cambiá la mancuerna de mano en cada serie. También sirve la máquina de gemelos.',
+ molestia:'Hacelo en el piso, sin escalón y sin peso. Si el dolor sigue, pará y consultá.',zona:'el tendón de Aquiles',
+ vistas:[['3/4',40,.12],['Lado',0,.05],['Espalda',88,.08]],giro:[0,90],fases:[.7,1,1,2],
+ pasos:[['Talones abajo','Por debajo del escalón, hasta sentir que se estira la pantorrilla.',0],['Subí derecho','Empujá con la base de los dedos, sin doblar las rodillas. Exhalá.',.5],['Bien arriba','Aguantá un segundo en puntas de pie.',1],['Bajá en 2 segundos','Controlá hasta volver a sentir el estiramiento.',.4]],
+ modos:[{n:'Técnica correcta',d:'Recorrido completo, pausa arriba y rodillas casi extendidas.'},
+ {n:'Error: rebotar',d:'Trabaja el envión y no el músculo. Pausa arriba y bajada lenta.',fases:[.05,.35,.03,.35]},
+ {n:'Error: recorrido corto',d:'Bajá el talón por debajo del escalón y subí hasta la punta.',corto:1},
+ {n:'Error: doblar las rodillas',d:'El impulso sale de los muslos. Dejalas casi extendidas y quietas.',rodilla:1}]
+},{
+ id:'peso-muerto-rumano',nombre:'Peso muerto rumano',grupo:'Piernas: isquiotibiales y glúteos',series:3,rmin:8,rmax:12,desc:90,rir:2,suma:'el peso de las mancuernas',tipo:'fig',pose:'rumano',centro:[12,172,1.1],piso:[-85,110,60],mus:{isquio:1,gluteo:1,lumbar:.6},
+ musculos:'Isquiotibiales y glúteo mayor. La espalda baja trabaja para sostener la posición.',
+ armado:'De pie, pies al ancho de la cadera y una mancuerna en cada mano, delante de los muslos. Rodillas apenas flexionadas: ese ángulo casi no cambia.',
+ seguridad:'Aprendelo con muy poco peso y pedile al profe que te mire de costado. Bajá solo hasta donde la espalda siga recta: para muchos es a mitad de la canilla.',
+ molestia:'Pará la serie. Volvé con menos peso y menos recorrido, y solo si no molesta. Si el dolor sigue o baja por la pierna, consultá.',zona:'la espalda baja',
+ vistas:[['3/4',35,.12],['Lado',0,.05],['Frente',-70,.1]],giro:[-90,90],fases:[.7,2.2,.4,1.4],
+ pasos:[['Parate firme','Pecho erguido, abdomen firme y hombros atrás. Tomá aire.',0],['Cadera hacia atrás','Como si cerraras una puerta con la cola. Las mancuernas bajan pegadas a las piernas.',.55],['Sentí el estiramiento','Atrás del muslo, con la espalda recta y el cuello alineado.',1],['Subí con la cadera','Empujá el piso y llevá la cadera hacia adelante. Exhalá.',.45]],
+ modos:[{n:'Técnica correcta',d:'La cadera va hacia atrás, la espalda queda recta y el peso va cerca de las piernas.'},
+ {n:'Error: redondear la espalda',d:'Es el más riesgoso. Bajá menos, sacá pecho y usá menos peso.',cur:68},
+ {n:'Error: alejar las mancuernas',d:'Multiplica la carga en la espalda baja. Tienen que rozar las piernas.',lejos:1},
+ {n:'Error: hacerlo sentadilla',d:'Las rodillas se doblan de más. Mandá la cadera hacia atrás, no hacia abajo.',sentado:1}]
+},{
+ id:'jalon-pecho',nombre:'Jalón al pecho',grupo:'Espalda',series:3,rmin:8,rmax:12,desc:90,rir:2,tipo:'fig',pose:'jalon',centro:[42,178,1.06],piso:[-55,150,60],cab:40,mus:{dorsal:1,trapecio:.6,biceps:.6},
+ musculos:'Dorsal ancho. Ayudan el trapecio medio e inferior, los romboides y el bíceps.',
+ armado:'Ajustá el rodillo para que te trabe los muslos. Agarrá la barra un poco más ancho que los hombros, con las palmas hacia adelante, y sentate con los brazos estirados.',
+ seguridad:'No sueltes la barra arriba: levantate con ella hasta que las pesas apoyen.',
+ molestia:'Probá un agarre más cerrado o con las palmas enfrentadas, y menos peso. Si el dolor sigue, pará y consultá.',
+ vistas:[['3/4',42,.1],['Lado',0,.05],['Espalda',90,.06]],giro:[0,90],fases:[.7,1.2,.8,2.2],
+ pasos:[['Brazos estirados','Muslos trabados, pecho erguido y abdomen firme.',0],['Bajá los hombros y tirá','Llevá los codos hacia abajo, a los bolsillos. Exhalá.',.5],['Barra a la parte alta del pecho','Tronco apenas inclinado hacia atrás. Apretá un segundo.',1],['Volvé lento','Dejá subir la barra en 2 segundos hasta estirar los brazos. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'Barra a la parte alta del pecho, codos hacia abajo y tronco casi quieto.'},
+ {n:'Error: hamacarse hacia atrás',d:'Tira el peso del cuerpo. Bajá la carga y dejá el tronco quieto.',hamaca:1,fases:[.4,.7,.3,1]},
+ {n:'Error: bajar la barra a la nuca',d:'Fuerza el hombro y el cuello sin ninguna ventaja. Siempre por delante.',nuca:1},
+ {n:'Error: recorrido corto',d:'La barra queda a la altura de la cara. Usá menos peso y llevala al pecho.',corto:.55}]
+},{
+ id:'camilla-isquios',nombre:'Camilla de isquiotibiales',grupo:'Piernas: isquiotibiales',series:3,rmin:10,rmax:15,desc:75,rir:2,tipo:'fig',pose:'camilla',centro:[-2,82,1.06],piso:[-175,175,55],mus:{isquio:1,gemelo:.4},
+ musculos:'Isquiotibiales. Ayudan los gemelos.',
+ armado:'Acostate boca abajo con las rodillas justo afuera del borde, alineadas con el eje de la máquina. El rodillo va apenas arriba de los talones. Agarrate de las manijas. Si en tu gimnasio es sentado, vale igual.',
+ molestia:'Revisá que la rodilla esté alineada con el eje y bajá el peso. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',28,.3],['Lado',0,.06],['Arriba',0,1]],giro:[-20,55],fases:[.6,1.1,.8,2.2],
+ pasos:[['Acomodate','Cadera apoyada, abdomen firme y piernas casi estiradas.',0],['Llevá los talones a la cola','Sin despegar la cadera. Exhalá.',.5],['Apretá arriba','Un segundo, con la cadera pegada a la camilla.',1],['Bajá en 2 segundos','Frená el peso: esta parte vale tanto como subir.',.4]],
+ modos:[{n:'Técnica correcta',d:'Cadera apoyada, recorrido completo y bajada lenta.'},
+ {n:'Error: levantar la cola',d:'Carga la espalda baja. Bajá el peso y apretá la cadera contra la camilla.',cola:26},
+ {n:'Error: soltar de golpe',d:'Perdés la mitad del ejercicio. Contá dos segundos al bajar.',fases:[.2,.9,.1,.3]},
+ {n:'Error: recorrido corto',d:'Usá menos peso y llevá los talones lo más cerca posible de la cola.',corto:.5}]
+},{
+ id:'biceps',nombre:'Bíceps con mancuernas',grupo:'Brazos: bíceps',series:2,rmin:10,rmax:15,desc:60,rir:2,suma:'el peso de las mancuernas',tipo:'fig',pose:'biceps',centro:[14,172,1.1],piso:[-60,90,60],mus:{biceps:1},
+ musculos:'Bíceps y braquial. Ayuda el antebrazo.',
+ armado:'De pie, una mancuerna en cada mano, palmas hacia adelante y codos al costado del cuerpo.',
+ molestia:'Probá con las palmas enfrentadas, tipo martillo, y menos peso. Si el dolor sigue, pará y consultá.',zona:'el codo o la muñeca',
+ vistas:[['3/4',-40,.1],['Lado',0,.05],['Frente',-90,.06]],giro:[-90,20],fases:[.6,1.1,.6,2],
+ pasos:[['Brazos estirados','Hombros atrás, abdomen firme y codos al costado.',0],['Subí doblando el codo','El brazo queda quieto. Exhalá.',.5],['Apretá arriba','Un segundo, sin adelantar los codos.',1],['Bajá en 2 segundos','Hasta estirar el brazo por completo. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'Codos quietos, tronco quieto y bajada lenta.'},
+ {n:'Error: hamacar el cuerpo',d:'Si necesitás envión, es mucho peso. Apoyá la espalda en una pared para probar.',cuerpo:1,fases:[.3,.7,.2,.8]},
+ {n:'Error: adelantar los codos',d:'Trabaja el hombro y el bíceps descansa arriba. Dejalos al costado.',codos:1},
+ {n:'Error: no bajar del todo',d:'Estirá el brazo en cada repetición, aunque tengas que usar menos peso.',corto:.6}]
+},{
+ id:'plancha',nombre:'Plancha',grupo:'Abdomen',series:2,rmin:20,rmax:40,desc:60,seg:true,suma:'la dificultad: levantá un pie unos segundos, alternando',tipo:'fig',pose:'plancha',centro:[2,70,1.02],piso:[-185,195,60],mus:{abdomen:1,gluteo:.5,delt:.3},
+ musculos:'Abdomen y zona media. Ayudan glúteos y hombros.',
+ armado:'Boca abajo, apoyado en los antebrazos y las puntas de los pies. Codos justo debajo de los hombros. No lleva peso: anotá los segundos que aguantaste.',
+ seguridad:'La serie termina cuando se cae la cadera, no cuando se acaba el tiempo. No aguantes la respiración.',
+ molestia:'Apoyá las rodillas o hacela con los antebrazos sobre un banco. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
+ vistas:[['Lado',0,.05],['3/4',28,.25],['Arriba',0,1]],giro:[-35,50],fases:[.4,1.2,2.4,1.2],
+ pasos:[['Ubicá los codos','Debajo de los hombros, con los antebrazos paralelos.',0],['Armá la tabla','Apretá glúteos y abdomen, como si te fueran a pegar en la panza.',.6],['Aguantá respirando','Una línea recta de la cabeza a los talones.',1],['Cortá a tiempo','Cuando la cadera empieza a caer, apoyá las rodillas y descansá.',.3]],
+ modos:[{n:'Técnica correcta',d:'Línea recta de cabeza a talones, respirando normal.'},
+ {n:'Error: dejar caer la cadera',d:'Carga la espalda baja. Apretá glúteos o cortá la serie.',dy:-24},
+ {n:'Error: levantar la cola',d:'Queda más fácil y el abdomen trabaja menos. Bajá la cadera hasta la línea.',dy:42},
+ {n:'Error: colgar la cabeza',d:'Tensiona el cuello. Mirá el piso, apenas adelante de las manos.',cuello:1}]
 }];

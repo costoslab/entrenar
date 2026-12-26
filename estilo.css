@@ -33,3 +33,4 @@ nav a{min-height:58px;display:grid;place-items:center;color:var(--mut);text-deco
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 details{margin-top:10px}summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}ol{margin:0;padding-left:22px}li{margin-bottom:6px}
 .fila>.btn{justify-content:center}
+.alt{background:var(--am);color:#17130a;border-radius:8px;padding:10px 14px;margin:20px 0 0}.alt b{display:block}.alt+.ej{border:0}
