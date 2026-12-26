@@ -21,7 +21,7 @@ const ultima=id=>{for(let i=S.sesiones.length-1;i>=0;i--){const x=S.sesiones[i].
 const txt=s=>s.map(t=>(t.kg?ver(t.kg)+' kg':'sin peso')+' × '+t.reps).join(', ');
 const subir=(e,u)=>u&&u.sets.length>=e.series&&u.sets.every(t=>t.reps>=e.rmax);
 function series(e){if(!Array.isArray(S.borr[e.id])){const u=ultima(e.id);S.borr[e.id]=Array.from({length:e.series},(_,i)=>({kg:u?.sets[Math.min(i,u.sets.length-1)]?.kg??'',reps:'',ok:false}))}return S.borr[e.id]}
-const dosis=e=>`${e.series} × ${e.rmin} a ${e.rmax} reps, descanso ${e.desc} s`+(e.rir!=null?`, RIR ${e.rir}`:'');
+const dosis=e=>`${e.series} × ${e.rmin} a ${e.rmax} reps${e.lado||''}, descanso ${e.desc} s`+(e.rir!=null?`, RIR ${e.rir}`:'');
 // ---- pantallas ----
 function hoy(){const r=rut(),L=r.items.map(ej).filter(Boolean);
  return`<header><h1>${esc(r.nombre)}</h1><p>${new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}</p></header>

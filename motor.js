@@ -13,7 +13,7 @@ function phase(){ // quieto, ida, pausa, vuelta
  const f=FS();let x=T%(f[0]+f[1]+f[2]+f[3]);if(x<f[0])return[0,0];x-=f[0];if(x<f[1])return[ez(x/f[1]),1];x-=f[1];if(x<f[2])return[1,2];x-=f[2];return[1-ez(x/f[3]),3]}
 function textos(st){const m=M[mode],key=mode+'/'+st;if(cap.dataset.k!==key){cap.dataset.k=key;cap.innerHTML=mode?`<b>${m.n}</b>${m.d}`:`<b>${st+1}. ${STEPS[st][0]}</b>${STEPS[st][1]}`;qa('.pasos button').forEach((b,i)=>b.setAttribute('aria-pressed',!mode&&i===st))}}
 const cruz=()=>mode?'<g transform="translate(-180 -130)" stroke="#b8152f" stroke-width="10" stroke-linecap="round"><path d="M-14-14 14 14M14-14-14 14"/></g>':'';
-const draw=()=>{let[t,st]=phase();if(fix>=0){st=fix;t=STEPS[fix][2]}({banco:dibBanco,sentadilla:dibSentadilla,remo:dibRemo}[E0.tipo]||dibParado)(t,st);textos(st)};
+const draw=()=>{let[t,st]=phase();if(fix>=0){st=fix;t=STEPS[fix][2]}({banco:dibBanco,sentadilla:dibSentadilla,remo:dibRemo,bulgara:dibBulgara}[E0.tipo]||dibParado)(t,st);textos(st)};
 function dibParado(t){
  const m=M[mode],a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),off=95*c;
  const P=p=>[p[0]*c+p[2]*s-off,-p[1]+(p[2]*c-p[0]*s)*.12,p[2]*c-p[0]*s];
@@ -224,6 +224,51 @@ function dibRemo(t){
  else if(m.corto)g=gu([27,75,0],[27,150,0],MAL,o);
  else if(m.tronco||s<.9)g=gu([-32,50,0],[-32,205,0],m.tronco?MAL:INK,m.tronco?1:o);
  fig.innerHTML=`<g transform="translate(5 82) scale(1.1)" fill="none" stroke-linecap="round" stroke-linejoin="round">${fondo}${it.map(x=>x[1]).join('')}${g}</g>`+cruz();
+}
+// Sentadilla búlgara, mirando hacia +x: pie de adelante (z+) y empeine de atrás fijos; la cadera sube y baja.
+function dibBulgara(t){
+ const m=M[mode],a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cp=Math.cos(pit),sp=Math.sin(pit),R=Math.PI/180,AZ='#2a4b9b',RO='#d4213d',MAL='#b8152f',BR='#6b5a2a';
+ const P=([x,y,z])=>{x+=68;y-=135;const d=z*c-x*s;return[x*c+z*s,-y*cp+d*sp,d*cp+y*sp]};
+ const f=n=>n.toFixed(1),path=(ps,k)=>'M'+ps.map(p=>f(p[0])+' '+f(p[1])).join('L')+(k?'Z':''),it=[],put=(d,h)=>it.push([d,h]);
+ const tra=(A,B,w,col,o=1)=>`<path d="${path([P(A),P(B)])}" stroke="${col}" stroke-width="${w}" opacity="${f(o)}"/>`,med=(A,B)=>(P(A)[2]+P(B)[2])/2;
+ const seg=(A,B,w,col,k=0)=>put(med(A,B)+k,tra(A,B,w+4,INK)+tra(A,B,w,col)),pol=(ps,col)=>`<path d="${path(casco(ps),1)}" fill="${col}" stroke="${INK}" stroke-width="3"/>`;
+ const codo=(A,B,u,v,hac)=>{const w=B.map((x,i)=>x-A[i]),D=Math.min(u+v-.2,Math.hypot(...w)),n=nrm(w),k=(u*u-v*v+D*D)/(2*D),r=Math.sqrt(Math.max(0,u*u-k*k)),j=hac.reduce((o,x,i)=>o+x*n[i],0),pe=nrm(hac.map((x,i)=>x-n[i]*j));return A.map((x,i)=>x+n[i]*k+pe[i]*r)};
+ const op=(.3+.7*t)*(m.atras?.35:mode?.65:1),px=m.cerca?-45:0,h0=m.cerca?[-62,157]:[-38,156],h1=m.cerca?[-75,92]:m.atras?[-70,92]:[-56,90];
+ const cad=mix(h0,h1,t),le=(4+((m.pecho??(m.atras?-6:12))-4)*t)*R,L=(u,v,z)=>[cad[0]+u*Math.sin(le)+v*Math.cos(le),cad[1]+u*Math.cos(le)-v*Math.sin(le),z];
+ // piso y banco (cruzado, detrás)
+ let banco='';const pata=(A,B)=>banco+=tra(A,B,8,BR);
+ for(const z of[-46,46]){pata([-190,3,z],[-160,3,z]);pata([-175,3,z],[-175,36,z])}
+ banco+=pol([-196,-153].flatMap(x=>[36,47].flatMap(y=>[-60,60].map(z=>P([x,y,z])))),'#5b4b86');put(s<-.3?-999:P([-175,40,-40])[2]-40,banco);
+ // piernas
+ const pierna=(h,w,k,at)=>{const n=nrm([h[1]-k[1],k[0]-h[0],0]).map(v=>at&&!m.atras?0:v),li=(p,q,d,W,o)=>tra(add(mix(k,h,p),n,d),add(mix(k,h,q),n,d),W,RO,o);
+  seg(k,w,17,SK);put(med(k,h)+.5,tra(k,h,29,INK)+tra(k,h,25,SK)+tra(mix(k,h,.5),h,25,AZ)+(at?(m.atras?li(.12,.72,4,12,.3+.7*t):''):li(.12,.72,4,12,op)+li(.15,.6,-9,5,op*.5)))};
+ const ta=[px,9,13],hA=[cad[0],cad[1],13],kA=codo(hA,ta,84,80,[1,.3,0]),em=[-156,56,-13],hB=[cad[0],cad[1],-13],kB=codo(hB,em,84,80,[.35,-1,0]);
+ seg([px-7,6,13],[px+25,5,16],12,'#fff',-1);pierna(hA,ta,kA);
+ seg(em,[-181,53,-13],12,'#fff',1);pierna(hB,em,kB,1);
+ // tronco y glúteo
+ const aro=([u,w,d])=>Array.from({length:14},(_,i)=>P(L(u,d*Math.sin(i*Math.PI/7),w*Math.cos(i*Math.PI/7)))),an=[[-4,24,16],[34,22,14],[70,27,17],[104,31,17],[120,20,13]];
+ put(P(L(60,0,0))[2],pol(an.slice(0,2).flatMap(aro),AZ)+pol(an.slice(1).flatMap(aro),'#fff'));
+ {const g=P([cad[0]-9,cad[1]+2,19]);if(c>.3&&s>-.8)put(Math.max(g[2],med(kA,hA))+9,`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="11" fill="${RO}" opacity="${f(op*.85)}"/>`)}
+ // brazos colgando y mancuernas a los lados
+ for(const z of[1,-1]){const S=L(113,0,27*z),H=[S[0]+3,S[1]-105,36*z],E=codo(S,H,55,52,[-1,0,0]);seg(S,E,18,SK,3);seg(E,H,14,SK,5);seg(S,mix(S,E,.3),19,'#fff',4.6);
+  const y=H[1]-4,dis=(x0,x1)=>[x0,x1].flatMap(x=>Array.from({length:14},(_,i)=>P([H[0]+x,y+11*Math.sin(i*Math.PI/7),H[2]+11*Math.cos(i*Math.PI/7)]))),pz=[pol(dis(-24,-13),INK),pol(dis(13,24),INK)],g=P([H[0],y,H[2]]);
+  if(s>0)pz.reverse();const mano=`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="9" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`,brd=`<path d="${path(casco(s>0?dis(-24,-23.5):dis(23.5,24)),1)}" stroke="#fff" stroke-width="1.5" opacity=".6"/>`;
+  put(g[2]+14,pz[0]+tra([H[0]-14,y,H[2]],[H[0]+14,y,H[2]],7,INK)+mano+pz[1]+brd)}
+ // cabeza: la mirada sigue al frente
+ const cu=L(120,0,0),ca=[cu[0]+5+10*Math.sin(le),cu[1]+39,0];seg(cu,[ca[0]-3,ca[1]-22,0],17,SK,-1);
+ {const h=P(ca),r=P([ca[0]-8,ca[1]+7,0]),n=P([ca[0]+25,ca[1]-2,0]),fr=s<-.3;
+  let x=(fr?'':`<circle cx="${f(n[0])}" cy="${f(n[1])}" r="5" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`)+`<circle cx="${f(r[0])}" cy="${f(r[1])}" r="23" fill="#4a3a2c" stroke="${INK}" stroke-width="3"/><circle cx="${f(h[0]+(fr?0:2*c))}" cy="${f(h[1]+3)}" r="21" fill="${SK}"/>`;
+  if(fr){x+=`<circle cx="${f(n[0])}" cy="${f(n[1])}" r="4.5" fill="${SK}" stroke="${INK}" stroke-width="2"/>`;for(const z of[1,-1]){const o=P([ca[0]+20,ca[1]+5,8*z]);x+=`<circle cx="${f(o[0])}" cy="${f(o[1])}" r="2.4" fill="${INK}"/>`}}
+  for(const z of[1,-1]){const e=P([ca[0]-1,ca[1]-2,22*z]);if(e[2]>h[2]-9)x+=`<ellipse cx="${f(e[0])}" cy="${f(e[1])}" rx="4.5" ry="6.5" fill="${SK}" stroke="${INK}" stroke-width="2"/>`}put(h[2]+1,x)}
+ it.sort((x,y)=>x[0]-y[0]);
+ // guías: muslo paralelo, punta del pie, vertical del tronco o empuje de atrás
+ const o=Math.max(0,Math.min(1,(t-.45)*3)),gu=(A,B,col)=>`<path d="${path([P(A),P(B)])}" stroke="${col}" stroke-width="2.5" stroke-dasharray="6 6" opacity="${f(o)}"/>`;let g='';
+ if(m.cerca)g=gu([px+29,4,13],[px+29,125,13],MAL);
+ else if(m.pecho)g=gu([cad[0]-22,cad[1],0],[cad[0]-22,cad[1]+150,0],MAL);
+ else if(m.atras){const A=P([-172,112,-13]),B=P([-172,74,-13]);g=`<path d="${path([A,B])}M${f(B[0]-9)} ${f(B[1]-10)}L${f(B[0])} ${f(B[1])}L${f(B[0]+9)} ${f(B[1]-10)}" stroke="${MAL}" stroke-width="5" opacity="${f(o)}"/>`}
+ else g=gu([cad[0]-40,kA[1]+3,13],[kA[0]+34,kA[1]+3,13],INK);
+ const piso=path([[-205,0,-75],[62,0,-75],[62,0,75],[-205,0,75]].map(P),1);
+ fig.innerHTML=`<g transform="translate(0 74) scale(1.18)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${piso}" fill="#dc9c14" stroke="#dc9c14" stroke-width="8"/>${it.map(x=>x[1]).join('')}${g}</g>`+cruz();
 }
 function ui(){q('[data-p]').textContent=playing?'Pausar':'Seguir';q('[data-s]').setAttribute('aria-pressed',slow);qa('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===vi));qa('.modos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));draw()}
 const up=()=>scrollTo(0,0);

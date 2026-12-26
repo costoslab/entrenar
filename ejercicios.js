@@ -40,6 +40,19 @@ const EJERCICIOS=[{
  {n:'Error: bajar muy poco',d:'Trabaja menos el músculo. Usá menos peso y bajá todo lo que puedas sin perder la forma.',prof:.5},
  {n:'Error: levantar los talones',d:'Perdés estabilidad. Repartí el peso en toda la planta del pie.',talon:17}]
 },{
+ id:'sentadilla-bulgara',nombre:'Sentadilla búlgara',grupo:'Piernas: cuádriceps y glúteos',series:3,rmin:8,rmax:12,desc:90,rir:'1 a 2',lado:' por pierna',suma:'el peso de las mancuernas',tipo:'bulgara',
+ musculos:'Cuádriceps y glúteo mayor de la pierna de adelante. Ayudan isquiotibiales y abdomen.',
+ armado:'De espaldas a un banco a la altura de la rodilla, apoyá encima el empeine de un pie. Adelantá el otro lo suficiente para que, abajo, la rodilla no se pase mucho de la punta. Una mancuerna en cada mano, a los lados. Una serie son las dos piernas: descansá 60 s al cambiar de pierna y 90 s al terminar la serie.',
+ seguridad:'Es un ejercicio de nivel intermedio. Empezá sin peso, agarrado de algo firme o con un banco más bajo, hasta dominar el equilibrio. Arrancá siempre con la pierna más débil y repetí la misma cantidad con la otra.',
+ molestia:'Revisá la distancia del pie de adelante y bajá menos. Si lo que molesta es el empeine sobre el banco, apoyá solo la punta del pie. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',-38,.2],['Lado',0,.06],['Frente',-90,.1]],giro:[-90,40],fases:[.8,2,.5,1.3],
+ pasos:[['Encontrá el equilibrio','Pecho erguido, abdomen firme y el peso sobre el pie de adelante.',0],['Bajá derecho','Tomá aire y flexioná la rodilla de adelante. La cadera baja, no se va hacia adelante.',.55],['Muslo paralelo al piso','La rodilla de atrás queda cerca del piso, sin golpearlo.',1],['Subí con la de adelante','Empujá con toda la planta del pie y exhalá. Completá las reps y cambiá de pierna.',.45]],
+ modos:[
+ {n:'Técnica correcta',d:'Pecho erguido, bajada vertical y fuerza en la pierna de adelante.'},
+ {n:'Error: pie muy cerca del banco',d:'La rodilla se va muy adelante y se carga más. Dá un paso más largo.',cerca:1},
+ {n:'Error: inclinar mucho el tronco',d:'Carga la espalda baja y perdés equilibrio. Pecho arriba y bajá en vertical.',pecho:50},
+ {n:'Error: empujar con la pierna de atrás',d:'La de atrás solo da equilibrio. Concentrá la fuerza en la de adelante.',atras:1}]
+},{
  id:'remo-polea',nombre:'Remo en polea baja',grupo:'Espalda',series:3,rmin:8,rmax:12,desc:90,rir:2,tipo:'remo',
  musculos:'Dorsal ancho, trapecio medio y romboides. Ayudan el deltoides posterior y el bíceps.',
  armado:'Sentate frente a la polea baja con el agarre en V, palmas enfrentadas. Pies en las plataformas y rodillas apenas flexionadas. Para agarrar y soltar el peso, flexioná las rodillas en vez de redondear la espalda.',
