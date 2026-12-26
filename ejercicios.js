@@ -39,4 +39,18 @@ const EJERCICIOS=[{
  {n:'Error: dejar caer el pecho',d:'Carga la espalda baja. Mantené la mancuerna bien pegada al cuerpo.',pecho:62},
  {n:'Error: bajar muy poco',d:'Trabaja menos el músculo. Usá menos peso y bajá todo lo que puedas sin perder la forma.',prof:.5},
  {n:'Error: levantar los talones',d:'Perdés estabilidad. Repartí el peso en toda la planta del pie.',talon:17}]
+},{
+ id:'remo-polea',nombre:'Remo en polea baja',grupo:'Espalda',series:3,rmin:8,rmax:12,desc:90,rir:2,tipo:'remo',
+ musculos:'Dorsal ancho, trapecio medio y romboides. Ayudan el deltoides posterior y el bíceps.',
+ armado:'Sentate frente a la polea baja con el agarre en V, palmas enfrentadas. Pies en las plataformas y rodillas apenas flexionadas. Para agarrar y soltar el peso, flexioná las rodillas en vez de redondear la espalda.',
+ seguridad:'Elegí un peso que puedas frenar en la vuelta sin que te tire hacia adelante. Al terminar, acompañá el agarre hasta que las pesas apoyen.',
+ molestia:'Bajá el peso y revisá que la espalda no se redondee. También podés probar un remo con el pecho apoyado. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
+ vistas:[['3/4',42,.2],['Lado',0,.06],['Espalda',90,.12]],giro:[0,90],fases:[.7,1.2,.9,2.2],
+ pasos:[['Sentate firme','Pecho erguido, abdomen firme y brazos estirados. Dejá que los hombros vayan un poco hacia adelante.',0],['Llevá los codos hacia atrás','Pasan cerca del cuerpo. Pensá en tirar con los codos, no con las manos. Exhalá.',.5],['Agarre al abdomen','Juntá los omóplatos un segundo, con los hombros lejos de las orejas.',1],['Volvé lento','Estirá los brazos en unos 2 segundos, sin que el peso te arrastre el tronco. Inhalá.',.4]],
+ modos:[
+ {n:'Técnica correcta',d:'Tronco casi quieto, codos cerca del cuerpo y agarre al abdomen.'},
+ {n:'Error: hamacar el tronco',d:'El impulso le saca trabajo a la espalda. Bajá el peso y mové solo los brazos y los omóplatos.',tronco:[34,-20],fases:[.4,.7,.3,1]},
+ {n:'Error: redondear la espalda',d:'Carga la zona baja. Sacá pecho y flexioná un poco más las rodillas.',curva:42},
+ {n:'Error: encoger los hombros',d:'Trabaja de más el trapecio superior. Bajá los hombros antes de tirar.',encoge:15},
+ {n:'Error: recorrido corto',d:'Los codos no pasan el tronco y los omóplatos no se juntan. Usá menos peso y llegá al abdomen.',corto:.5}]
 }];
