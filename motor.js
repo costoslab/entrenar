@@ -22,6 +22,15 @@ const POSES={
   return{cad,le:90+up*.35,hl:80,pie:[...T,14],R:[k[0],k[1],15],pt:null,man:[142,34,24],codo:[-.2,-1,.6],rodillo:T,guia:m.cola?[[-30,76,0],[125,76,0]]:m.corto?[[-83,66,15],[-70,155,15]]:null}},
  biceps(t,m){const q=t*(m.corto?m.corto:1)+(m.corto?.4:0),le=m.cuerpo?2-22*Math.sin(Math.PI*Math.min(1,t*.7)):2,S=[Math.sin(le*Math.PI/180)*113+(m.cuerpo?6*t:0),172.5+Math.cos(le*Math.PI/180)*113],br=m.codos?46*q:0,E=ptl(S,br,55),H=ptl(E,8+132*Math.min(1,q)+(m.codos?10*q:0),52);
   return{cad:[m.cuerpo?8*t:0,172.5],le,pie:[0,9,17],E:[...E,29],man:[...H,33],manc:'z',guia:m.cuerpo?[[0,170,0],[0,325,0]]:m.corto?[[14,176,35],[60,176,35]]:[[S[0],S[1]-62,36],[S[0]+.1,S[1]+8,36]]}},
+crunch(t,m){const q=t*(m.corto||1),cu=m.cuello?14*q:m.sube?22*q:28*q,le=-90+cu*.45+(m.sube?52*q:0);
+  return{cad:[0,18],le,cur:cu,hl:-90+cu*1.5+(m.sube?52*q:0)+(m.cuello?62*q:0),pie:[96,9,17],rod:[0,1,0],manL:m.cuello?[134+14*q,8+16*q,25]:[140,4,27],codo:[-.2,.25,1],guia:m.cuello?[[-172,30,0],[-60,30,0]]:m.sube?[[-128,40,0],[20,40,0]]:[[0,5,24],[-62,5,24]]}},
+ inverso(t,m){const q=t,solo=m.solo,cad=solo?[0,18]:[-8*q,18+24*q],a0=m.bajo?28:m.envion?38:86,mu=(a0+((solo?122:134)-a0)*q)*Math.PI/180,k=[cad[0]+84*Math.cos(mu),cad[1]+84*Math.sin(mu)],b0=m.bajo?20:m.envion?25:0,ca=(b0+((solo?28:52)-b0)*q)*Math.PI/180,le=Math.atan2(-113-cad[0],18-cad[1])*180/Math.PI,ar=m.bajo?1-q:0;
+  return{cad,le:le+6*ar,cur:-24*ar,hl:-90,pie:[k[0]+80*Math.cos(ca),k[1]+80*Math.sin(ca),12],R:[...k,13],pt:null,man:[-14,9,46],codo:[0,-.1,1],guia:solo||!m.bajo&&!m.envion?[[-60,18,24],[40,18,24]]:[[-100,6,30],[10,6,30]]}},
+ lateral(t,m){const w=m.gira?34*t:0,dy=m.cae?-26:-30*(1-t),le0=m.lejos?46:0,Sy=172.5+113;
+  // la figura parada se acuesta de costado: su altura pasa a ser el largo
+  return{cad:[0,172.5],le:0,hl:0,pie:[0,9,8],manA:[12,182,31],codo:[-.3,0,1],EB:[0,Sy+le0,82-(m.lejos?20:0)],manB:[50,Sy+le0+4,-82+(m.lejos?20:0)],
+   giro:([x,y,z])=>{const k=Math.max(0,Math.min(1,(y-9)/(Sy-9))),g=w*Math.max(0,Math.min(1,(y-60)/170))*Math.PI/180,X=x*Math.cos(g)-z*Math.sin(g)*(z>0?1:.25),Z=z*Math.cos(g)+x*Math.sin(g)*.4;return[y,Z+16+(m.lejos?52:72)*(y-9)/(Sy-9)+dy*Math.sin(Math.PI*k),X]},
+   guia:m.lejos?[[Sy,95,20],[Sy,4,20]]:[[4,16,22],[Sy,m.gira?88:88,22]]}},
  plancha(t,m){const d=m.dy?m.dy*Math.min(1,.55+.45*t):Math.sin(t*3.14)*1.2,cad=[0,50+d],S=[112,67],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
   return{cad,le,cur:0,hl:m.cuello?128:84,pie:[-160,28,14],punta:[-156,5,15],rod:[0,-1,0],E:[110,12,26],man:[160,11,18],guia:m.cuello?[[60,75,0],[175,88,0]]:[[-150,45,0],[112,82,0]]}}
 };
@@ -299,7 +308,7 @@ function dibBulgara(t){
 }
 function dibFig(t){
  const m=M[mode],a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cp=Math.cos(pit),sp=Math.sin(pit),R=Math.PI/180,AZ='#2a4b9b',RO='#d4213d',MAL='#b8152f',BR='#6b5a2a',VI='#5b4b86',[CX,CY,ES]=E0.centro;
- const P=([x,y,z])=>{x-=CX;y-=CY;const d=z*c-x*s;return[x*c+z*s,-y*cp+d*sp,d*cp+y*sp]};
+ let gir=false;const P=q=>{let[x,y,z]=gir?p.giro(q):q;x-=CX;y-=CY;const d=z*c-x*s;return[x*c+z*s,-y*cp+d*sp,d*cp+y*sp]};
  const f=n=>n.toFixed(1),path=(ps,k)=>'M'+ps.map(p=>f(p[0])+' '+f(p[1])).join('L')+(k?'Z':''),it=[],put=(d,h)=>it.push([d,h]);
  const tra=(A,B,w,col,o=1)=>`<path d="${path([P(A),P(B)])}" stroke="${col}" stroke-width="${w}" opacity="${f(o)}"/>`,med=(A,B)=>(P(A)[2]+P(B)[2])/2,bor=(A,B,w,col)=>tra(A,B,w+4,INK)+tra(A,B,w,col);
  const seg=(A,B,w,col,k=0)=>put(med(A,B)+k,bor(A,B,w,col)),pol=(ps,col)=>`<path d="${path(casco(ps),1)}" fill="${col}" stroke="${INK}" stroke-width="3"/>`;
@@ -324,8 +333,9 @@ function dibFig(t){
   jalon(){torre(116,352,[p.cable[0]*.5+8,340],p.cable);T([-6,4,0],[116,4,0]);T([4,4,0],[4,52,0],10);T([96,4,0],[96,116,0],8);T([96,114,0],[54,114,0],8);K(-24,38,52,61,-24,24);for(const z of[-19,19]){const q=P([52,112,z]);put(q[2]+16,tra([52,112,z-11],[52,112,z+11],24,INK)+tra([52,112,z-11],[52,112,z+11],19,VI))}},
   camilla(){T([-70,4,0],[130,4,0]);T([-60,4,-26],[-60,4,26]);T([125,4,-26],[125,4,26]);T([-52,4,0],[-52,44,0],10);T([104,4,0],[104,44,0],10);T([130,20,-24],[130,44,-24],7);T([130,20,24],[130,44,24],7);K(-66,128,43,53,-25,25);
    const k=[-83,60],r=p.rodillo,d=[r[0]-p.R[0],r[1]-p.R[1]],n=[d[1]/80,-d[0]/80],q=[r[0]+n[0]*18-d[0]*.06,r[1]+n[1]*18-d[1]*.06];const pv=[p.R[0],p.R[1]-4];T([-60,46,-33],[...pv,-33],8);put(-60*c,tra([...pv,-33],[...q,-33],8,BR));put(P([...q,0])[2]+20*Math.abs(s),tra([...q,-33],[...q,24],22,INK)+tra([...q,-33],[...q,24],17,VI))},
+  lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
- // piernas
+ gir=!!p.giro;// piernas
  for(const z of[1,-1]){const e=q=>[q[0],q[1],q[2]*z],h=[p.cad[0],p.cad[1],13*z],w=e(p.pie),k=p.R?e(p.R):ik(h,w,84,80,(p.rod||[1,.1,0]).map((v,i)=>i===2?v*z:v));
   let A,B;if(p.punta){B=e(p.punta);A=mix(w,B,-.22);if(E0.pose==='gemelos')A=[w[0]-7,w[1]-4,w[2]]}else if(p.pt===null){const d=nrm(w.map((v,i)=>v-k[i]));A=[w[0]-d[1]*-6+d[0]*4,w[1]-d[0]*6+d[1]*4,w[2]];B=[w[0]-d[1]*24+d[0]*6,w[1]+d[0]*24+d[1]*6,w[2]+3*z]}else{A=[w[0]-7,w[1]-3,w[2]];B=[w[0]+25,w[1]-4,w[2]+5*z]}
   seg(A,B,12,'#fff',-1);put(med(k,w),bor(k,w,17,SK)+raya(w,k,.5,.88,-1,3,11,'gemelo'));
@@ -337,13 +347,13 @@ function dibFig(t){
  tr+=tz.map(d=>`<path d="${d}" stroke="${INK}" stroke-width="6"/>`).join('')+tz.map(d=>`<path d="${d}" fill="#fff" stroke="#fff" stroke-width="2"/>`).join('');
  const piel=(B,k)=>{if(!mu[k])return'';let d='';for(const z of[1,-1])for(let i=0;i<B.length-1;i++)for(let j=0;j<5;j++){const g=(n,q)=>z*(B[n][1]+(B[n][2]-B[n][1])*q/5)*R,C=[pt(B[i][0],g(i,j)),pt(B[i][0],g(i,j+1)),pt(B[i+1][0],g(i+1,j+1)),pt(B[i+1][0],g(i+1,j))].map(P);
    if(((C[2][0]-C[0][0])*(C[3][1]-C[1][1])-(C[2][1]-C[0][1])*(C[3][0]-C[1][0]))*z<0)d+=path(C,1)}return d?`<path d="${d}" fill="${RO}" stroke="${RO}" stroke-width="1" opacity="${f(V(k))}"/>`:''};
- tr+=piel([[22,0,10],[40,0,42],[58,3,72],[76,12,88],[92,34,92]],'dorsal')+piel([[70,0,4],[84,0,20],[98,0,42],[112,0,48]],'trapecio')+piel([[4,0,30],[24,0,34],[44,0,22]],'lumbar')+piel([[8,150,180],[30,130,180],[52,125,180],[70,140,180]],'abdomen')+piel([[14,0,70],[-4,0,75]].reverse(),'gluteo');
+ tr+=piel([[22,0,10],[40,0,42],[58,3,72],[76,12,88],[92,34,92]],'dorsal')+piel([[70,0,4],[84,0,20],[98,0,42],[112,0,48]],'trapecio')+piel([[4,0,30],[24,0,34],[44,0,22]],'lumbar')+piel([[8,150,180],[30,130,180],[52,125,180],[70,140,180]],'abdomen')+piel([[16,95,128],[34,88,126],[54,86,124],[72,92,126]],'oblicuo')+piel([[14,0,70],[-4,0,75]].reverse(),'gluteo');
  put(P(L(60,0,0))[2],tr);
  if(mu.gluteo)for(const z of[1,-1]){const g=P(L(-4,-9,19*z));if(z*c>.3)put(g[2]+12,`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="11" fill="${RO}" opacity="${f(V('gluteo'))}"/>`)}
  // brazos
  const H=[];
- for(const z of[1,-1]){const S0=L(113+(p.su||0),0,27*z);let h=(z>0?p.manA:p.manB)||[p.man[0],p.man[1],p.man[2]*z];const v=h.map((x,i)=>x-S0[i]),D=Math.hypot(...v);if(!p.E&&D>106.5)h=S0.map((x,i)=>x+v[i]*106.5/D);
-  const E=p.E?[p.E[0],p.E[1],p.E[2]*z]:ik(S0,h,55,52,(p.codo||[-1,0,.2]).map((x,i)=>i===2?x*z:x)),atr=s>.5?4:0;H.push(h);
+ for(const z of[1,-1]){const S0=L(113+(p.su||0),0,27*z);const EZ=p.E||(z>0?p.EA:p.EB)&&[...(z>0?p.EA:p.EB).slice(0,2),(z>0?p.EA:p.EB)[2]];let h=(z>0?p.manA:p.manB)||(p.manL&&L(p.manL[0],p.manL[1],p.manL[2]*z))||[p.man[0],p.man[1],p.man[2]*z];const v=h.map((x,i)=>x-S0[i]),D=Math.hypot(...v);if(!EZ&&D>106.5)h=S0.map((x,i)=>x+v[i]*106.5/D);
+  const E=EZ?[EZ[0],EZ[1],EZ[2]*z]:ik(S0,h,55,52,(p.codo||[-1,0,.2]).map((x,i)=>i===2?x*z:x)),atr=s>.5?4:0;H.push(h);
   put(med(S0,E)+3+atr,bor(S0,E,18,SK)+bor(S0,mix(S0,E,.28),18,'#fff')+raya(E,S0,.12,.62,-1,3,9,'triceps')+raya(E,S0,.15,.65,1,3,9,'biceps')+(mu.delt?tra(S0,mix(S0,E,.24),12,RO,V('delt')):''));
   put(med(E,h)+5+atr,bor(E,h,14,SK));const g=P(h);
   const manc=p.manc||(p.mancA&&z>0?'x':0);let x=`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="9" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`;
@@ -358,7 +368,7 @@ function dibFig(t){
   if(fr)for(const z of[1,-1]){const o=P(add(add([ce[0],ce[1],8*z],mi,20),di,5));x+=`<circle cx="${f(o[0])}" cy="${f(o[1])}" r="2.4" fill="${INK}"/>`}
   for(const z of[1,-1]){const e=P(add([ce[0],ce[1],22*z],di,-2));if(e[2]>h[2]-9)x+=`<ellipse cx="${f(e[0])}" cy="${f(e[1])}" rx="4.5" ry="6.5" fill="${SK}" stroke="${INK}" stroke-width="2"/>`}put(h[2]+1,x)}
  it.sort((x,y)=>x[0]-y[0]);
- const g=p.guia?`<path d="${path(p.guia.map(P))}" stroke="${mode?MAL:INK}" stroke-width="2.5" stroke-dasharray="6 6" opacity="${f(Math.max(0,Math.min(1,(t-.15)*3)))}"/>`:'';
+ gir=false;const g=p.guia?`<path d="${path(p.guia.map(P))}" stroke="${mode?MAL:INK}" stroke-width="2.5" stroke-dasharray="6 6" opacity="${f(Math.max(0,Math.min(1,(t-.15)*3)))}"/>`:'';
  fig.innerHTML=`<g transform="translate(0 72) scale(${ES})" fill="none" stroke-linecap="round" stroke-linejoin="round">${fd}${it.map(x=>x[1]).join('')}${g}</g>`+cruz();
 }
 function ui(){q('[data-p]').textContent=playing?'Pausar':'Seguir';q('[data-s]').setAttribute('aria-pressed',slow);qa('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===vi));qa('.modos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));draw()}

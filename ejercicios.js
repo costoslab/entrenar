@@ -158,4 +158,38 @@ const EJERCICIOS=[{
  {n:'Error: dejar caer la cadera',d:'Carga la espalda baja. Apretá glúteos o cortá la serie.',dy:-24},
  {n:'Error: levantar la cola',d:'Queda más fácil y el abdomen trabaja menos. Bajá la cadera hasta la línea.',dy:42},
  {n:'Error: colgar la cabeza',d:'Tensiona el cuello. Mirá el piso, apenas adelante de las manos.',cuello:1}]
+},{
+ id:'crunch',nombre:'Crunch',grupo:'Abdomen: parte media y alta',series:2,rmin:12,rmax:20,desc:45,rir:2,suma:'la dificultad: sostené un disco liviano sobre el pecho',tipo:'fig',pose:'crunch',centro:[-20,62,1.2],piso:[-180,140,60],mus:{abdomen:1},
+ musculos:'Recto abdominal, con más trabajo en la parte media y alta.',
+ armado:'Boca arriba, rodillas dobladas y pies apoyados. Las yemas de los dedos tocan los costados de la cabeza, sin entrelazarlas atrás. Si es sin peso, dejá vacía la casilla de kilos.',
+ molestia:'Cruzá los brazos sobre el pecho y subí menos. Si el dolor sigue, pará y consultá.',zona:'el cuello',
+ vistas:[['3/4',-28,.3],['Lado',0,.06],['Arriba',0,1]],giro:[-50,40],fases:[.5,1.1,.8,1.8],
+ pasos:[['Zona baja apoyada','Espalda baja contra el piso y mentón separado del pecho.',0],['Enrollá el tronco','Acercá las costillas a la cadera. Exhalá.',.5],['Omóplatos en el aire','Subí solo hasta ahí y apretá un segundo.',1],['Bajá lento','Vértebra por vértebra, sin dejarte caer. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'Se despegan solo los omóplatos. La espalda baja queda apoyada.'},
+ {n:'Error: tirar del cuello',d:'La cabeza se dobla y el abdomen trabaja menos. Mirá al techo y aflojá las manos.',cuello:1},
+ {n:'Error: sentarse del todo',d:'Terminan trabajando los flexores de la cadera. Subí menos y apretá más.',sube:1},
+ {n:'Error: hacerlo con envión',d:'Muchas y rápidas rinden poco. Pausa arriba y bajada lenta.',fases:[.05,.35,.02,.35]}]
+},{
+ id:'encogimiento-inverso',nombre:'Encogimiento inverso',grupo:'Abdomen: parte baja',series:2,rmin:8,rmax:15,desc:45,rir:2,suma:'la dificultad: bajá más lento, en 4 segundos',tipo:'fig',pose:'inverso',centro:[-40,72,1.2],piso:[-180,105,60],mus:{abdomen:1},
+ musculos:'Recto abdominal, con más énfasis en la parte baja. Ayudan los flexores de la cadera.',
+ armado:'Boca arriba, brazos al costado con las palmas en el piso. Muslos en vertical y rodillas a 90 grados. No lleva peso: dejá vacía la casilla de kilos.',
+ molestia:'Hacé menos recorrido y no bajes los pies más allá de la posición inicial. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
+ vistas:[['3/4',-28,.25],['Lado',0,.06],['Arriba',0,1]],giro:[-50,40],fases:[.5,1.1,.6,2],
+ pasos:[['Muslos en vertical','Espalda baja apoyada y abdomen firme.',0],['Enrollá la cadera','Llevá las rodillas hacia el pecho. Exhalá.',.5],['La cola se despega','Unos centímetros alcanzan. Apretá un segundo.',1],['Bajá en 2 segundos','Apoyá la cola despacio y frená con los muslos en vertical. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'La cadera se enrolla y la cola se despega apenas del piso.'},
+ {n:'Error: revolear las piernas',d:'Sube el envión, no el abdomen. Arrancá quieto en cada repetición.',envion:1,fases:[.05,.45,.05,.5]},
+ {n:'Error: mover solo las piernas',d:'Si la cola no se despega, trabaja sobre todo la cadera. Enrollá la pelvis.',solo:1},
+ {n:'Error: bajar de más y arquear',d:'La espalda baja se despega del piso. Frená con los muslos en vertical.',bajo:1}]
+},{
+ id:'plancha-lateral',nombre:'Plancha lateral',grupo:'Abdomen: oblicuos',series:2,rmin:15,rmax:30,desc:45,seg:true,lado:' por lado',suma:'la dificultad: levantá la pierna de arriba',tipo:'fig',pose:'lateral',centro:[172,72,1.02],piso:[-20,364,66],mus:{oblicuo:1,delt:.3},
+ musculos:'Oblicuos y zona media. Ayudan el glúteo medio y el hombro de apoyo.',
+ armado:'De costado, apoyado en un antebrazo, con el codo justo debajo del hombro y los pies uno sobre el otro. Una serie son los dos lados: anotá los segundos del lado que menos aguantó.',
+ seguridad:'Empezá por el lado más débil y hacé el mismo tiempo con el otro. No aguantes la respiración.',
+ molestia:'Hacela con las rodillas apoyadas y dobladas. Si el dolor sigue, pará y consultá.',
+ vistas:[['Frente',0,.08],['3/4',-28,.22],['Arriba',0,1]],giro:[-45,45],fases:[.5,1.1,2.4,1.1],
+ pasos:[['Ubicá el codo','Debajo del hombro, con el antebrazo hacia adelante.',0],['Levantá la cadera','Empujá el piso con el antebrazo y apretá el costado.',.6],['Aguantá respirando','Una línea recta de los pies a la cabeza.',1],['Cortá a tiempo','Cuando la cadera empieza a caer, bajá y cambiá de lado.',.3]],
+ modos:[{n:'Técnica correcta',d:'Línea recta de pies a cabeza, cadera arriba y pecho al frente.'},
+ {n:'Error: dejar caer la cadera',d:'El oblicuo deja de sostener. Subila o cortá la serie.',cae:1},
+ {n:'Error: girar el pecho al piso',d:'Se vuelve una plancha común. Un hombro va justo arriba del otro.',gira:1},
+ {n:'Error: codo lejos del hombro',d:'Carga el hombro de más. Acercalo hasta que quede justo debajo.',lejos:1}]
 }];

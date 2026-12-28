@@ -7,16 +7,18 @@ const ent=(x,a,b,d)=>{const n=Math.round(num(x)??d);return Math.min(b,Math.max(a
 const arr=x=>Array.isArray(x)?x:[];
 // Plan de 4 días. "pares" son los ejercicios que se hacen alternados, una serie de cada uno.
 const PLAN=()=>[
- {id:'d13',nombre:'Días 1 y 3',items:['press-plano-barra','sentadilla-goblet','press-hombros','sentadilla-bulgara','triceps-polea','gemelos'],pares:[['press-plano-barra','sentadilla-goblet'],['press-hombros','sentadilla-bulgara'],['triceps-polea','gemelos']]},
- {id:'d24',nombre:'Días 2 y 4',items:['peso-muerto-rumano','jalon-pecho','remo-polea','camilla-isquios','face-pull','biceps','plancha'],pares:[['peso-muerto-rumano','jalon-pecho'],['remo-polea','camilla-isquios'],['face-pull','biceps']]}];
+ {id:'d13',nombre:'Días 1 y 3',items:['press-plano-barra','sentadilla-goblet','press-hombros','sentadilla-bulgara','triceps-polea','gemelos','crunch','plancha-lateral'],pares:[['press-plano-barra','sentadilla-goblet'],['press-hombros','sentadilla-bulgara'],['triceps-polea','gemelos'],['crunch','plancha-lateral']]},
+ {id:'d24',nombre:'Días 2 y 4',items:['peso-muerto-rumano','jalon-pecho','remo-polea','camilla-isquios','face-pull','biceps','encogimiento-inverso','plancha'],pares:[['peso-muerto-rumano','jalon-pecho'],['remo-polea','camilla-isquios'],['face-pull','biceps'],['encogimiento-inverso','plancha']]}];
 // ---- datos (quedan solo en este teléfono) ----
 function limpiar(o){
  o=o&&typeof o==='object'?o:{};
  const propios=arr(o.propios).map(e=>({id:String(e.id),nombre:String(e.nombre),grupo:'Sin animación',series:ent(e.series,1,10,3),rmin:ent(e.rmin,1,100,8),rmax:ent(e.rmax,1,100,12),desc:ent(e.desc,0,600,60)}));
  let rutinas=arr(o.rutinas).map(r=>({id:String(r.id),nombre:String(r.nombre),items:arr(r.items).map(String),pares:arr(r.pares).filter(p=>Array.isArray(p)&&p.length===2).map(p=>p.map(String))}));
  if(!rutinas.length)rutinas=PLAN();
+ // Plan 2: suma los abdominales a las rutinas que ya estaban, sin tocar el resto.
+ else if(o.plan===1)for(const[id,par]of[['d13',['crunch','plancha-lateral']],['d24',['encogimiento-inverso','plancha']]]){const r=rutinas.find(r=>r.id===id);if(r){r.items=[...r.items.filter(x=>!par.includes(x)),...par];r.pares.push(par)}}
  const sesiones=arr(o.sesiones).map(s=>({id:String(s.id),fecha:Number(s.fecha)||0,rutina:String(s.rutina),items:arr(s.items).map(i=>({id:String(i.id),nombre:String(i.nombre),sets:arr(i.sets).map(t=>({kg:num(t.kg),reps:num(t.reps)||0}))}))}));
- return{v:1,plan:1,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0,copia:Number(o.copia)||0};
+ return{v:1,plan:2,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0,copia:Number(o.copia)||0};
 }
 let S;try{const g=localStorage.getItem(CL),o=JSON.parse(g);
  // Una sola vez: reemplaza los datos de prueba por el plan de 4 días y deja lo anterior guardado aparte.
