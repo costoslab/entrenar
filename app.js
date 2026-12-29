@@ -8,7 +8,7 @@ const arr=x=>Array.isArray(x)?x:[];
 // Plan de 4 días. "pares" son los ejercicios que se hacen alternados, una serie de cada uno.
 const CALOR=['mov-gato','mov-cadera','mov-hombros'],ABD=['crunch','plancha-lateral','encogimiento-inverso','plancha'];
 const PLAN=()=>[
- {id:'d13',nombre:'Días 1 y 3',items:[...CALOR,'crunch','plancha-lateral','press-plano-barra','sentadilla-goblet','press-hombros','sentadilla-bulgara','triceps-polea','gemelos'],pares:[['crunch','plancha-lateral'],['press-plano-barra','sentadilla-goblet'],['press-hombros','sentadilla-bulgara'],['triceps-polea','gemelos']]},
+ {id:'d13',nombre:'Días 1 y 3',items:[...CALOR,'crunch','plancha-lateral','press-plano-barra','sentadilla-goblet','press-inclinado','aductores-cajones','triceps-polea','gemelos','vuelos-laterales'],pares:[['crunch','plancha-lateral'],['press-plano-barra','sentadilla-goblet'],['press-inclinado','aductores-cajones'],['triceps-polea','gemelos']]},
  {id:'d24',nombre:'Días 2 y 4',items:[...CALOR,'encogimiento-inverso','plancha','peso-muerto-rumano','jalon-pecho','remo-polea','camilla-isquios','face-pull','biceps'],pares:[['encogimiento-inverso','plancha'],['peso-muerto-rumano','jalon-pecho'],['remo-polea','camilla-isquios'],['face-pull','biceps']]}];
 // ---- datos (quedan solo en este teléfono) ----
 function limpiar(o){
@@ -20,8 +20,10 @@ function limpiar(o){
  else if(o.plan===1)for(const[id,par]of[['d13',['crunch','plancha-lateral']],['d24',['encogimiento-inverso','plancha']]]){const r=rutinas.find(r=>r.id===id);if(r){r.items=[...r.items.filter(x=>!par.includes(x)),...par];r.pares.push(par)}}
  // Plan 3: calentamiento primero, después abdominales y después el resto, en el orden que estaba.
  if(o.plan<3)for(const r of rutinas)if(r.id==='d13'||r.id==='d24'){const q=r.items.filter(x=>!CALOR.includes(x));r.items=[...CALOR,...q.filter(x=>ABD.includes(x)),...q.filter(x=>!ABD.includes(x))]}
+ // Plan 4: cambios en los días 1 y 3 (press inclinado, aductores y vuelos laterales).
+ if(o.plan<4){const r=rutinas.find(r=>r.id==='d13'),C={'press-hombros':'press-inclinado','sentadilla-bulgara':'aductores-cajones'},f=x=>C[x]||x;if(r){r.items=[...new Set([...r.items.map(f),'vuelos-laterales'])];r.pares=r.pares.map(p=>p.map(f))}}
  const sesiones=arr(o.sesiones).map(s=>({id:String(s.id),fecha:Number(s.fecha)||0,rutina:String(s.rutina),items:arr(s.items).map(i=>({id:String(i.id),nombre:String(i.nombre),sets:arr(i.sets).map(t=>({kg:num(t.kg),reps:num(t.reps)||0}))}))}));
- return{v:1,plan:3,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0,copia:Number(o.copia)||0};
+ return{v:1,plan:4,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},fin:Number(o.fin)||0,copia:Number(o.copia)||0};
 }
 let S;try{const g=localStorage.getItem(CL),o=JSON.parse(g);
  // Una sola vez: reemplaza los datos de prueba por el plan de 4 días y deja lo anterior guardado aparte.

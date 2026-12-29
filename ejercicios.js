@@ -205,7 +205,7 @@ const EJERCICIOS=[{
  {n:'Error: despegar la cola',d:'Lo convertís en press plano y arqueás la espalda. Bajá el peso.',cola:1},
  {n:'Error: recorrido corto',d:'Usá menos peso y extendé los brazos en cada repetición.',corto:.55}]
 },{
- id:'vuelos-laterales',nombre:'Vuelos laterales',grupo:'Hombros',series:3,rmin:12,rmax:15,desc:60,rir:2,suma:'el peso de las mancuernas, de a poco',tipo:'fig',pose:'vuelos',centro:[4,175,1.06],piso:[-60,70,75],mus:{delt:1,trapecio:.3},
+ id:'vuelos-laterales',nombre:'Vuelos laterales',grupo:'Hombros',series:2,rmin:12,rmax:15,desc:60,rir:2,suma:'el peso de las mancuernas, de a poco',tipo:'fig',pose:'vuelos',centro:[4,175,1.06],piso:[-60,70,75],mus:{delt:1,trapecio:.3},
  musculos:'Deltoides lateral. Ayuda el trapecio.',
  armado:'De pie, una mancuerna liviana en cada mano, a los costados. Codos apenas flexionados y tronco un poquito inclinado hacia adelante.',
  molestia:'Subí un poco menos y llevá los brazos algo hacia adelante. Si el dolor sigue, pará y consultá.',
