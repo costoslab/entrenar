@@ -282,4 +282,26 @@ const EJERCICIOS=[{
  {n:'Error: arquear la espalda',d:'Se ve mejor de lado. Metés la espalda para ganar altura: subí menos.',arquea:1},
  {n:'Error: despegar las manos',d:'Se ve mejor de lado. Frená donde todavía tocan la pared.',despega:1},
  {n:'Error: encoger los hombros',d:'Mantenelos lejos de las orejas.',encoge:1}]
+},{
+ id:'serrucho',nombre:'Serrucho',grupo:'Espalda: dorsal',series:3,rmin:8,rmax:12,desc:90,rir:2,lado:' por brazo',suma:'el peso de la mancuerna',tipo:'fig',pose:'serrucho',centro:[12,112,1.15],piso:[-125,170,60],mus:{dorsal:1,trapecio:.7,biceps:.6,delt:.4},
+ musculos:'Dorsal ancho, trapecio medio y romboides. Ayudan el bíceps y el deltoides posterior.',
+ armado:'También se llama remo a un brazo. Apoyá en el banco una rodilla y la mano del mismo lado; el otro pie va firme en el piso. La mancuerna cuelga del brazo libre, debajo del hombro. Una serie son los dos brazos.',
+ seguridad:'Para levantar la mancuerna del piso, doblá las rodillas y mantené la espalda recta. Empezá por el brazo más débil y hacé lo mismo con el otro.',
+ molestia:'Bajá el peso y apretá el abdomen antes de tirar. También podés hacer remo con el pecho apoyado. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
+ vistas:[['3/4',32,.2],['Lado',0,.06],['Atrás',75,.12]],giro:[-40,85],fases:[.6,1.1,.6,2],
+ pasos:[['Espalda como una mesa','Brazo estirado, abdomen firme y mirada al piso, un poco adelante.',0],['Tirá hacia la cadera','El codo sube pegado al cuerpo, como serruchando. Exhalá.',.5],['Mancuerna al costado de la panza','Apretá el omóplato un segundo, sin girar el tronco.',1],['Bajá en 2 segundos','Hasta estirar el brazo por completo. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'Espalda recta y quieta, codo cerca del cuerpo y mancuerna hacia la cadera.'},
+ {n:'Error: tirar hacia el hombro',d:'El codo se abre y el dorsal trabaja menos. Llevá la mancuerna a la cadera.',hombro:1},
+ {n:'Error: redondear la espalda',d:'Carga la zona baja. Sacá pecho y alargá el cuello.',cur:1},
+ {n:'Error: dar tirones',d:'Si arrancás con envión, es mucho peso. Subí parejo y bajá lento.',fases:[.05,.35,.05,.4]}]
 }];
+// Grupos de la pantalla Ejercicios. Un ejercicio que no figure acá aparece en "Otros".
+const GRUPOS=[
+ ['piernas','Piernas',['sentadilla-goblet','sentadilla-bulgara','estocadas','aductores-cajones','peso-muerto-rumano','camilla-isquios','gemelos']],
+ ['pecho','Pecho',['press-plano-barra','press-inclinado','fondos']],
+ ['espalda','Espalda',['remo-polea','serrucho','jalon-pecho']],
+ ['hombros','Hombros',['press-hombros','vuelos-laterales','face-pull']],
+ ['brazos','Brazos',['biceps','triceps-polea']],
+ ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral']],
+ ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros']],
+ ['otros','Otros',[]]];

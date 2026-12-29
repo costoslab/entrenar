@@ -49,9 +49,14 @@ inclinado(t,m){const q=t*(m.corto||1),up=m.cola?24*q:0,asi=[0,66],cad=[0+up*.3,6
   return{cad:[x,y],le,cur:m.arquea?-40*t:0,hl:m.arquea?-6:le*.35,una:-1,A:{pie:[46,9,15],rod:[1,.6,0]},B:{R:[-40,10,14],pie:[-118,11,14],punta:[-142,7,15]},man:[x+12,y+13,31],codo:[-.5,0,1],guia:[[x-26,y,0],[x-26,y+140,0]]}},
  pared(t,m){const S=[-2,285],su=m.encoge?14:4*t,x=m.despega?26*t:-8;
   return{cad:[m.arquea?14*t:0,172.5],le:m.arquea?-1-6*t:0,cur:m.arquea?-26*t:0,hl:0,su,pie:[12,9,17],man:[x,S[1]+30+72*t,82-34*t],codo:[0,-.6,1],guia:m.encoge?[[0,286,-70],[0,286,70]]:m.arquea||m.despega?[[-20,150,60],[-20,385,60]]:null}},
+ serrucho(t,m){const fi=m.cur?26:0,S=[112,158],f=m.hombro?[104,124]:[56,128];
+  return{cad:[0,142],le:82-.4*fi,cur:fi/.75,hl:m.cur?95:62,una:1,solo:1,A:{pie:[-14,9,24],rod:[1,0,.1]},B:{R:[0,58,18],pie:[-78,57,18],punta:[-102,54,19]},manB:[113,56,-26],
+   manA:[S[0]+(f[0]-S[0])*t,54+(f[1]-54)*t+(m.hombro?0:-10*Math.sin(Math.PI*t)),32+(m.hombro?22*t:0)],codo:m.hombro?[-.3,.6,1]:[-.45,1,.1],mancA:1,guia:m.hombro?[[60,128,34],[140,128,34]]:[[-8,172,0],[118,188,0]]}},
  plancha(t,m){const d=m.dy?m.dy*Math.min(1,.55+.45*t):Math.sin(t*3.14)*1.2,cad=[0,50+d],S=[112,67],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
   return{cad,le,cur:0,hl:m.cuello?128:84,pie:[-160,28,14],punta:[-156,5,15],rod:[0,-1,0],E:[110,12,26],man:[160,11,18],guia:m.cuello?[[60,75,0],[175,88,0]]:[[-150,45,0],[112,82,0]]}}
 };
+// Figura quieta y chica para las listas.
+function miniatura(E){const c=document.createElement('div'),p=['','',E.mini??.9];crearVisor(c,{...E,modos:[E.modos[0]],pasos:[p,p,p,p]})();c.querySelector('.pasos button').onclick();const s=c.querySelector('svg');s.setAttribute('aria-hidden','true');s.removeAttribute('role');s.setAttribute('class','mini');return s.outerHTML}
 // Dibuja y anima la figura de un ejercicio dentro de "caja". Devuelve una función para apagarla.
 function crearVisor(caja,E0){
 const INK='#17130a',SK='#f7e3cf',STEPS=E0.pasos,M=E0.modos,UP0=E0.u0,FO0=E0.f0,q=s=>caja.querySelector(s),qa=s=>caja.querySelectorAll(s);
@@ -355,6 +360,7 @@ function dibFig(t){
   aductores(){for(const z of[-1,1])K(-30,40,0,30,Math.min(z*32,z*78),Math.max(z*32,z*78))},
   fondos(){for(const z of[-37,37]){T([-50,3,z],[-50,175,z],8);T([50,3,z],[50,175,z],8);T([-62,3,z],[62,3,z],8);const A=[-58,171,z],B=[58,171,z];put(med(A,B)-2,bor(A,B,7,BR))}},
   pared(){K(-34,-25,0,395,-95,95,'#c98a12')},
+  serrucho(){for(const x of[-85,118]){T([x,4,-46],[x,4,0],8);T([x,4,-23],[x,40,-23],9)}K(-110,138,38,49,-45,-1)},
   gato(){fd+=pol(caja(-150,105,0,2,-42,42),VI)},flexor(){fd+=pol(caja(-150,-10,0,2,-40,40),VI)},
   lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
@@ -377,7 +383,7 @@ function dibFig(t){
  const H=[];
  for(const z of[1,-1]){const S0=L(113+(p.su||0),0,27*z);const EZ=p.E||(z>0?p.EA:p.EB)&&[...(z>0?p.EA:p.EB).slice(0,2),(z>0?p.EA:p.EB)[2]];let h=(z>0?p.manA:p.manB)||(p.manL&&L(p.manL[0],p.manL[1],p.manL[2]*z))||[p.man[0],p.man[1],p.man[2]*z];const v=h.map((x,i)=>x-S0[i]),D=Math.hypot(...v);if(!EZ&&D>106.5)h=S0.map((x,i)=>x+v[i]*106.5/D);
   const E=EZ?[EZ[0],EZ[1],EZ[2]*z]:ik(S0,h,55,52,(p.codo||[-1,0,.2]).map((x,i)=>i===2?x*z:x)),atr=s>.5?4:0;H.push(h);
-  put(med(S0,E)+3+atr,bor(S0,E,18,SK)+bor(S0,mix(S0,E,.28),18,'#fff')+raya(E,S0,.12,.62,-1,3,9,'triceps')+raya(E,S0,.15,.65,1,3,9,'biceps')+(mu.delt?tra(S0,mix(S0,E,.24),12,RO,V('delt')):''));
+  put(med(S0,E)+3+atr,bor(S0,E,18,SK)+bor(S0,mix(S0,E,.28),18,'#fff')+raya(E,S0,.12,.62,-1,3,9,'triceps')+(p.solo&&p.solo!==z?'':raya(E,S0,.15,.65,1,3,9,'biceps'))+(mu.delt&&!(p.solo&&p.solo!==z)?tra(S0,mix(S0,E,.24),12,RO,V('delt')):''));
   put(med(E,h)+5+atr,bor(E,h,14,SK));const g=P(h);
   const manc=p.manc||(p.mancA&&z>0?'x':0);let x=`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="9" fill="${SK}" stroke="${INK}" stroke-width="2.5"/>`;
   if(manc){const dis=(q0,q1)=>[q0,q1].flatMap(q=>Array.from({length:14},(_,i)=>{const C=11*Math.cos(i*Math.PI/7),Q=11*Math.sin(i*Math.PI/7);return P(manc==='x'?[h[0]+q,h[1]+Q,h[2]+C]:[h[0]+C,h[1]+Q,h[2]+q])})),fr=manc==='x'?s<=0:c>0,z0=[pol(dis(-23,-13),INK),pol(dis(13,23),INK)];if(!fr)z0.reverse();
@@ -396,7 +402,7 @@ function dibFig(t){
  fig.innerHTML=`<g transform="translate(0 72) scale(${ES})" fill="none" stroke-linecap="round" stroke-linejoin="round">${fd}${it.map(x=>x[1]).join('')}${g}</g>`+cruz();
 }
 function ui(){q('[data-p]').textContent=playing?'Pausar':'Seguir';q('[data-s]').setAttribute('aria-pressed',slow);qa('[data-v]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===vi));qa('.modos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));draw()}
-const up=()=>scrollTo(0,0);
+const up=()=>{if(caja.isConnected)scrollTo(0,0)};
 qa('.modos button').forEach((b,i)=>b.onclick=()=>{mode=i;fix=-1;T=.6;playing=true;ui();up()});
 qa('.pasos button').forEach((b,i)=>b.onclick=()=>{mode=0;fix=i;playing=false;ui();up()});
 q('[data-p]').onclick=()=>{playing=!playing;if(playing&&fix>=0){const f=FS();T=[0,f[0]+f[1]*.5,f[0]+f[1],f[0]+f[1]+f[2]+f[3]*.5][fix];fix=-1}ui()};
