@@ -147,9 +147,9 @@ const EJERCICIOS=[{
  {n:'Error: adelantar los codos',d:'Trabaja el hombro y el bíceps descansa arriba. Dejalos al costado.',codos:1},
  {n:'Error: no bajar del todo',d:'Estirá el brazo en cada repetición, aunque tengas que usar menos peso.',corto:.6}]
 },{
- id:'plancha',nombre:'Plancha',grupo:'Abdomen',series:2,rmin:20,rmax:40,desc:60,seg:true,suma:'la dificultad: levantá un pie unos segundos, alternando',tipo:'fig',pose:'plancha',centro:[2,70,1.02],piso:[-185,195,60],mus:{abdomen:1,gluteo:.5,delt:.3},
+ id:'plancha',sp:true,nombre:'Plancha',grupo:'Abdomen',series:2,rmin:20,rmax:40,desc:60,seg:true,suma:'la dificultad: levantá un pie unos segundos, alternando',tipo:'fig',pose:'plancha',centro:[2,70,1.02],piso:[-185,195,60],mus:{abdomen:1,gluteo:.5,delt:.3},
  musculos:'Abdomen y zona media. Ayudan glúteos y hombros.',
- armado:'Boca abajo, apoyado en los antebrazos y las puntas de los pies. Codos justo debajo de los hombros. No lleva peso: anotá los segundos que aguantaste.',
+ armado:'Boca abajo, apoyado en los antebrazos y las puntas de los pies. Codos justo debajo de los hombros. Anotá los segundos que aguantaste.',
  seguridad:'La serie termina cuando se cae la cadera, no cuando se acaba el tiempo. No aguantes la respiración.',
  molestia:'Apoyá las rodillas o hacela con los antebrazos sobre un banco. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
  vistas:[['Lado',0,.05],['3/4',28,.25],['Arriba',0,1]],giro:[-35,50],fases:[.4,1.2,2.4,1.2],
@@ -170,9 +170,9 @@ const EJERCICIOS=[{
  {n:'Error: sentarse del todo',d:'Terminan trabajando los flexores de la cadera. Subí menos y apretá más.',sube:1},
  {n:'Error: hacerlo con envión',d:'Muchas y rápidas rinden poco. Pausa arriba y bajada lenta.',fases:[.05,.35,.02,.35]}]
 },{
- id:'encogimiento-inverso',nombre:'Encogimiento inverso',grupo:'Abdomen: parte baja',series:2,rmin:8,rmax:15,desc:45,rir:2,suma:'la dificultad: bajá más lento, en 4 segundos',tipo:'fig',pose:'inverso',centro:[-40,72,1.2],piso:[-180,105,60],mus:{abdomen:1},
+ id:'encogimiento-inverso',sp:true,nombre:'Encogimiento inverso',grupo:'Abdomen: parte baja',series:2,rmin:8,rmax:15,desc:45,rir:2,suma:'la dificultad: bajá más lento, en 4 segundos',tipo:'fig',pose:'inverso',centro:[-40,72,1.2],piso:[-180,105,60],mus:{abdomen:1},
  musculos:'Recto abdominal, con más énfasis en la parte baja. Ayudan los flexores de la cadera.',
- armado:'Boca arriba, brazos al costado con las palmas en el piso. Muslos en vertical y rodillas a 90 grados. No lleva peso: dejá vacía la casilla de kilos.',
+ armado:'Boca arriba, brazos al costado con las palmas en el piso. Muslos en vertical y rodillas a 90 grados.',
  molestia:'Hacé menos recorrido y no bajes los pies más allá de la posición inicial. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
  vistas:[['3/4',-28,.25],['Lado',0,.06],['Arriba',0,1]],giro:[-50,40],fases:[.5,1.1,.6,2],
  pasos:[['Muslos en vertical','Espalda baja apoyada y abdomen firme.',0],['Enrollá la cadera','Llevá las rodillas hacia el pecho. Exhalá.',.5],['La cola se despega','Unos centímetros alcanzan. Apretá un segundo.',1],['Bajá en 2 segundos','Apoyá la cola despacio y frená con los muslos en vertical. Inhalá.',.4]],
@@ -181,7 +181,7 @@ const EJERCICIOS=[{
  {n:'Error: mover solo las piernas',d:'Si la cola no se despega, trabaja sobre todo la cadera. Enrollá la pelvis.',solo:1},
  {n:'Error: bajar de más y arquear',d:'La espalda baja se despega del piso. Frená con los muslos en vertical.',bajo:1}]
 },{
- id:'plancha-lateral',nombre:'Plancha lateral',grupo:'Abdomen: oblicuos',series:2,rmin:15,rmax:30,desc:45,seg:true,lado:' por lado',suma:'la dificultad: levantá la pierna de arriba',tipo:'fig',pose:'lateral',centro:[172,72,1.02],piso:[-20,364,66],mus:{oblicuo:1,delt:.3},
+ id:'plancha-lateral',sp:true,nombre:'Plancha lateral',grupo:'Abdomen: oblicuos',series:2,rmin:15,rmax:30,desc:45,seg:true,lado:' por lado',suma:'la dificultad: levantá la pierna de arriba',tipo:'fig',pose:'lateral',centro:[172,72,1.02],piso:[-20,364,66],mus:{oblicuo:1,delt:.3},
  musculos:'Oblicuos y zona media. Ayudan el glúteo medio y el hombro de apoyo.',
  armado:'De costado, apoyado en un antebrazo, con el codo justo debajo del hombro y los pies uno sobre el otro. Una serie son los dos lados: anotá los segundos del lado que menos aguantó.',
  seguridad:'Empezá por el lado más débil y hacé el mismo tiempo con el otro. No aguantes la respiración.',
@@ -192,4 +192,94 @@ const EJERCICIOS=[{
  {n:'Error: dejar caer la cadera',d:'El oblicuo deja de sostener. Subila o cortá la serie.',cae:1},
  {n:'Error: girar el pecho al piso',d:'Se vuelve una plancha común. Un hombro va justo arriba del otro.',gira:1},
  {n:'Error: codo lejos del hombro',d:'Carga el hombro de más. Acercalo hasta que quede justo debajo.',lejos:1}]
+},{
+ id:'press-inclinado',nombre:'Press inclinado con mancuernas',grupo:'Pecho: parte alta',series:3,rmin:8,rmax:12,desc:90,rir:2,suma:'el peso de las mancuernas',tipo:'fig',pose:'inclinado',centro:[-30,125,1.15],piso:[-140,120,60],mus:{pecto:1,delt:.8,triceps:.6},
+ musculos:'Pectoral mayor, con más trabajo en la parte alta. Ayudan el deltoides anterior y el tríceps.',
+ armado:'Banco inclinado a unos 30 grados: si lo ponés más vertical, trabaja más el hombro. Pies firmes, omóplatos juntos y una mancuerna en cada mano a los costados del pecho.',
+ seguridad:'Subí las mancuernas apoyándolas en los muslos y ayudándote con las rodillas. Si no podés terminar, bajalas al pecho y después a los muslos.',
+ molestia:'Bajá la inclinación, acercá más los codos al cuerpo y usá menos peso. Si el dolor sigue, pará y consultá.',
+ vistas:[['3/4',-38,.2],['Lado',0,.06],['Arriba',0,1]],giro:[-80,25],fases:[.6,1.2,.4,2.2],
+ pasos:[['Mancuernas al costado del pecho','Codos en diagonal, ni pegados ni abiertos del todo. Inhalá.',0],['Empujá hacia arriba','Las manos suben y se acercan un poco. Exhalá.',.5],['Brazos arriba','Sobre los hombros, sin chocar las mancuernas.',1],['Bajá en 2 segundos','Hasta sentir el estiramiento en el pecho.',.4]],
+ modos:[{n:'Técnica correcta',d:'Codos en diagonal, omóplatos juntos y cola apoyada.'},
+ {n:'Error: codos muy abiertos',d:'Se ve mejor desde arriba. Carga el hombro: acercalos en diagonal.',abre:1},
+ {n:'Error: despegar la cola',d:'Lo convertís en press plano y arqueás la espalda. Bajá el peso.',cola:1},
+ {n:'Error: recorrido corto',d:'Usá menos peso y extendé los brazos en cada repetición.',corto:.55}]
+},{
+ id:'vuelos-laterales',nombre:'Vuelos laterales',grupo:'Hombros',series:3,rmin:12,rmax:15,desc:60,rir:2,suma:'el peso de las mancuernas, de a poco',tipo:'fig',pose:'vuelos',centro:[4,175,1.06],piso:[-60,70,75],mus:{delt:1,trapecio:.3},
+ musculos:'Deltoides lateral. Ayuda el trapecio.',
+ armado:'De pie, una mancuerna liviana en cada mano, a los costados. Codos apenas flexionados y tronco un poquito inclinado hacia adelante.',
+ molestia:'Subí un poco menos y llevá los brazos algo hacia adelante. Si el dolor sigue, pará y consultá.',
+ vistas:[['Frente',-90,.06],['3/4',-45,.1],['Lado',0,.05]],giro:[-90,20],fases:[.5,1.1,.5,2],
+ pasos:[['Brazos al costado','Hombros lejos de las orejas y abdomen firme.',0],['Abrí los brazos','Guiá el movimiento con los codos. Exhalá.',.5],['A la altura del hombro','Pausa corta, sin subir más.',1],['Bajá en 2 segundos','Frená el peso, no lo dejes caer. Inhalá.',.4]],
+ modos:[{n:'Técnica correcta',d:'Brazos hasta la altura del hombro y tronco quieto.'},
+ {n:'Error: subir de más',d:'Pasando el hombro trabaja más el trapecio. Frená en la línea.',alto:1},
+ {n:'Error: hamacar el cuerpo',d:'Se ve mejor de lado. Si necesitás envión, es mucho peso.',cuerpo:1,fases:[.2,.6,.1,.7]},
+ {n:'Error: encoger los hombros',d:'Bajá los hombros antes de empezar y mantenelos ahí.',encoge:1}]
+},{
+ id:'aductores-cajones',nombre:'Aductores con pesa rusa en cajones',grupo:'Piernas: aductores y glúteos',series:3,rmin:8,rmax:12,desc:90,rir:2,suma:'a una pesa rusa más pesada',tipo:'fig',pose:'aductores',centro:[0,185,1],piso:[-60,75,95],mus:{aductor:1,gluteo:.8,cuad:.6},
+ musculos:'Aductores, glúteo mayor y cuádriceps.',
+ armado:'Un pie en cada cajón, bien separados y con las puntas hacia afuera. La pesa rusa cuelga entre las piernas, con los brazos estirados. Los cajones dejan que la pesa baje más que los pies.',
+ seguridad:'Usá cajones bajos, firmes, iguales y que no patinen: probalos antes sin peso. Aprendelo primero en el piso y subí a los cajones cuando te salga parejo. Que alguien te alcance la pesa la primera vez.',
+ molestia:'Bajá menos y juntá un poco los pies. Si sentís un tirón en la ingle, pará la serie. Si el dolor sigue, consultá.',zona:'la ingle o la rodilla',
+ vistas:[['Frente',-90,.1],['3/4',-45,.18],['Lado',0,.06]],giro:[-90,20],fases:[.7,2.2,.5,1.4],
+ pasos:[['Encontrá el equilibrio','Pies enteros apoyados, pecho erguido y abdomen firme. Tomá aire.',0],['Bajá entre los cajones','Las rodillas se abren hacia las puntas de los pies.',.55],['Muslos casi paralelos','Bajá solo hasta donde la espalda siga recta.',1],['Subí apretando','Empujá con toda la planta y juntá los muslos. Exhalá.',.45]],
+ modos:[{n:'Técnica correcta',d:'Rodillas hacia afuera, espalda recta y bajada lenta.'},
+ {n:'Error: rodillas hacia adentro',d:'Se ve mejor de frente. Empujalas hacia la punta de los pies.',mete:1},
+ {n:'Error: redondear la espalda',d:'Se ve mejor de lado. Bajá menos y sacá pecho.',cur:55},
+ {n:'Error: caer de golpe',d:'Estira el aductor de un tirón. Contá dos segundos al bajar.',fases:[.3,.45,.05,.8]}]
+},{
+ id:'estocadas',nombre:'Estocadas hacia atrás',grupo:'Piernas: cuádriceps y glúteos',series:3,rmin:8,rmax:12,desc:90,rir:2,lado:' por pierna',suma:'el peso de las mancuernas',tipo:'fig',pose:'estocadas',centro:[-30,170,1.08],piso:[-165,75,60],mus:{cuad:1,gluteo:.9,isquio:.4},
+ musculos:'Cuádriceps y glúteo mayor de la pierna de adelante. Ayudan isquiotibiales y aductores.',
+ armado:'De pie, una mancuerna en cada mano. El paso va hacia atrás, que suele ser más amable con la rodilla que hacia adelante. Una serie son las dos piernas.',
+ seguridad:'Hacé la primera serie sin peso. Separá los pies al ancho de la cadera, como sobre dos rieles, para no perder el equilibrio.',
+ molestia:'Hacé el paso más largo y bajá menos. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',-38,.2],['Lado',0,.06],['Frente',-90,.1]],giro:[-90,40],fases:[.6,1.6,.4,1.2],
+ pasos:[['Parate firme','Pecho erguido y peso sobre la pierna que queda adelante.',0],['Paso largo hacia atrás','Apoyá la punta del pie y bajá derecho. Inhalá.',.55],['Rodilla cerca del piso','Muslo de adelante paralelo al piso, talón apoyado.',1],['Volvé con la de adelante','Empujá con toda la planta. Exhalá.',.45]],
+ modos:[{n:'Técnica correcta',d:'Paso largo, bajada vertical y fuerza en la pierna de adelante.'},
+ {n:'Error: paso corto',d:'La rodilla se va muy adelante. Alargá el paso.',corto:1},
+ {n:'Error: inclinar mucho el tronco',d:'Carga la espalda baja y perdés equilibrio. Pecho arriba.',pecho:1},
+ {n:'Error: rodilla hacia adentro',d:'Se ve mejor de frente. Llevala en línea con la punta del pie.',mete:1}]
+},{
+ id:'fondos',nombre:'Fondos en paralelas',grupo:'Pecho y tríceps',series:3,rmin:6,rmax:12,desc:90,rir:2,suma:'la dificultad: menos ayuda, o peso agregado',tipo:'fig',pose:'fondos',centro:[-8,185,1.06],piso:[-85,85,60],mus:{triceps:1,pecto:.9,delt:.5},
+ musculos:'Tríceps, pectoral y deltoides anterior.',
+ armado:'Manos en las paralelas, brazos extendidos y hombros lejos de las orejas. Rodillas dobladas y tronco apenas inclinado. En kilos anotá solo el peso agregado.',
+ seguridad:'Es exigente para el hombro. Si no te salen 6 limpios, usá la máquina asistida o una banda elástica. No bajes más que el codo a 90 grados.',
+ molestia:'No lo fuerces: cambialo por press inclinado o tríceps en polea. Si el dolor sigue, consultá.',
+ vistas:[['3/4',-38,.12],['Lado',0,.05],['Espalda',80,.08]],giro:[-90,90],fases:[.6,2,.3,1.2],
+ pasos:[['Brazos extendidos','Hombros abajo, abdomen firme y cuerpo quieto.',0],['Bajá controlado','Los codos van hacia atrás, no hacia afuera. Inhalá.',.55],['Codos a 90 grados','El hombro no baja más que el codo.',1],['Empujá','Hasta extender los brazos, sin balancearte. Exhalá.',.45]],
+ modos:[{n:'Técnica correcta',d:'Codos hacia atrás, hombros abajo y profundidad controlada.'},
+ {n:'Error: bajar demasiado',d:'Fuerza la parte de adelante del hombro. Frená con el codo a 90 grados.',hondo:1},
+ {n:'Error: hombros en las orejas',d:'Empujá las barras hacia abajo y alargá el cuello antes de empezar.',encoge:1},
+ {n:'Error: abrir los codos',d:'Se ve mejor de atrás. Llevalos hacia atrás, cerca del cuerpo.',abre:1}]
+},{
+ id:'mov-gato',nombre:'Gato y camello',grupo:'Movilidad: columna',series:1,rmin:8,rmax:10,desc:0,cal:true,sp:true,tipo:'fig',pose:'gato',centro:[-20,75,1.2],piso:[-165,130,60],mus:{lumbar:.7,trapecio:.5,abdomen:.7},
+ musculos:'Moviliza toda la columna y despierta el abdomen.',
+ armado:'En cuatro apoyos: manos debajo de los hombros y rodillas debajo de la cadera.',
+ molestia:'Hacé el movimiento más chico. Si el dolor sigue, pará y consultá.',zona:'la espalda',
+ vistas:[['3/4',-30,.2],['Lado',0,.06],['Arriba',0,1]],giro:[-50,50],fases:[.6,2,.6,2],
+ pasos:[['Hundí la panza','Pecho y mirada hacia adelante. Inhalá.',0],['Pasá despacio','Vértebra por vértebra, empezando por la cadera.',.5],['Redondeá la espalda','Empujá el piso y llevá el mentón al pecho. Exhalá.',1],['Volvé sin apuro','Una repetición es ida y vuelta.',.5]],
+ modos:[{n:'Técnica correcta',d:'Se mueve toda la columna, lento y con la respiración.'},
+ {n:'Error: mover solo el cuello',d:'Arrancá desde la cadera y que la cabeza acompañe al final.',cuello:1},
+ {n:'Error: hacerlo rápido',d:'Es movilidad, no fuerza. Dos segundos de ida y dos de vuelta.',fases:[.05,.4,.05,.4]}]
+},{
+ id:'mov-cadera',nombre:'Balanceo de cadera de rodillas',grupo:'Movilidad: cadera',series:1,rmin:8,rmax:10,desc:0,cal:true,sp:true,lado:' por lado',tipo:'fig',pose:'flexor',centro:[-30,130,1.15],piso:[-160,95,60],mus:{cuad:1,abdomen:.4},
+ musculos:'Estira la parte de adelante de la cadera y del muslo de la pierna de atrás.',
+ armado:'Una rodilla en el piso, sobre algo blando, y el otro pie adelante. Manos en la cintura y glúteo de atrás apretado.',
+ molestia:'Doblá la colchoneta para apoyarla mejor y avanzá menos. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',-35,.15],['Lado',0,.06],['Atrás',40,.15]],giro:[-60,60],fases:[.5,1.5,1.2,1.5],
+ pasos:[['Tronco derecho','Apretá el glúteo de la pierna de atrás.',0],['Llevá la cadera adelante','Todo el tronco avanza junto.',.5],['Sentí el estiramiento','Adelante de la cadera de atrás. Respirá.',1],['Volvé','Y repetí. Después cambiá de pierna.',.5]],
+ modos:[{n:'Técnica correcta',d:'Glúteo apretado y tronco vertical: avanza la cadera.'},
+ {n:'Error: arquear la espalda',d:'Se mueve la zona baja y no la cadera. Apretá glúteo y abdomen.',arquea:1},
+ {n:'Error: inclinarse hacia adelante',d:'Se pierde el estiramiento. Mantené el pecho arriba.',pecho:1}]
+},{
+ id:'mov-hombros',nombre:'Deslizamiento de brazos en la pared',grupo:'Movilidad: hombros',series:1,rmin:8,rmax:10,desc:0,cal:true,sp:true,tipo:'fig',pose:'pared',centro:[-4,195,.98],piso:[-40,60,95],mus:{delt:.8,trapecio:.6},
+ musculos:'Moviliza hombros y omóplatos. Trabajan suave el trapecio inferior y el deltoides.',
+ armado:'De espaldas a una pared, con cola, espalda y cabeza apoyadas. Brazos en forma de W, con el dorso de las manos contra la pared.',
+ molestia:'Subí solo hasta donde no moleste. Si el dolor sigue, pará y consultá.',
+ vistas:[['Frente',-90,.05],['3/4',-45,.08],['Lado',0,.05]],giro:[-90,10],fases:[.6,1.8,.5,1.8],
+ pasos:[['Brazos en W','Codos y manos contra la pared, abdomen firme.',0],['Deslizá hacia arriba','Sin despegar las manos. Exhalá.',.5],['Brazos casi estirados','Llegá hasta donde puedas sin arquearte.',1],['Bajá despacio','Llevá los codos hacia las costillas.',.5]],
+ modos:[{n:'Técnica correcta',d:'Manos y espalda pegadas a la pared todo el recorrido.'},
+ {n:'Error: arquear la espalda',d:'Se ve mejor de lado. Metés la espalda para ganar altura: subí menos.',arquea:1},
+ {n:'Error: despegar las manos',d:'Se ve mejor de lado. Frená donde todavía tocan la pared.',despega:1},
+ {n:'Error: encoger los hombros',d:'Mantenelos lejos de las orejas.',encoge:1}]
 }];

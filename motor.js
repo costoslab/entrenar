@@ -31,6 +31,24 @@ crunch(t,m){const q=t*(m.corto||1),cu=m.cuello?14*q:m.sube?22*q:28*q,le=-90+cu*.
   return{cad:[0,172.5],le:0,hl:0,pie:[0,9,8],manA:[12,182,31],codo:[-.3,0,1],EB:[0,Sy+le0,82-(m.lejos?20:0)],manB:[50,Sy+le0+4,-82+(m.lejos?20:0)],
    giro:([x,y,z])=>{const k=Math.max(0,Math.min(1,(y-9)/(Sy-9))),g=w*Math.max(0,Math.min(1,(y-60)/170))*Math.PI/180,X=x*Math.cos(g)-z*Math.sin(g)*(z>0?1:.25),Z=z*Math.cos(g)+x*Math.sin(g)*.4;return[y,Z+16+(m.lejos?52:72)*(y-9)/(Sy-9)+dy*Math.sin(Math.PI*k),X]},
    guia:m.lejos?[[Sy,95,20],[Sy,4,20]]:[[4,16,22],[Sy,m.gira?88:88,22]]}},
+inclinado(t,m){const q=t*(m.corto||1),up=m.cola?24*q:0,asi=[0,66],cad=[0+up*.3,66+up],S=[-92.6,131];
+  return{asi,cad,le:Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI,hl:-55,cur:0,pie:[86,9,24],rod:[.4,1,.3],man:[S[0]+(m.abre?0:16)*(1-q)+4,S[1]+(m.abre?30:34)+(m.abre?74:70)*q,(m.abre?74:56)+(22-(m.abre?74:56))*q],codo:m.abre?[-.5,-.2,1]:[.45,-1,.6],manc:'z',
+   guia:m.cola?[[-30,66,24],[60,66,24]]:m.corto?[[S[0]-30,S[1]+104,0],[S[0]+45,S[1]+104,0]]:null}},
+ vuelos(t,m){const an=(8+(m.alto?122:78)*t)*Math.PI/180,le=m.cuerpo?14-30*Math.sin(Math.PI*Math.min(1,t*.75)):5,S=[Math.sin(le*Math.PI/180)*113,172.5+Math.cos(le*Math.PI/180)*113],su=m.encoge?15*t:0;
+  return{cad:[0,172.5],le,su,pie:[0,9,17],man:[S[0]+14,S[1]+su-103*Math.cos(an),27+103*Math.sin(an)],codo:[-1,.1,0],manc:'x',guia:m.cuerpo?[[0,170,0],[0,325,0]]:[[S[0],286,-145],[S[0],286,145]]}},
+ aductores(t,m){const cad=[-4-24*t,195-103*t],le=5+(m.cur?34:21)*t,b=(le+(m.cur?18*t:0))*Math.PI/180,S=[cad[0]+Math.sin(b)*(m.cur?108:113),cad[1]+Math.cos(b)*(m.cur?108:113)];
+  return{cad,le,cur:(m.cur||0)*t,pie:[0,39,54],abre:15,rod:m.mete?[1,0,-.35]:[.45,0,1],man:[S[0]+4,S[1]-103,7],codo:[-.6,0,.5],pesa:1,guia:m.mete?[[30,40,54],[30,135,54]]:m.cur?[[cad[0]-20,cad[1]+15,0],[cad[0]+50,cad[1]+135,0]]:null}},
+ estocadas(t,m){const c=m.corto,xb=(c?-66:-118)*t,cad=[(c?-10:-48)*t,172.5-(c?74:79)*t],le=3+(m.pecho?44:7)*t,S=[cad[0]+Math.sin(le*Math.PI/180)*113,cad[1]+Math.cos(le*Math.PI/180)*113],yb=9+23*t+16*Math.sin(Math.PI*t);
+  return{cad,le,una:1,A:{pie:[0,9,14],rod:m.mete?[1,.1,-.75*t]:[1,.1,0]},B:{pie:[xb,yb,14],punta:[xb+25-10*t,yb-4-22*t,16],rod:[1,-.4,0]},man:[S[0]+2,S[1]-105,37],codo:[-1,0,0],manc:'x',
+   guia:c?[[29,4,14],[29,125,14]]:m.mete?[[25,6,16],[25,110,16]]:m.pecho?[[cad[0]-22,cad[1],0],[cad[0]-22,cad[1]+150,0]]:[[cad[0]-40,87,14],[62,87,14]]}},
+ fondos(t,m){const hy=180,Sy=m.encoge?hy+88-34*t:hy+103-(m.hondo?84:52)*t,le=6+16*t,S=[10*t,Sy],cad=[S[0]-Math.sin(le*Math.PI/180)*113,S[1]-Math.cos(le*Math.PI/180)*113],k=ptl(cad,14,84),T=ptl(k,-78,80);
+  return{cad,le,su:m.encoge?16:0,hl:le*.5,R:[...k,12],pie:[...T,11],pt:null,man:[0,hy,37],codo:m.abre?[-.35,.1,1]:[-1,.15,.12],guia:m.hondo?[[-60,hy+48,37],[50,hy+48,37]]:m.encoge?[[-45,hy+103,0],[60,hy+103,0]]:null}},
+ gato(t,m){const k=m.cuello?.12:1,fi=(-22+58*t)*k,cad=[-52,94];
+  return{cad,le:77+5*t-.4*fi,cur:fi/.75,hl:(m.cuello?35:55)+(m.cuello?105:72)*t,R:[-52,10,14],pie:[-130,11,14],punta:[-154,7,15],man:[58,7,24],codo:m.codos?[-1,0,.3]:[-1,0,.1],su:m.codos?-4:0,guia:[[-52,112,0],[60,122,0]]}},
+ flexor(t,m){const x=-40+36*t,y=10+Math.sqrt(84*84-(x+40)**2),le=m.arquea?-4-10*t:m.pecho?6+36*t:2-3*t;
+  return{cad:[x,y],le,cur:m.arquea?-40*t:0,hl:m.arquea?-6:le*.35,una:-1,A:{pie:[46,9,15],rod:[1,.6,0]},B:{R:[-40,10,14],pie:[-118,11,14],punta:[-142,7,15]},man:[x+12,y+13,31],codo:[-.5,0,1],guia:[[x-26,y,0],[x-26,y+140,0]]}},
+ pared(t,m){const S=[-2,285],su=m.encoge?14:4*t,x=m.despega?26*t:-8;
+  return{cad:[m.arquea?14*t:0,172.5],le:m.arquea?-1-6*t:0,cur:m.arquea?-26*t:0,hl:0,su,pie:[12,9,17],man:[x,S[1]+30+72*t,82-34*t],codo:[0,-.6,1],guia:m.encoge?[[0,286,-70],[0,286,70]]:m.arquea||m.despega?[[-20,150,60],[-20,385,60]]:null}},
  plancha(t,m){const d=m.dy?m.dy*Math.min(1,.55+.45*t):Math.sin(t*3.14)*1.2,cad=[0,50+d],S=[112,67],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
   return{cad,le,cur:0,hl:m.cuello?128:84,pie:[-160,28,14],punta:[-156,5,15],rod:[0,-1,0],E:[110,12,26],man:[160,11,18],guia:m.cuello?[[60,75,0],[175,88,0]]:[[-150,45,0],[112,82,0]]}}
 };
@@ -333,13 +351,18 @@ function dibFig(t){
   jalon(){torre(116,352,[p.cable[0]*.5+8,340],p.cable);T([-6,4,0],[116,4,0]);T([4,4,0],[4,52,0],10);T([96,4,0],[96,116,0],8);T([96,114,0],[54,114,0],8);K(-24,38,52,61,-24,24);for(const z of[-19,19]){const q=P([52,112,z]);put(q[2]+16,tra([52,112,z-11],[52,112,z+11],24,INK)+tra([52,112,z-11],[52,112,z+11],19,VI))}},
   camilla(){T([-70,4,0],[130,4,0]);T([-60,4,-26],[-60,4,26]);T([125,4,-26],[125,4,26]);T([-52,4,0],[-52,44,0],10);T([104,4,0],[104,44,0],10);T([130,20,-24],[130,44,-24],7);T([130,20,24],[130,44,24],7);K(-66,128,43,53,-25,25);
    const k=[-83,60],r=p.rodillo,d=[r[0]-p.R[0],r[1]-p.R[1]],n=[d[1]/80,-d[0]/80],q=[r[0]+n[0]*18-d[0]*.06,r[1]+n[1]*18-d[1]*.06];const pv=[p.R[0],p.R[1]-4];T([-60,46,-33],[...pv,-33],8);put(-60*c,tra([...pv,-33],[...q,-33],8,BR));put(P([...q,0])[2]+20*Math.abs(s),tra([...q,-33],[...q,24],22,INK)+tra([...q,-33],[...q,24],17,VI))},
+  inclinado(){const C=p.asi,v=[.574,.819],u=[-.819,.574],q=(k,n)=>[C[0]+u[0]*k-v[0]*n,C[1]+u[1]*k-v[1]*n];T([-70,4,0],[34,4,0]);T([-70,4,-28],[-70,4,28]);T([34,4,-28],[34,4,28]);T([10,4,0],[10,42,0],10);T([-70,4,0],[-70,96,0],10);K(-12,42,38,48,-24,24);fd+=pol([q(2,17),q(2,27),q(160,17),q(160,27)].flatMap(e=>[-22,22].map(z=>P([...e,z]))),VI)},
+  aductores(){for(const z of[-1,1])K(-30,40,0,30,Math.min(z*32,z*78),Math.max(z*32,z*78))},
+  fondos(){for(const z of[-37,37]){T([-50,3,z],[-50,175,z],8);T([50,3,z],[50,175,z],8);T([-62,3,z],[62,3,z],8);const A=[-58,171,z],B=[58,171,z];put(med(A,B)-2,bor(A,B,7,BR))}},
+  pared(){K(-34,-25,0,395,-95,95,'#c98a12')},
+  gato(){fd+=pol(caja(-150,105,0,2,-42,42),VI)},flexor(){fd+=pol(caja(-150,-10,0,2,-40,40),VI)},
   lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
  gir=!!p.giro;// piernas
- for(const z of[1,-1]){const e=q=>[q[0],q[1],q[2]*z],h=[p.cad[0],p.cad[1],13*z],w=e(p.pie),k=p.R?e(p.R):ik(h,w,84,80,(p.rod||[1,.1,0]).map((v,i)=>i===2?v*z:v));
-  let A,B;if(p.punta){B=e(p.punta);A=mix(w,B,-.22);if(E0.pose==='gemelos')A=[w[0]-7,w[1]-4,w[2]]}else if(p.pt===null){const d=nrm(w.map((v,i)=>v-k[i]));A=[w[0]-d[1]*-6+d[0]*4,w[1]-d[0]*6+d[1]*4,w[2]];B=[w[0]-d[1]*24+d[0]*6,w[1]+d[0]*24+d[1]*6,w[2]+3*z]}else{A=[w[0]-7,w[1]-3,w[2]];B=[w[0]+25,w[1]-4,w[2]+5*z]}
+ for(const z of[1,-1]){const Q={...p,...(z>0?p.A:p.B)},e=q=>[q[0],q[1],q[2]*z],h=[p.cad[0],p.cad[1],13*z],w=e(Q.pie),k=Q.R?e(Q.R):ik(h,w,84,80,(Q.rod||[1,.1,0]).map((v,i)=>i===2?v*z:v));
+  let A,B;if(Q.punta){B=e(Q.punta);A=mix(w,B,-.22);if(E0.pose==='gemelos')A=[w[0]-7,w[1]-4,w[2]]}else if(Q.pt===null){const d=nrm(w.map((v,i)=>v-k[i]));A=[w[0]-d[1]*-6+d[0]*4,w[1]-d[0]*6+d[1]*4,w[2]];B=[w[0]-d[1]*24+d[0]*6,w[1]+d[0]*24+d[1]*6,w[2]+3*z]}else{A=[w[0]-7,w[1]-3,w[2]];B=[w[0]+25,w[1]-4,w[2]+(p.abre||5)*z]}
   seg(A,B,12,'#fff',-1);put(med(k,w),bor(k,w,17,SK)+raya(w,k,.5,.88,-1,3,11,'gemelo'));
-  put(med(k,h)+.5,tra(k,h,29,INK)+tra(k,h,25,SK)+tra(mix(k,h,.5),h,25,AZ)+raya(k,h,.12,.72,1,4,12,'cuad')+raya(k,h,.1,.78,-1,4,12,'isquio'))}
+  put(med(k,h)+.5,tra(k,h,29,INK)+tra(k,h,25,SK)+tra(mix(k,h,.5),h,25,AZ)+(p.una&&p.una!==z?'':raya(k,h,.12,.72,1,4,12,'cuad')+raya(k,h,.1,.78,-1,4,12,'isquio')+(mu.aductor?tra(add(mix(k,h,.15),[4,-5,-5*z],1),add(mix(k,h,.8),[4,-5,-3*z],1),11,RO,V('aductor')):'')))}
  // tronco
  const an=[[-6,24,16],[26,22,14],[58,26,16],[92,30,17],[112,27,14],[121,17,11]],an2=u=>{let i=0;while(i<an.length-2&&u>an[i+1][0])i++;const A=an[i],B=an[i+1],k=(u-A[0])/(B[0]-A[0]);return[A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k]};
  const pt=(u,g)=>{const[W,D]=an2(u);return L(u,-D*Math.cos(g),W*Math.sin(g))},aro=u=>Array.from({length:14},(_,i)=>P(pt(u,i*Math.PI/7)));
@@ -347,7 +370,7 @@ function dibFig(t){
  tr+=tz.map(d=>`<path d="${d}" stroke="${INK}" stroke-width="6"/>`).join('')+tz.map(d=>`<path d="${d}" fill="#fff" stroke="#fff" stroke-width="2"/>`).join('');
  const piel=(B,k)=>{if(!mu[k])return'';let d='';for(const z of[1,-1])for(let i=0;i<B.length-1;i++)for(let j=0;j<5;j++){const g=(n,q)=>z*(B[n][1]+(B[n][2]-B[n][1])*q/5)*R,C=[pt(B[i][0],g(i,j)),pt(B[i][0],g(i,j+1)),pt(B[i+1][0],g(i+1,j+1)),pt(B[i+1][0],g(i+1,j))].map(P);
    if(((C[2][0]-C[0][0])*(C[3][1]-C[1][1])-(C[2][1]-C[0][1])*(C[3][0]-C[1][0]))*z<0)d+=path(C,1)}return d?`<path d="${d}" fill="${RO}" stroke="${RO}" stroke-width="1" opacity="${f(V(k))}"/>`:''};
- tr+=piel([[22,0,10],[40,0,42],[58,3,72],[76,12,88],[92,34,92]],'dorsal')+piel([[70,0,4],[84,0,20],[98,0,42],[112,0,48]],'trapecio')+piel([[4,0,30],[24,0,34],[44,0,22]],'lumbar')+piel([[8,150,180],[30,130,180],[52,125,180],[70,140,180]],'abdomen')+piel([[16,95,128],[34,88,126],[54,86,124],[72,92,126]],'oblicuo')+piel([[14,0,70],[-4,0,75]].reverse(),'gluteo');
+ tr+=piel([[22,0,10],[40,0,42],[58,3,72],[76,12,88],[92,34,92]],'dorsal')+piel([[70,0,4],[84,0,20],[98,0,42],[112,0,48]],'trapecio')+piel([[4,0,30],[24,0,34],[44,0,22]],'lumbar')+piel([[8,150,180],[30,130,180],[52,125,180],[70,140,180]],'abdomen')+piel([[78,118,172],[90,104,176],[102,100,176],[111,112,172]],'pecto')+piel([[16,95,128],[34,88,126],[54,86,124],[72,92,126]],'oblicuo')+piel([[14,0,70],[-4,0,75]].reverse(),'gluteo');
  put(P(L(60,0,0))[2],tr);
  if(mu.gluteo)for(const z of[1,-1]){const g=P(L(-4,-9,19*z));if(z*c>.3)put(g[2]+12,`<circle cx="${f(g[0])}" cy="${f(g[1])}" r="11" fill="${RO}" opacity="${f(V('gluteo'))}"/>`)}
  // brazos
@@ -360,6 +383,7 @@ function dibFig(t){
   if(manc){const dis=(q0,q1)=>[q0,q1].flatMap(q=>Array.from({length:14},(_,i)=>{const C=11*Math.cos(i*Math.PI/7),Q=11*Math.sin(i*Math.PI/7);return P(manc==='x'?[h[0]+q,h[1]+Q,h[2]+C]:[h[0]+C,h[1]+Q,h[2]+q])})),fr=manc==='x'?s<=0:c>0,z0=[pol(dis(-23,-13),INK),pol(dis(13,23),INK)];if(!fr)z0.reverse();
    const e=manc==='x'?[14,0,0]:[0,0,14];x=z0[0]+tra(add(h,e,-1),add(h,e,1),7,INK)+x+z0[1]+`<path d="${path(casco(fr?dis(22.5,23):dis(-23,-22.5)),1)}" stroke="#fff" stroke-width="1.5" opacity=".6"/>`}
   put(g[2]+14,x)}
+ if(p.pesa){const h=mix(H[0],H[1],.5),w=[h[0],h[1]-34,h[2]],q=P(w),d=P(h);put(q[2]+15,`<path d="M${f(d[0]-10)} ${f(q[1]-8)}L${f(d[0]-9)} ${f(d[1]+2)}Q${f(d[0])} ${f(d[1]-5)} ${f(d[0]+9)} ${f(d[1]+2)}L${f(d[0]+10)} ${f(q[1]-8)}" stroke="${INK}" stroke-width="6"/><circle cx="${f(q[0])}" cy="${f(q[1])}" r="18" fill="${INK}"/><circle cx="${f(q[0])}" cy="${f(q[1])}" r="8" stroke="#f4b92f" stroke-width="2"/>`)}
  if(p.barra)put(med(...p.barra)+12,bor(p.barra[0],p.barra[1],3,'#fff'));
  // cabeza: di va del cuello a la coronilla, ca hacia donde mira
  const hl=(p.hl??p.le*.35)*R,di=[Math.sin(hl),Math.cos(hl),0],mi=[Math.cos(hl),-Math.sin(hl),0],cq=L(119,0,0),ce=add(add(cq,di,37),mi,5);seg(cq,add(ce,di,-20),17,SK,-1);
