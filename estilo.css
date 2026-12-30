@@ -45,3 +45,4 @@ header .volver{display:inline-flex;align-items:center;min-height:44px;margin:-10
 .une{display:block;min-height:40px;margin-bottom:-6px;padding:4px 0;background:none;color:var(--mut);font-weight:400;font-size:14px;text-align:left}.une u{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .cuantas{display:flex;align-items:center;gap:6px;margin:8px 0 10px}.cuantas span{margin-right:4px}.cuantas button{min-width:48px;min-height:44px;padding:0}.cuantas button[aria-pressed=true]{background:var(--am);color:#17130a}
 .sep{margin:22px 0 8px}.calor p a{padding:0;text-decoration:underline;text-underline-offset:3px}
+.nota{display:block;margin-top:12px}.nota textarea{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:4px;padding:11px 14px;border:0;border-left:4px solid var(--am);border-radius:8px;background:var(--soft);color:inherit;font:inherit;line-height:1.4;resize:none;overflow:hidden}
