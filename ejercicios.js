@@ -318,6 +318,41 @@ const EJERCICIOS=[{
  {n:'Error: tirar hacia el hombro',d:'El codo se abre y el dorsal trabaja menos. Llevá la mancuerna a la cadera.',hombro:1},
  {n:'Error: redondear la espalda',d:'Carga la zona baja. Sacá pecho y alargá el cuello.',cur:1},
  {n:'Error: dar tirones',d:'Si arrancás con envión, es mucho peso. Subí parejo y bajá lento.',fases:[.05,.35,.05,.4]}]
+},{
+ id:'cinta-inclinada',sp:true,min:true,nombre:'Caminata en cinta con inclinación',grupo:'Cardio',series:1,rmin:20,rmax:30,desc:0,suma:'un punto de inclinación o un poco la velocidad',tipo:'fig',pose:'cinta',mini:.05,centro:[0,175,1.05],piso:[-125,125,60],mus:{gluteo:.8,isquio:.6,cuad:.6,gemelo:1},
+ musculos:'Corazón y pulmones, glúteos, muslos y gemelos. De los tres de cintura, es el que más energía gasta.',
+ armado:'Empezá con 3 a 5 % de inclinación y una velocidad de caminata rápida. El ritmo justo: podés hablar en frases cortas, pero no cantar. Hacelo después de las pesas o en un día libre. También sirve caminar rápido afuera.',
+ seguridad:'Usá la llave de seguridad y subí de a poco. Si sentís dolor en el pecho, mareo o falta de aire que no es normal, pará y consultá. Si hace mucho que no hacés cardio, pedí un control antes.',
+ molestia:'Bajá la inclinación a cero y acortá el paso. Si el dolor sigue, pará y consultá.',zona:'la rodilla, el tendón de Aquiles o la espalda',
+ vistas:[['3/4',-35,.12],['Lado',0,.05],['Frente',-80,.08]],giro:[-90,50],fases:[0,.62,0,.62],
+ pasos:[['Postura alta','Pecho erguido y mirada al frente, no a los pies.',0],['Paso corto y firme','Apoyá el talón y empujá con toda la planta.',.35],['Soltá las barandas','Los brazos se mueven al revés que las piernas.',1],['Ritmo parejo','Respirá sin cortarte. Los últimos 3 minutos, bajá la velocidad.',.6]],
+ modos:[{n:'Técnica correcta',d:'Tronco derecho, brazos sueltos y pasos cortos.'},
+ {n:'Error: colgarse de las barandas',d:'Gastás bastante menos. Si no podés soltarte, bajá la inclinación.',agarra:1},
+ {n:'Error: inclinarse hacia adelante',d:'Carga la espalda baja. Bajá la inclinación y levantá el pecho.',inclina:1},
+ {n:'Error: pasos muy largos',d:'Frenás en cada apoyo y sufre la rodilla. Dá pasos más cortos y seguidos.',largo:1}]
+},{
+ id:'escaladores',sp:true,seg:true,nombre:'Escaladores',grupo:'Cardio y abdomen',series:3,rmin:20,rmax:30,desc:45,suma:'el ritmo',tipo:'fig',pose:'escalador',centro:[-10,75,1.08],piso:[-190,160,60],mus:{abdomen:1,delt:.6,cuad:.6},
+ musculos:'Abdomen y zona media, hombros y flexores de la cadera. Además sube las pulsaciones.',
+ armado:'Posición de plancha con los brazos estirados y las manos debajo de los hombros. Llevás una rodilla al pecho y después la otra, alternando.',
+ seguridad:'Empezá caminando, no corriendo: un pie apoya antes de que salga el otro.',
+ molestia:'Apoyá las manos en un banco en lugar del piso. Si el dolor sigue, pará y consultá.',zona:'la muñeca, el hombro o la espalda baja',
+ vistas:[['3/4',28,.22],['Lado',0,.05],['Arriba',0,1]],giro:[-35,50],fases:[.12,.65,.12,.65],
+ pasos:[['Armá la plancha','Línea recta de la cabeza a los talones, abdomen firme.',0],['Rodilla al pecho','La cadera queda quieta. Exhalá.',.6],['Cambiá de pierna','Una vuelve mientras la otra entra.',1],['Mantené el ritmo','Cortá cuando la cadera empiece a moverse.',.4]],
+ modos:[{n:'Técnica correcta',d:'Cadera quieta y baja, manos debajo de los hombros.'},
+ {n:'Error: levantar la cola',d:'El abdomen trabaja menos. Bajá la cadera hasta la línea.',cola:1},
+ {n:'Error: hundir la cadera',d:'Carga la espalda baja. Apretá glúteos y abdomen o cortá la serie.',cae:1},
+ {n:'Error: ir a las corridas',d:'Rebotás y perdés la postura. Más lento y controlado.',fases:[0,.2,0,.2]}]
+},{
+ id:'vacio-abdominal',sp:true,seg:true,nombre:'Vacío abdominal',grupo:'Abdomen: transverso',series:3,rmin:10,rmax:20,desc:30,suma:'la dificultad: hacelo en cuatro apoyos o de pie',tipo:'fig',pose:'vacio',centro:[-20,55,1.2],piso:[-180,140,60],mus:{abdomen:1},
+ musculos:'Transverso, el músculo profundo que rodea la cintura como una faja. No quema grasa: mejora el control y la postura.',
+ armado:'Boca arriba, rodillas dobladas y pies apoyados. Es más fácil con el estómago vacío, antes de entrenar.',
+ seguridad:'No aguantes el aire: respirá cortito mientras sostenés. Si tenés presión alta, un problema cardíaco o una hernia, consultá antes.',
+ molestia:'Hacelo más suave, sin mover la cadera. Si el dolor sigue, pará y consultá.',zona:'la espalda baja',
+ vistas:[['Lado',0,.05],['3/4',-28,.3],['Arriba',0,1]],giro:[-45,40],fases:[1,1.6,2.4,1.4],
+ pasos:[['Inflá suave la panza','Inhalá por la nariz, sin levantar el pecho.',0],['Soltá todo el aire','Llevá el ombligo hacia la columna.',.55],['Sostené respirando cortito','Los segundos cuentan acá, con la panza hundida.',1],['Aflojá despacio','Volvé a inhalar y repetí.',.3]],
+ modos:[{n:'Técnica correcta',d:'La panza se hunde y la espalda y la cadera no se mueven.'},
+ {n:'Error: empujar la panza afuera',d:'Es lo contrario. Soltá el aire antes de meter el ombligo.',infla:1},
+ {n:'Error: arquear la espalda',d:'Parece que se hunde, pero trabaja la espalda. Dejala apoyada.',arquea:1}]
 }];
 // Grupos de la pantalla Ejercicios. Un ejercicio que no figure acá aparece en "Otros".
 const GRUPOS=[
@@ -326,6 +361,7 @@ const GRUPOS=[
  ['espalda','Espalda',['remo-polea','serrucho','jalon-pecho']],
  ['hombros','Hombros',['press-hombros','vuelos-laterales','face-pull']],
  ['brazos','Brazos',['biceps','triceps-polea']],
- ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral','piernas-obstaculo']],
+ ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral','piernas-obstaculo','vacio-abdominal']],
+ ['cardio','Cardio',['cinta-inclinada','escaladores']],
  ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros']],
  ['otros','Otros',[]]];

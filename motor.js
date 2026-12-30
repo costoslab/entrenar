@@ -61,6 +61,12 @@ inclinado(t,m){const q=t*(m.corto||1),up=m.cola?24*q:0,asi=[0,66],cad=[0+up*.3,6
  serrucho(t,m){const fi=m.cur?26:0,S=[112,158],f=m.hombro?[104,124]:[56,128];
   return{cad:[0,142],le:82-.4*fi,cur:fi/.75,hl:m.cur?95:62,una:1,solo:1,A:{pie:[-14,9,24],rod:[1,0,.1]},B:{R:[0,58,18],pie:[-78,57,18],punta:[-102,54,19]},manB:[113,56,-26],
    manA:[S[0]+(f[0]-S[0])*t,54+(f[1]-54)*t+(m.hombro?0:-10*Math.sin(Math.PI*t)),32+(m.hombro?22*t:0)],codo:m.hombro?[-.3,.6,1]:[-.45,1,.1],mancA:1,guia:m.hombro?[[60,128,34],[140,128,34]]:[[-8,172,0],[118,188,0]]}},
+ cinta(t,m,st){const A0=m.largo?64:38,h=x=>31+.1*x,sw=t=>24*Math.sin(Math.PI*t),v=st===3,xa=A0-2*A0*t,xb=-xa,hy=m.largo?181:191-2*Math.abs(1-2*t),le=m.inclina?26:m.agarra?-7:5,S=[Math.sin(le*Math.PI/180)*113,hy+Math.cos(le*Math.PI/180)*113],br=k=>[S[0]+14+k*30,S[1]-76+Math.abs(k)*8,30];
+  return{cad:[0,hy],le,hl:m.inclina?14:2,inten:.7,A:{pie:[xa,h(xa)+(v?sw(t):0),12],rod:[1,.1,0]},B:{pie:[xb,h(xb)+(v?0:sw(t)),12],rod:[1,.1,0]},codo:[-1,-.3,.1],...(m.agarra?{man:[58,208,36]}:{manA:br(2*t-1),manB:br(1-2*t).map((q,i)=>i===2?-q:q)}),
+   guia:m.inclina?[[0,hy,0],[0,hy+150,0]]:m.largo?[[4,30,40],[4,130,40]]:null}},
+ escalador(t,m){const S=[104,116],y=74+(m.cola?44:0)-(m.cae?30:0),cad=[S[0]-Math.sqrt(113*113-(S[1]-y)**2),y],le=Math.atan2(S[0]-cad[0],S[1]-y)*180/Math.PI,X=cad[0]-Math.sqrt(163*163-(y-24)**2),a0=Math.atan2(24-y,X-cad[0]),pi=t=>{const a=a0+(-.36-a0)*t,x=84*Math.cos(a),dy=Math.max(84*Math.sin(a),13-y),z=Math.sqrt(Math.max(0,84*84-x*x-dy*dy)),b=a0+(-2.9-a0)*t-.6*Math.sin(Math.PI*t),K=[cad[0]+x,y+dy,13+z],w=[K[0]+80*Math.cos(b),Math.max(24,K[1]+80*Math.sin(b))];return{R:K,pie:[...w,13+z*.5],punta:[w[0]+4,w[1]-20,14+z*.5]}};
+  return{cad,le,cur:m.cae?-26:0,hl:74,inten:.8,A:pi(t),B:pi(1-t),man:[106,9,27],codo:[-1,0,.2],guia:[[-150,38,0],[112,122,0]]}},
+ vacio(t,m){return{cad:[0,18],le:-90+(m.arquea?14*t:0),cur:m.arquea?-46*t:0,hl:-90,vacio:m.infla?-1.1*t:m.arquea?.3*t:-.3+1.35*t,inten:t,pie:[96,9,17],rod:[0,1,0],man:[-12,9,50],codo:[0,-.1,1],guia:[[-88,m.infla?46:32,0],[-10,m.infla?46:32,0]]}},
  plancha(t,m){const d=m.dy?m.dy*Math.min(1,.55+.45*t):Math.sin(t*3.14)*1.2,cad=[0,50+d],S=[112,67],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
   return{cad,le,cur:0,hl:m.cuello?128:84,pie:[-160,28,14],punta:[-156,5,15],rod:[0,-1,0],E:[110,12,26],man:[160,11,18],guia:m.cuello?[[60,75,0],[175,88,0]]:[[-150,45,0],[112,82,0]]}}
 };
@@ -338,7 +344,7 @@ function dibBulgara(t){
  const piso=path([[-205,0,-75],[62,0,-75],[62,0,75],[-205,0,75]].map(P),1);
  fig.innerHTML=`<g transform="translate(0 74) scale(1.18)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${piso}" fill="#dc9c14" stroke="#dc9c14" stroke-width="8"/>${it.map(x=>x[1]).join('')}${g}</g>`+cruz();
 }
-function dibFig(t){
+function dibFig(t,st){
  const m=M[mode],a=yaw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),cp=Math.cos(pit),sp=Math.sin(pit),R=Math.PI/180,AZ='#2a4b9b',RO='#d4213d',MAL='#b8152f',BR='#6b5a2a',VI='#5b4b86',[CX,CY,ES]=E0.centro;
  let gir=false;const P=q=>{let[x,y,z]=gir?p.giro(q):q;x-=CX;y-=CY;const d=z*c-x*s;return[x*c+z*s,-y*cp+d*sp,d*cp+y*sp]};
  const f=n=>n.toFixed(1),path=(ps,k)=>'M'+ps.map(p=>f(p[0])+' '+f(p[1])).join('L')+(k?'Z':''),it=[],put=(d,h)=>it.push([d,h]);
@@ -346,7 +352,7 @@ function dibFig(t){
  const seg=(A,B,w,col,k=0)=>put(med(A,B)+k,bor(A,B,w,col)),pol=(ps,col)=>`<path d="${path(casco(ps),1)}" fill="${col}" stroke="${INK}" stroke-width="3"/>`;
  const caja=(x0,x1,y0,y1,z0,z1)=>[x0,x1].flatMap(x=>[y0,y1].flatMap(y=>[z0,z1].map(z=>P([x,y,z]))));
  const ik=(A,B,u,v,hac)=>{const w=B.map((x,i)=>x-A[i]),D=Math.max(8,Math.min(u+v-.2,Math.hypot(...w))),n=nrm(w),k=(u*u-v*v+D*D)/(2*D),r=Math.sqrt(Math.max(0,u*u-k*k)),j=hac.reduce((o,x,i)=>o+x*n[i],0),pe=nrm(hac.map((x,i)=>x-n[i]*j));return A.map((x,i)=>x+n[i]*k+pe[i]*r)};
- const p=POSES[E0.pose](t,m),mu=E0.mus||{},op=(.3+.7*(p.inten??t*(m.corto||1)))*(mode?.65:1),V=k=>op*(mu[k]||0);
+ const p=POSES[E0.pose](t,m,st),mu=E0.mus||{},op=(.3+.7*(p.inten??t*(m.corto||1)))*(mode?.65:1),V=k=>op*(mu[k]||0);
  // músculo pintado sobre un hueso (A abajo, B arriba): lado 1 adelante, -1 atrás; se oculta si queda del otro lado
  const raya=(A,B,i,j,l,d,w,k)=>{if(!mu[k])return'';const n=nrm([(B[1]-A[1])*l,(A[0]-B[0])*l,0]);if((-n[0]*s)*cp+n[1]*sp<-.45)return'';return tra(add(mix(A,B,i),n,d),add(mix(A,B,j),n,d),w,RO,V(k))};
  const cu=p.cur||0,le=u=>(p.le-cu*.45+cu*1.5*Math.max(0,Math.min(1,u/120)))*R;
@@ -376,6 +382,10 @@ function dibFig(t){
   gato(){fd+=pol(caja(-150,105,0,2,-42,42),VI)},flexor(){fd+=pol(caja(-150,-10,0,2,-40,40),VI)},
   obstaculo(){fd+=pol(caja(-14,358,0,3,-48,112),VI);const x=35,z=27,di=(a,b)=>pol([a,b].flatMap(y=>Array.from({length:14},(_,i)=>P([x+12*Math.cos(i*Math.PI/7),y,z+12*Math.sin(i*Math.PI/7)]))),INK);
    put(P([x,18,z])[2],di(3,13)+tra([x,12,z],[x,30,z],7,INK)+tra([x,13,z],[x,29,z],3,'#fff')+di(29,39)+`<path d="${path(Array.from({length:14},(_,i)=>P([x+12*Math.cos(i*Math.PI/7),39,z+12*Math.sin(i*Math.PI/7)])),1)}" stroke="#fff" stroke-width="1.5" opacity=".6"/>`)},
+  cinta(){const y=x=>22+.1*x,q=(x,d)=>[-32,32].map(z=>P([x,y(x)-d,z]));for(const x of[-98,92])T([x,3,-28],[x,3,28],8);T([92,4,0],[92,24,0],9);
+   fd+=pol([-108,-108,102,102].flatMap((x,i)=>q(x,i%2?13:0)),INK)+tra([-104,y(-104)+1,0],[96,y(96)+1,0],3,'#7a6f5c');
+   for(const z of[-37,37]){const A=[98,30,z],B=[104,228,z],C=[44,206,z],D=[103,206,z];put(med(A,B)+z*c*.1,tra(A,B,8,BR));put(med(C,D),bor(C,D,6,BR))}put(P([106,232,0])[2]-4,pol(caja(100,110,222,250,-37,37),VI))},
+  escalador(){fd+=pol(caja(-176,140,0,3,-38,38),VI)},vacio(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},
   lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
  gir=!!p.giro;// piernas
@@ -385,7 +395,7 @@ function dibFig(t){
   put(med(k,h)+.5,tra(k,h,29,INK)+tra(k,h,25,SK)+tra(mix(k,h,.5),h,25,AZ)+(p.una&&p.una!==z?'':raya(k,h,.12,.72,1,4,12,'cuad')+raya(k,h,.1,.78,-1,4,12,'isquio')+(mu.aductor?tra(add(mix(k,h,.15),[4,-5,-5*z],1),add(mix(k,h,.8),[4,-5,-3*z],1),11,RO,V('aductor')):'')))}
  // tronco
  const an=[[-6,24,16],[26,22,14],[58,26,16],[92,30,17],[112,27,14],[121,17,11]],an2=u=>{let i=0;while(i<an.length-2&&u>an[i+1][0])i++;const A=an[i],B=an[i+1],k=(u-A[0])/(B[0]-A[0]);return[A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k]};
- const pt=(u,g)=>{const[W,D]=an2(u);return L(u,-D*Math.cos(g),W*Math.sin(g))},aro=u=>Array.from({length:14},(_,i)=>P(pt(u,i*Math.PI/7)));
+ const pt=(u,g)=>{const[W,D]=an2(u);return L(u,-D*Math.cos(g)*(p.vacio&&Math.cos(g)<0&&u>20&&u<92?1-p.vacio*Math.sin(Math.PI*(u-20)/72):1),W*Math.sin(g))},aro=u=>Array.from({length:14},(_,i)=>P(pt(u,i*Math.PI/7)));
  let tr=pol([-6,10,26].flatMap(aro),AZ);const cor=[26,42,58,75,92,104,112,121],tz=cor.slice(1).map((u,i)=>path(casco([...aro(cor[i]),...aro(u)]),1));
  tr+=tz.map(d=>`<path d="${d}" stroke="${INK}" stroke-width="6"/>`).join('')+tz.map(d=>`<path d="${d}" fill="#fff" stroke="#fff" stroke-width="2"/>`).join('');
  const piel=(B,k)=>{if(!mu[k])return'';let d='';for(const z of[1,-1])for(let i=0;i<B.length-1;i++)for(let j=0;j<5;j++){const g=(n,q)=>z*(B[n][1]+(B[n][2]-B[n][1])*q/5)*R,C=[pt(B[i][0],g(i,j)),pt(B[i][0],g(i,j+1)),pt(B[i+1][0],g(i+1,j+1)),pt(B[i+1][0],g(i+1,j))].map(P);
