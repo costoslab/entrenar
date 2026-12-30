@@ -33,6 +33,9 @@ let S;try{const g=localStorage.getItem(CL),o=JSON.parse(g);
  // Una sola vez: reemplaza los datos de prueba por el plan de 4 días y deja lo anterior guardado aparte.
  if(o&&!o.plan){localStorage.setItem(CL+'-previo',g);S=limpiar();localStorage.setItem(CL,JSON.stringify(S))}else S=limpiar(o)}catch{S=limpiar()}
 function guardar(){try{localStorage.setItem(CL,JSON.stringify(S))}catch{avisar('No se pudo guardar. Revisá el espacio del teléfono.')}}
+// El calentamiento va siempre al principio de la rutina
+const calPrimero=r=>{const c=x=>!!EJERCICIOS.find(e=>e.id===x)?.cal;r.items=[...r.items.filter(c),...r.items.filter(x=>!c(x))]};
+S.rutinas.forEach(calPrimero);
 const todos=()=>[...EJERCICIOS,...S.propios].map(e=>S.ser[e.id]?{...e,series:S.ser[e.id]}:e),ej=id=>todos().find(e=>e.id===id),rut=()=>S.rutinas.find(r=>r.id===S.actual);
 const ultima=id=>{for(let i=S.sesiones.length-1;i>=0;i--){const x=S.sesiones[i].items.find(t=>t.id===id);if(x)return x}};
 const txt=(s,id)=>s.map(t=>ej(id)?.min?t.reps+' min':ej(id)?.seg?(t.kg?ver(t.kg)+' kg, ':'')+t.reps+' s':(t.kg?ver(t.kg)+' kg':'sin peso')+' × '+t.reps).join(', ');
@@ -40,10 +43,11 @@ const par=(r,L,i)=>L[i]&&L[i+1]&&arr(r.pares).some(p=>p.includes(L[i].id)&&p.inc
 const subir=(e,u)=>u&&!e.cal&&u.sets.length>=e.series&&u.sets.every(t=>t.reps>=e.rmax);
 function series(e){if(!Array.isArray(S.borr[e.id])){const u=ultima(e.id);S.borr[e.id]=Array.from({length:e.series},(_,i)=>({kg:u?.sets[Math.min(i,u.sets.length-1)]?.kg??'',reps:'',ok:false}))}return S.borr[e.id]}
 const uni=e=>e.min?'minutos':e.seg?'segundos':'reps';
-const dosis=e=>`${e.min?'':e.series+' × '}${e.rmin} a ${e.rmax} ${uni(e)}${e.lado||''}${e.desc?`, descanso ${e.desc} s`:''}`+(e.rir!=null?`, RIR ${e.rir}`:'');
+const rango=e=>e.rmin===e.rmax?e.rmax:e.rmin+' a '+e.rmax;
+const dosis=e=>`${e.min?'':e.series+' × '}${rango(e)} ${uni(e)}${e.lado||''}${e.desc?`, descanso ${e.desc} s`:''}`+(e.rir!=null?`, RIR ${e.rir}`:'');
 // ---- pantallas ----
 // Calentamiento: una sola ficha con un renglón por ejercicio
-const calor=C=>`<div class="calor"><p><b>Calentamiento</b>Una vuelta de cada uno, sin apuro. Tocá el nombre para ver cómo se hace.</p>${C.map(e=>{const k=!!series(e)[0]?.ok;return`<div><a href="#ver-${esc(e.id)}">${esc(e.nombre)}<span>${e.rmin} a ${e.rmax} veces${e.lado||''}</span></a><button data-a="calor" data-e="${esc(e.id)}" aria-pressed="${k}" aria-label="${esc(e.nombre)}: hecho">${k?'✓':''}</button></div>`}).join('')}</div>`;
+const calor=C=>`<div class="calor"><p><b>Calentamiento</b>Sin apuro y sin cansarte. Tocá el nombre para ver cómo se hace. <a href="#rutina">Cambiar</a></p>${C.map(e=>{const k=!!series(e)[0]?.ok;return`<div><a href="#ver-${esc(e.id)}">${esc(e.nombre)}<span>${e.series>1?e.series+' × ':''}${rango(e)} ${e.seg?'segundos':'veces'}${e.lado||''}</span></a><button data-a="calor" data-e="${esc(e.id)}" aria-pressed="${k}" aria-label="${esc(e.nombre)}: hecho">${k?'✓':''}</button></div>`}).join('')}</div>`;
 function hoy(){const r=rut(),L=r.items.map(ej).filter(Boolean);
  return`<header><h1>${esc(r.nombre)}</h1><p>${new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}</p></header>
  <section><div class="fila"><select class="crece" id="selrut" aria-label="Rutina">${S.rutinas.map(x=>`<option value="${esc(x.id)}" ${x.id===r.id?'selected':''}>${esc(x.nombre)}</option>`).join('')}</select><a class="btn" href="#rutina">Editar</a></div>
@@ -65,9 +69,11 @@ const donde=id=>{const r=S.rutinas.filter(r=>r.items.includes(id)).map(r=>esc(r.
 function sumar(id){const e=ej(id);if(!e)return lista();return`<header><h1>Agregar a rutina</h1><p>${esc(e.nombre)}</p></header><section><p>Tocá los días en que hacés este ejercicio. Si lo tocás de nuevo, lo saca.</p><div class="lista">${S.rutinas.map(r=>{const y=r.items.includes(id);return`<button data-a="enrut" data-r="${esc(r.id)}" data-e="${esc(id)}" aria-pressed="${y}"><b>${esc(r.nombre)}</b>${y?'Agregado':'Tocá para agregar'}</button>`}).join('')}</div></section>
  <section class="fila"><button class="crece" data-a="nuevacon" data-e="${esc(id)}">Crear otra rutina</button><a class="btn crece pri" href="#grupo-${grupoDe(e)}">Listo</a></section>`}
 let abierto='';
+const filas=(r,cal)=>r.items.map((id,i)=>{const e=ej(id),L=r.items.map(ej);return e&&!!e.cal===cal?`<div class="it" data-i="${i}"><button class="asa" data-asa aria-label="Mover ${esc(e.nombre)}. También con las flechas arriba y abajo"><i></i></button><span><b>${esc(e.nombre)}</b>${par(r,L,i)?`<button class="une" data-a="separa" data-i="${i}">Alterna con el de abajo. <u>Separar</u></button>`:par(r,L,i-1)?'<small>Alterna con el de arriba</small>':L[i+1]&&!e.cal&&!L[i+1].cal&&!par(r,L,i+1)?`<button class="une" data-a="combina" data-i="${i}"><u>Combinar con el de abajo</u></button>`:''}</span><button data-a="saca" data-i="${i}" aria-label="Sacar ${esc(e.nombre)}">Sacar</button></div>`:''}).join('');
 function rutina(){const r=rut();return`<header><h1>Editar rutina</h1></header><section><label>Nombre<input id="rn" maxlength="40" value="${esc(r.nombre)}"></label>
- <p class="mut">Arrastrá de las rayitas para cambiar el orden. Para alternar dos ejercicios, ponelos uno debajo del otro y tocá Combinar.</p><div id="orden">${r.items.map((id,i)=>{const e=ej(id),L=r.items.map(ej);return e?`<div class="it" data-i="${i}"><button class="asa" data-asa aria-label="Mover ${esc(e.nombre)}. También con las flechas arriba y abajo"><i></i></button><span><b>${esc(e.nombre)}</b>${par(r,L,i)?`<button class="une" data-a="separa" data-i="${i}">Alterna con el de abajo. <u>Separar</u></button>`:par(r,L,i-1)?'<small>Alterna con el de arriba</small>':L[i+1]&&!e.cal&&!L[i+1].cal&&!par(r,L,i+1)?`<button class="une" data-a="combina" data-i="${i}"><u>Combinar con el de abajo</u></button>`:''}</span><button data-a="saca" data-i="${i}" aria-label="Sacar ${esc(e.nombre)}">Sacar</button></div>`:''}).join('')}</div></section>
- <section><h2>Sumar a esta rutina</h2><div class="lista">${GRUPOS.map(([g,n])=>{const L=delGrupo(g).filter(e=>!r.items.includes(e.id));return L.length?`<details class="gr" data-g="${g}" ${abierto===g?'open':''}><summary>${n} (${L.length})</summary><div class="lista">${L.map(e=>`<button data-a="suma" data-e="${esc(e.id)}"><b>${esc(e.nombre)}</b>${dosis(e)}</button>`).join('')}</div></details>`:''}).join('')||'<p class="mut">Ya están todos. Podés crear más en Ejercicios.</p>'}</div></section>
+ <h2 class="sep">Calentamiento</h2>${filas(r,true)?`<div class="orden">${filas(r,true)}</div>`:'<p class="mut">Esta rutina no tiene calentamiento.</p>'}${(L=>L.length?`<details class="gr" data-g="calentamiento" ${abierto==='calentamiento'?'open':''}><summary>Agregar calentamiento (${L.length})</summary><div class="lista">${L.map(e=>`<button data-a="suma" data-e="${esc(e.id)}"><b>${esc(e.nombre)}</b>${dosis(e)}</button>`).join('')}</div></details>`:'')(todos().filter(e=>e.cal&&!r.items.includes(e.id)))}
+ <h2 class="sep">Ejercicios</h2><p class="mut">Arrastrá de las rayitas para cambiar el orden. Para alternar dos ejercicios, ponelos uno debajo del otro y tocá Combinar.</p><div class="orden">${filas(r,false)}</div></section>
+ <section><h2>Sumar a esta rutina</h2><div class="lista">${GRUPOS.map(([g,n])=>{const L=delGrupo(g).filter(e=>!e.cal&&!r.items.includes(e.id));return L.length?`<details class="gr" data-g="${g}" ${abierto===g?'open':''}><summary>${n} (${L.length})</summary><div class="lista">${L.map(e=>`<button data-a="suma" data-e="${esc(e.id)}"><b>${esc(e.nombre)}</b>${dosis(e)}</button>`).join('')}</div></details>`:''}).join('')||'<p class="mut">Ya están todos. Podés crear más en Ejercicios.</p>'}</div></section>
  <section class="fila"><button class="crece" data-a="nuevarut">Nueva rutina</button><button class="crece" data-a="borrarut">Borrar esta</button></section><section><a class="btn pri ancho" style="justify-content:center" href="#hoy">Listo</a></section>`}
 function historial(){return`<header><h1>Historial</h1><p>${S.sesiones.length} ${S.sesiones.length===1?'entrenamiento':'entrenamientos'}</p></header>
  <section>${S.sesiones.slice(-60).reverse().map(s=>`<div class="ej"><div class="fila"><h3>${esc(new Date(s.fecha).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</h3><button data-a="borrases" data-e="${esc(s.id)}">Borrar</button></div><p class="mut">${esc(s.rutina)}</p>${s.items.map(i=>`<p><b>${esc(i.nombre)}:</b> ${esc(txt(i.sets,i.id))}</p>`).join('')}</div>`).join('')||'<p>Acá van a aparecer tus entrenamientos cuando toques Guardar entrenamiento de hoy.</p>'}</section>
@@ -100,8 +106,8 @@ const A={
   if(!items.length)return avisar('Primero marcá al menos una serie.');
   const f=L.filter(e=>!e.cal).reduce((a,e)=>a+series(e).filter(s=>!s.ok).length,0);if(f&&!confirm(`Quedan ${f} series sin marcar y no se van a guardar. ¿Guardar el resto?`))return;
   S.sesiones.push({id:uid(),fecha:Date.now(),rutina:r.nombre,items});L.forEach(e=>delete S.borr[e.id]);S.actual=S.rutinas[(S.rutinas.indexOf(r)+1)%S.rutinas.length].id;guardar();navigator.storage?.persist?.();location.hash='historial';avisar('Entrenamiento guardado.')},
- suma(b){abierto=b.closest('details')?.dataset.g||'';rut().items.push(b.dataset.e);guardar();pintar()},saca(b){rut().items.splice(b.dataset.i,1);guardar();pintar()},
- enrut(b){const r=S.rutinas.find(r=>r.id===b.dataset.r),id=b.dataset.e;r.items=r.items.includes(id)?r.items.filter(x=>x!==id):[...r.items,id];guardar();pintar()},
+ suma(b){abierto=b.closest('details')?.dataset.g||'';rut().items.push(b.dataset.e);calPrimero(rut());guardar();pintar()},saca(b){rut().items.splice(b.dataset.i,1);guardar();pintar()},
+ enrut(b){const r=S.rutinas.find(r=>r.id===b.dataset.r),id=b.dataset.e;r.items=r.items.includes(id)?r.items.filter(x=>x!==id):[...r.items,id];calPrimero(r);guardar();pintar()},
  nuevacon(b){const n=prompt('Nombre de la rutina (por ejemplo, 3 días - B):','');if(!n?.trim())return;S.rutinas.push({id:uid(),nombre:n.trim().slice(0,40),items:[b.dataset.e],pares:[]});guardar();pintar()},
  nuevarut(){const r={id:uid(),nombre:'Día '+String.fromCharCode(65+S.rutinas.length%26),items:[]};S.rutinas.push(r);S.actual=r.id;guardar();pintar()},
  borrarut(){if(S.rutinas.length<2)return avisar('Tiene que quedar al menos una rutina.');if(!confirm('¿Borrar esta rutina? El historial se conserva.'))return;S.rutinas=S.rutinas.filter(r=>r.id!==S.actual);S.actual=S.rutinas[0].id;guardar();pintar()},
@@ -115,7 +121,7 @@ const A={
  importar(){$('arch').click()}
 };
 // ---- arrastrar para ordenar la rutina ----
-function ordenar(){const t=rut().items,v=[...document.querySelectorAll('#orden .it')].map(x=>+x.dataset.i),r=t.filter((_,i)=>!v.includes(i));rut().items=[...v.map(i=>t[i]),...r];guardar();pintar()}
+function ordenar(){const t=rut().items,v=[...document.querySelectorAll('.orden .it')].map(x=>+x.dataset.i),r=t.filter((_,i)=>!v.includes(i));rut().items=[...v.map(i=>t[i]),...r];guardar();pintar()}
 let arr0=null;
 function mover(){const d=arr0;if(!d)return;const y=d.y+scrollY;d.el.style.transform=`translateY(${y-d.y0}px)`;
  for(;;){const n=d.el.nextElementSibling,p=d.el.previousElementSibling,off=y-d.y0;
@@ -126,12 +132,12 @@ function autoscroll(){const d=arr0;if(!d)return;const a=90,b=innerHeight-150,v=d
 document.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-asa]');if(!h||arr0||e.button)return;e.preventDefault();h.setPointerCapture(e.pointerId);const el=h.closest('.it');arr0={el,id:e.pointerId,y:e.clientY,y0:e.clientY+scrollY};el.classList.add('va');navigator.vibrate?.(15);requestAnimationFrame(autoscroll)});
 document.addEventListener('pointermove',e=>{if(arr0?.id===e.pointerId){arr0.y=e.clientY;mover()}});
 for(const n of['pointerup','pointercancel'])document.addEventListener(n,e=>{if(arr0?.id!==e.pointerId)return;arr0=null;ordenar()});
-document.addEventListener('keydown',e=>{const h=e.target.closest?.('[data-asa]'),k={ArrowUp:-1,ArrowDown:1}[e.key];if(!h||!k||arr0)return;e.preventDefault();const x=h.closest('.it'),o=k<0?x.previousElementSibling:x.nextElementSibling;if(!o)return;k<0?o.before(x):o.after(x);const n=[...x.parentNode.children].indexOf(x);ordenar();document.querySelectorAll('[data-asa]')[n].focus()});
+document.addEventListener('keydown',e=>{const h=e.target.closest?.('[data-asa]'),k={ArrowUp:-1,ArrowDown:1}[e.key];if(!h||!k||arr0)return;e.preventDefault();const x=h.closest('.it'),o=k<0?x.previousElementSibling:x.nextElementSibling;if(!o)return;k<0?o.before(x):o.after(x);const n=[...document.querySelectorAll('.orden .it')].indexOf(x);ordenar();document.querySelectorAll('[data-asa]')[n].focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b)});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.c){const s=series(ej(t.dataset.e))[t.dataset.i];s[t.dataset.c]=t.value.replace(',','.');guardar()}else if(t.id==='rn'){rut().nombre=t.value.trim()||'Rutina';guardar()}});
 document.addEventListener('change',async e=>{const t=e.target;
  if(t.id==='selrut'){S.actual=t.value;guardar();pintar()}
- if(t.id==='arch'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(!Array.isArray(o.sesiones)||!Array.isArray(o.rutinas))throw 0;if(confirm(`La copia tiene ${o.sesiones.length} entrenamientos guardados y reemplaza todo lo que hay ahora. ¿Seguir?`)){S=limpiar(o);guardar();pintar();avisar('Copia restaurada.')}}catch{avisar('Ese archivo no es una copia válida.')}t.value=''}});
+ if(t.id==='arch'&&t.files[0]){try{const o=JSON.parse(await t.files[0].text());if(!Array.isArray(o.sesiones)||!Array.isArray(o.rutinas))throw 0;if(confirm(`La copia tiene ${o.sesiones.length} entrenamientos guardados y reemplaza todo lo que hay ahora. ¿Seguir?`)){S=limpiar(o);S.rutinas.forEach(calPrimero);guardar();pintar();avisar('Copia restaurada.')}}catch{avisar('Ese archivo no es una copia válida.')}t.value=''}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='fej')return;const n=$('f-n').value.trim();if(!n)return;const a=ent($('f-a').value,1,100,8),x={id:uid(),nombre:n,grupo:'Sin animación',gr:$('f-g').value,series:ent($('f-s').value,1,10,3),rmin:a,rmax:Math.max(a,ent($('f-b').value,1,100,12)),desc:ent($('f-d').value,0,600,60)};S.propios.push(x);rut().items.push(x.id);guardar();pintar();avisar(n+' agregado.')});
 pintar();
 // ---- uso sin conexión y actualizaciones ----

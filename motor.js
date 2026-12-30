@@ -67,6 +67,19 @@ inclinado(t,m){const q=t*(m.corto||1),up=m.cola?24*q:0,asi=[0,66],cad=[0+up*.3,6
  escalador(t,m){const S=[104,116],y=74+(m.cola?44:0)-(m.cae?30:0),cad=[S[0]-Math.sqrt(113*113-(S[1]-y)**2),y],le=Math.atan2(S[0]-cad[0],S[1]-y)*180/Math.PI,X=cad[0]-Math.sqrt(163*163-(y-24)**2),a0=Math.atan2(24-y,X-cad[0]),pi=t=>{const a=a0+(-.36-a0)*t,x=84*Math.cos(a),dy=Math.max(84*Math.sin(a),13-y),z=Math.sqrt(Math.max(0,84*84-x*x-dy*dy)),b=a0+(-2.9-a0)*t-.6*Math.sin(Math.PI*t),K=[cad[0]+x,y+dy,13+z],w=[K[0]+80*Math.cos(b),Math.max(24,K[1]+80*Math.sin(b))];return{R:K,pie:[...w,13+z*.5],punta:[w[0]+4,w[1]-20,14+z*.5]}};
   return{cad,le,cur:m.cae?-26:0,hl:74,inten:.8,A:pi(t),B:pi(1-t),man:[106,9,27],codo:[-1,0,.2],guia:[[-150,38,0],[112,122,0]]}},
  vacio(t,m){return{cad:[0,18],le:-90+(m.arquea?14*t:0),cur:m.arquea?-46*t:0,hl:-90,vacio:m.infla?-1.1*t:m.arquea?.3*t:-.3+1.35*t,inten:t,pie:[96,9,17],rod:[0,1,0],man:[-12,9,50],codo:[0,-.1,1],guia:[[-88,m.infla?46:32,0],[-10,m.infla?46:32,0]]}},
+ flexiones(t,m){const q=t*(m.corto||1),Sy=112-68*q,A=[-166,24],g=Math.asin((Sy-24)/276),S=[A[0]+276*Math.cos(g),Sy],cad=[A[0]+163*Math.cos(g),24+163*Math.sin(g)-(m.cae?26:0)],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
+  return{cad,le,cur:m.cae?-24:0,hl:76,pie:[...A,13],punta:[-162,4,14],rod:[0,-1,0],man:[98,9,m.abre?54:38],codo:m.abre?[.1,.1,1]:[-1,.15,.55],guia:m.corto?[[70,44,40],[150,44,40]]:[[A[0],A[1]+14,0],[S[0],Sy+18,0]]}},
+ jacks(t,m){const z=13+42*t,h=10*Math.sin(Math.PI*t),an=(8+(m.corto?82:160)*t)*Math.PI/180,y=9+Math.sqrt(163.5*163.5-(z-13)**2)+h-(m.mete?20*t:0);
+  return{cad:[0,y],le:2,pie:[0,9+h,z],abre:5+9*t,rod:m.mete?[1,0,-1.4]:[.6,0,1],man:[8,y+113-103*Math.cos(an),27+103*Math.sin(an)],codo:[.3,.2,1],guia:m.corto?[[0,390,-60],[0,390,60]]:m.mete?[[20,10,z],[20,120,z]]:null}},
+ circulos(t,m,st){const a=(st===3?-1:1)*Math.PI*t,r=m.grande?46:24,S=[Math.sin(.05)*113,285],su=m.encoge?15:0,pt=a=>[S[0]+6+r*Math.sin(a),S[1]+su+r*Math.cos(a),27+Math.sqrt(103*103-r*r)];
+  return{cad:[0,172.5],le:3,su,inten:.8,pie:[0,9,20],man:pt(a),codo:[-1,-.3,0],guia:m.encoge?[[0,286,-70],[0,286,70]]:Array.from({length:21},(_,i)=>pt(i*Math.PI/10))}},
+ sentpeso(t,m){const cad=[-44*t,172-82*t],le=4+(m.cur?44:34)*t,b=(le+(m.cur?16*t:0))*Math.PI/180,S=[cad[0]+Math.sin(b)*(m.cur?107:113),cad[1]+Math.cos(b)*(m.cur?107:113)];
+  return{cad,le,cur:(m.cur||0)*t,pie:[0,9,24],abre:12,rod:m.mete?[1,0,-.5]:[1,0,.4],man:[S[0]+102,S[1]-4,20],codo:[0,-1,.2],guia:m.mete?[[28,10,24],[28,125,24]]:m.cur?[[cad[0]-20,cad[1]+15,0],[cad[0]+62,cad[1]+130,0]]:[[-80,90,24],[70,90,24]]}},
+ rodillas(t,m){const le=m.atras?-17:3,cad=[0,172.5],al=k=>{const q=Math.max(0,k)*(m.baja?.5:1),K=ptl(cad,94*q,84);return{R:[...K,13],pie:[K[0]-10*q,K[1]-79.5,13]}},S=[Math.sin(le*Math.PI/180)*113,cad[1]+Math.cos(le*Math.PI/180)*113],br=(k,z)=>[S[0]+12+34*k,S[1]-74+34*Math.max(0,k),30*z];
+  return{cad,le,inten:.8,A:al(1-2*t),B:al(2*t-1),manA:br(2*t-1,1),manB:br(1-2*t,-1),codo:[-1,-.4,.1],guia:m.atras?[[0,172,0],[0,325,0]]:[[-20,172,0],[105,172,0]]}},
+ zancada(t,m){const c=m.corto,x=(c?66:118)*t,cad=[(c?56:70)*t,172.5-(c?74:79)*t],le=3+(m.pecho?44:6)*t,s=Math.sin(Math.PI*t);
+  return{cad,le,A:{pie:[x,9+15*s,14],rod:[1,.1,0]},B:{pie:[0,9+23*t,14],punta:[25-10*t,5-t,16],rod:[1,-.4,0]},man:[cad[0]+12,cad[1]+14,32],codo:[-.6,0,1],
+   guia:c?[[x+29,4,14],[x+29,125,14]]:m.pecho?[[cad[0]-22,cad[1],0],[cad[0]-22,cad[1]+150,0]]:[[cad[0]-20,88,14],[x+45,88,14]]}},
  plancha(t,m){const d=m.dy?m.dy*Math.min(1,.55+.45*t):Math.sin(t*3.14)*1.2,cad=[0,50+d],S=[112,67],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
   return{cad,le,cur:0,hl:m.cuello?128:84,pie:[-160,28,14],punta:[-156,5,15],rod:[0,-1,0],E:[110,12,26],man:[160,11,18],guia:m.cuello?[[60,75,0],[175,88,0]]:[[-150,45,0],[112,82,0]]}}
 };

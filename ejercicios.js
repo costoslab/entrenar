@@ -353,15 +353,81 @@ const EJERCICIOS=[{
  modos:[{n:'Técnica correcta',d:'La panza se hunde y la espalda y la cadera no se mueven.'},
  {n:'Error: empujar la panza afuera',d:'Es lo contrario. Soltá el aire antes de meter el ombligo.',infla:1},
  {n:'Error: arquear la espalda',d:'Parece que se hunde, pero trabaja la espalda. Dejala apoyada.',arquea:1}]
+},{
+ id:'cal-jacks',nombre:'Jumping jacks',grupo:'Calentamiento general',series:2,rmin:30,rmax:30,seg:true,desc:20,cal:true,sp:true,tipo:'fig',pose:'jacks',centro:[0,200,.94],piso:[-55,60,75],mus:{delt:.8,gemelo:.8,cuad:.5},
+ musculos:'Sube las pulsaciones y calienta hombros, piernas y gemelos.',
+ armado:'De pie, pies juntos y brazos al costado. Si no querés saltar, abrí una pierna por vez mientras subís los brazos: calienta igual.',
+ molestia:'Hacelo sin salto o cambialo por elevación de rodillas caminando. Si el dolor sigue, pará y consultá.',zona:'la rodilla, el tobillo o el hombro',
+ vistas:[['Frente',-90,.05],['3/4',-50,.1],['Lado',0,.05]],giro:[-90,0],fases:[.08,.42,.08,.42],
+ pasos:[['Pies juntos','Brazos al costado y abdomen firme.',0],['Abrí piernas y brazos','Todo a la vez, con un salto corto.',.5],['Manos arriba','Caé suave, con las rodillas flojas.',1],['Volvé al centro','Ritmo parejo, sin cortar la respiración.',.4]],
+ modos:[{n:'Técnica correcta',d:'Saltos cortos, caída suave y brazos hasta arriba.'},
+ {n:'Error: brazos a medias',d:'Calientan menos los hombros. Llevá las manos arriba de la cabeza.',corto:1},
+ {n:'Error: rodillas hacia adentro',d:'Al caer, apuntalas hacia la punta de los pies.',mete:1}]
+},{
+ id:'cal-circulos',nombre:'Círculos de brazos',grupo:'Calentamiento: hombros',series:2,rmin:20,rmax:20,desc:20,cal:true,sp:true,tipo:'fig',pose:'circulos',centro:[4,175,1.02],piso:[-60,70,80],mus:{delt:1,trapecio:.4},
+ musculos:'Hombros y omóplatos. Viene bien antes de los press.',
+ armado:'De pie, brazos abiertos a la altura de los hombros. Hacé 10 círculos hacia adelante y 10 hacia atrás.',
+ molestia:'Hacé círculos más chicos o con los brazos un poco más bajos. Si el dolor sigue, pará y consultá.',
+ vistas:[['3/4',-40,.1],['Lado',0,.05],['Frente',-90,.05]],giro:[-90,20],fases:[0,.7,0,.7],
+ pasos:[['Brazos abiertos','A la altura de los hombros, cuello largo.',0],['Dibujá un círculo','Chico y parejo.',.5],['Agrandalo de a poco','Sin que duela ni haga ruido.',1],['Cambiá el sentido','La segunda mitad, hacia atrás.',.5]],
+ modos:[{n:'Técnica correcta',d:'Círculos parejos, hombros bajos y tronco quieto.'},
+ {n:'Error: encoger los hombros',d:'Se carga el cuello. Bajalos antes de empezar.',encoge:1},
+ {n:'Error: revolear los brazos',d:'Círculos enormes y rápidos con el hombro frío. Empezá chico y lento.',grande:1,fases:[0,.25,0,.25]}]
+},{
+ id:'cal-sentadilla',nombre:'Sentadilla sin peso',grupo:'Calentamiento: piernas',series:2,rmin:15,rmax:15,desc:20,cal:true,sp:true,tipo:'fig',pose:'sentpeso',centro:[14,175,1.06],piso:[-85,110,65],mus:{cuad:1,gluteo:.8},
+ musculos:'Cuádriceps y glúteos. Prepara cadera, rodillas y tobillos.',
+ armado:'Pies al ancho de los hombros, puntas apenas hacia afuera y brazos estirados al frente para el equilibrio.',
+ molestia:'Bajá menos, o sentate y parate de un banco. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',-38,.12],['Lado',0,.05],['Frente',-90,.08]],giro:[-90,30],fases:[.2,1.2,.2,1],
+ pasos:[['Parate firme','Brazos al frente y abdomen firme.',0],['Bajá la cadera','Hacia atrás y abajo, como para sentarte.',.55],['Hasta donde llegues cómodo','Talones apoyados y espalda recta.',1],['Subí parejo','Empujá con toda la planta. Exhalá.',.45]],
+ modos:[{n:'Técnica correcta',d:'Talones apoyados, pecho arriba y rodillas hacia la punta de los pies.'},
+ {n:'Error: rodillas hacia adentro',d:'Se ve mejor de frente. Empujalas hacia afuera.',mete:1},
+ {n:'Error: redondear la espalda',d:'Bajá menos y sacá pecho.',cur:50}]
+},{
+ id:'cal-rodillas',nombre:'Elevación de rodillas',grupo:'Calentamiento general',series:2,rmin:30,rmax:30,seg:true,desc:20,cal:true,sp:true,tipo:'fig',pose:'rodillas',mini:0,centro:[14,180,1.04],piso:[-55,85,60],mus:{cuad:.8,abdomen:.7,gemelo:.5},
+ musculos:'Sube las pulsaciones y calienta la cadera, los muslos y el abdomen.',
+ armado:'De pie, llevá una rodilla hasta la cadera y después la otra, moviendo los brazos al revés que las piernas. Empezá marchando y después, si querés, al trote.',
+ molestia:'Hacelo marchando, sin saltar, y subí menos. Si el dolor sigue, pará y consultá.',zona:'la cadera o la rodilla',
+ vistas:[['3/4',-35,.1],['Lado',0,.05],['Frente',-90,.05]],giro:[-90,40],fases:[.1,.75,.1,.75],
+ pasos:[['Una rodilla arriba','Hasta la altura de la cadera.',0],['Apoyá suave','Con la parte de adelante del pie.',.5],['La otra rodilla','Brazo contrario adelante.',1],['Seguí alternando','Tronco derecho y respiración pareja.',.8]],
+ modos:[{n:'Técnica correcta',d:'Tronco derecho y rodillas a la altura de la cadera.'},
+ {n:'Error: tirarse hacia atrás',d:'Compensás con la espalda. Subí menos la rodilla y quedate derecho.',atras:1},
+ {n:'Error: rodillas bajas',d:'La cadera casi no se mueve. Más lento y más alto.',baja:1}]
+},{
+ id:'cal-zancadas',nombre:'Zancadas dinámicas',grupo:'Calentamiento: piernas',series:2,rmin:10,rmax:10,desc:20,lado:' por pierna',cal:true,sp:true,tipo:'fig',pose:'zancada',centro:[45,170,1.04],piso:[-45,170,60],mus:{cuad:1,gluteo:.8},
+ musculos:'Cuádriceps y glúteos. También estira la parte de adelante de la cadera.',
+ armado:'De pie, manos en la cintura. Paso largo hacia adelante, bajás y volvés empujando. Alterná las piernas. No lleva peso.',
+ molestia:'Hacé el paso hacia atrás en lugar de hacia adelante y bajá menos. Si el dolor sigue, pará y consultá.',zona:'la rodilla',
+ vistas:[['3/4',-38,.15],['Lado',0,.05],['Frente',-85,.1]],giro:[-90,40],fases:[.2,1,.15,.9],
+ pasos:[['Parate derecho','Pies al ancho de la cadera.',0],['Paso largo adelante','Apoyá primero el talón.',.55],['Bajá derecho','La rodilla de atrás cerca del piso, sin golpearla.',1],['Volvé y cambiá','Empujá con la de adelante.',.45]],
+ modos:[{n:'Técnica correcta',d:'Paso largo, pecho arriba y bajada controlada.'},
+ {n:'Error: paso corto',d:'La rodilla se va muy adelante. Alargá el paso.',corto:1},
+ {n:'Error: inclinar el tronco',d:'Perdés equilibrio y cargás la espalda. Pecho arriba.',pecho:1}]
 }];
+// Flexiones: van en Pecho y, en versión suave, en Calentamiento.
+EJERCICIOS.push({
+ id:'flexiones',sp:true,nombre:'Flexiones de brazos',grupo:'Pecho y tríceps',series:3,rmin:6,rmax:15,desc:90,rir:2,suma:'la dificultad: bajá en 4 segundos o apoyá los pies en un banco',tipo:'fig',pose:'flexiones',centro:[-10,72,1.08],piso:[-185,165,70],mus:{pecto:1,triceps:.8,delt:.6,abdomen:.4},
+ musculos:'Pectoral, tríceps y deltoides anterior. El abdomen trabaja para sostener la línea.',
+ armado:'Manos en el piso, un poco más abiertas que los hombros, y cuerpo en línea recta. Si no te salen 6 limpias, apoyá las manos en un banco: cuanto más alto, más fácil. También podés apoyar las rodillas.',
+ molestia:'Acercá los codos al cuerpo, bajá menos o apoyá las manos en un banco. Si el dolor sigue, pará y consultá.',zona:'el hombro o la muñeca',
+ vistas:[['3/4',28,.22],['Lado',0,.05],['Arriba',0,1]],giro:[-35,50],fases:[.4,1.6,.25,1],
+ pasos:[['Armá la línea','Abdomen y glúteos firmes, manos debajo del pecho.',0],['Bajá en bloque','Los codos van en diagonal hacia atrás. Inhalá.',.55],['Pecho cerca del piso','Sin apoyarte ni hundir la cadera.',1],['Empujá el piso','Subí todo junto hasta estirar los brazos. Exhalá.',.45]],
+ modos:[{n:'Técnica correcta',d:'Cuerpo en línea recta y codos en diagonal.'},
+ {n:'Error: hundir la cadera',d:'Carga la espalda baja. Apretá glúteos y abdomen, o pasá al banco.',cae:1},
+ {n:'Error: abrir los codos',d:'Se ve mejor desde arriba. Carga el hombro: llevalos en diagonal hacia atrás.',abre:1},
+ {n:'Error: bajar poco',d:'Mejor pocas completas. Si no llegás, apoyá las manos en un banco.',corto:.45}]
+});
+EJERCICIOS.push({...EJERCICIOS.at(-1),id:'cal-flexiones',nombre:'Flexiones suaves',grupo:'Calentamiento: pecho y brazos',cal:true,series:1,rmin:8,rmax:10,rir:null,desc:20,armado:'Para calentar, hacelas fáciles: manos apoyadas en un banco o en la pared. Tenés que terminar sin cansarte.'});
+// Escaladores para calentar: el mismo ejercicio, más corto y lento, con registro propio.
+EJERCICIOS.push({...EJERCICIOS.find(e=>e.id==='escaladores'),id:'cal-escaladores',nombre:'Escaladores suaves',grupo:'Calentamiento general',cal:true,series:1,rmin:20,rmax:20,desc:20,fases:[.15,.9,.15,.9]});
 // Grupos de la pantalla Ejercicios. Un ejercicio que no figure acá aparece en "Otros".
 const GRUPOS=[
  ['piernas','Piernas',['sentadilla-goblet','sentadilla-bulgara','estocadas','aductores-cajones','banco-romano','peso-muerto-rumano','camilla-isquios','gemelos']],
- ['pecho','Pecho',['press-plano-barra','press-inclinado','fondos']],
+ ['pecho','Pecho',['press-plano-barra','press-inclinado','flexiones','fondos']],
  ['espalda','Espalda',['remo-polea','serrucho','jalon-pecho']],
  ['hombros','Hombros',['press-hombros','vuelos-laterales','face-pull']],
  ['brazos','Brazos',['biceps','triceps-polea']],
  ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral','piernas-obstaculo','vacio-abdominal']],
  ['cardio','Cardio',['cinta-inclinada','escaladores']],
- ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros']],
+ ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros','cal-jacks','cal-rodillas','cal-circulos','cal-sentadilla','cal-zancadas','cal-flexiones','cal-escaladores']],
  ['otros','Otros',[]]];
