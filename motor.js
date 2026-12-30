@@ -29,6 +29,12 @@ crunch(t,m){const q=t*(m.corto||1),cu=m.cuello?14*q:m.sube?22*q:28*q,le=-90+cu*.
   return{cad:[0,18],le,cur:cu,hl:-90+cu*1.5+(m.sube?52*q:0)+(m.cuello?62*q:0),pie:[96,9,17],rod:[0,1,0],manL:m.cuello?[134+14*q,8+16*q,25]:[140,4,27],codo:[-.2,.25,1],guia:m.cuello?[[-172,30,0],[-60,30,0]]:m.sube?[[-128,40,0],[20,40,0]]:[[0,5,24],[-62,5,24]]}},
  inverso(t,m){const q=t,solo=m.solo,cad=solo?[0,18]:[-8*q,18+24*q],a0=m.bajo?28:m.envion?38:86,mu=(a0+((solo?122:134)-a0)*q)*Math.PI/180,k=[cad[0]+84*Math.cos(mu),cad[1]+84*Math.sin(mu)],b0=m.bajo?20:m.envion?25:0,ca=(b0+((solo?28:52)-b0)*q)*Math.PI/180,le=Math.atan2(-113-cad[0],18-cad[1])*180/Math.PI,ar=m.bajo?1-q:0;
   return{cad,le:le+6*ar,cur:-24*ar,hl:-90,pie:[k[0]+80*Math.cos(ca),k[1]+80*Math.sin(ca),12],R:[...k,13],pt:null,man:[-14,9,46],codo:[0,-.1,1],guia:solo||!m.bajo&&!m.envion?[[-60,18,24],[40,18,24]]:[[-100,6,30],[10,6,30]]}},
+ obstaculo(t,m){const R=Math.PI/180,Sy=285.5,H=172.5,al=t=>(m.bajo?12:28)*Math.sqrt(Math.sin(Math.PI*Math.max(0,Math.min(1,t))))*R,fi=t=>(34-46*t)*R,w=m.gira?38*Math.sin(Math.PI*t):0;
+  // acostado de costado: el largo del cuerpo va en x; las piernas pasan de adelante hacia atrás en arco
+  const G=(a,W)=>([x,y,z])=>{const g=W*Math.max(0,Math.min(1,(y-150)/90))*R,X=x*Math.cos(g)-z*Math.sin(g)*(z>0?1:.25),Z=z*Math.cos(g)+x*Math.sin(g)*.2,d=H-y,b=17+19*(y-9)/(Sy-9)-Math.max(0,y-Sy)*.28;return d>0?[H-d*Math.cos(a)+Z*Math.sin(a)*.6,b+Z*Math.cos(a)+d*Math.sin(a),X]:[y,b+Z,X]};
+  const pie=u=>[163*Math.sin(fi(u)),H-163*Math.cos(fi(u))],T=pie(t);
+  return{cad:[0,H],le:0,hl:0,inten:.35+.65*Math.sin(Math.PI*t),pie:[...T,8],rod:[1,0,0],manA:[-12,Sy+38,24],codo:[.15,.2,1],EB:[52,Sy-6,-27],manB:[103,Sy-14,-28],giro:G(al(t),w),
+   guia:Array.from({length:15},(_,i)=>G(al(i/14),0)([...pie(i/14),0]))}},
  lateral(t,m){const w=m.gira?34*t:0,dy=m.cae?-26:-30*(1-t),le0=m.lejos?46:0,Sy=172.5+113;
   // la figura parada se acuesta de costado: su altura pasa a ser el largo
   return{cad:[0,172.5],le:0,hl:0,pie:[0,9,8],manA:[12,182,31],codo:[-.3,0,1],EB:[0,Sy+le0,82-(m.lejos?20:0)],manB:[50,Sy+le0+4,-82+(m.lejos?20:0)],
@@ -340,7 +346,7 @@ function dibFig(t){
  const seg=(A,B,w,col,k=0)=>put(med(A,B)+k,bor(A,B,w,col)),pol=(ps,col)=>`<path d="${path(casco(ps),1)}" fill="${col}" stroke="${INK}" stroke-width="3"/>`;
  const caja=(x0,x1,y0,y1,z0,z1)=>[x0,x1].flatMap(x=>[y0,y1].flatMap(y=>[z0,z1].map(z=>P([x,y,z]))));
  const ik=(A,B,u,v,hac)=>{const w=B.map((x,i)=>x-A[i]),D=Math.max(8,Math.min(u+v-.2,Math.hypot(...w))),n=nrm(w),k=(u*u-v*v+D*D)/(2*D),r=Math.sqrt(Math.max(0,u*u-k*k)),j=hac.reduce((o,x,i)=>o+x*n[i],0),pe=nrm(hac.map((x,i)=>x-n[i]*j));return A.map((x,i)=>x+n[i]*k+pe[i]*r)};
- const p=POSES[E0.pose](t,m),mu=E0.mus||{},op=(.3+.7*t*(m.corto||1))*(mode?.65:1),V=k=>op*(mu[k]||0);
+ const p=POSES[E0.pose](t,m),mu=E0.mus||{},op=(.3+.7*(p.inten??t*(m.corto||1)))*(mode?.65:1),V=k=>op*(mu[k]||0);
  // músculo pintado sobre un hueso (A abajo, B arriba): lado 1 adelante, -1 atrás; se oculta si queda del otro lado
  const raya=(A,B,i,j,l,d,w,k)=>{if(!mu[k])return'';const n=nrm([(B[1]-A[1])*l,(A[0]-B[0])*l,0]);if((-n[0]*s)*cp+n[1]*sp<-.45)return'';return tra(add(mix(A,B,i),n,d),add(mix(A,B,j),n,d),w,RO,V(k))};
  const cu=p.cur||0,le=u=>(p.le-cu*.45+cu*1.5*Math.max(0,Math.min(1,u/120)))*R;
@@ -368,6 +374,8 @@ function dibFig(t){
   pared(){K(-34,-25,0,395,-95,95,'#c98a12')},
   serrucho(){for(const x of[-85,118]){T([x,4,-46],[x,4,0],8);T([x,4,-23],[x,40,-23],9)}K(-110,138,38,49,-45,-1)},
   gato(){fd+=pol(caja(-150,105,0,2,-42,42),VI)},flexor(){fd+=pol(caja(-150,-10,0,2,-40,40),VI)},
+  obstaculo(){fd+=pol(caja(-14,358,0,3,-48,112),VI);const x=35,z=27,di=(a,b)=>pol([a,b].flatMap(y=>Array.from({length:14},(_,i)=>P([x+12*Math.cos(i*Math.PI/7),y,z+12*Math.sin(i*Math.PI/7)]))),INK);
+   put(P([x,18,z])[2],di(3,13)+tra([x,12,z],[x,30,z],7,INK)+tra([x,13,z],[x,29,z],3,'#fff')+di(29,39)+`<path d="${path(Array.from({length:14},(_,i)=>P([x+12*Math.cos(i*Math.PI/7),39,z+12*Math.sin(i*Math.PI/7)])),1)}" stroke="#fff" stroke-width="1.5" opacity=".6"/>`)},
   lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
  gir=!!p.giro;// piernas

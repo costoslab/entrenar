@@ -193,6 +193,18 @@ const EJERCICIOS=[{
  {n:'Error: mover solo las piernas',d:'Si la cola no se despega, trabaja sobre todo la cadera. Enrollá la pelvis.',solo:1},
  {n:'Error: bajar de más y arquear',d:'La espalda baja se despega del piso. Frená con los muslos en vertical.',bajo:1}]
 },{
+ id:'piernas-obstaculo',sp:true,nombre:'Piernas sobre obstáculo, de costado',grupo:'Abdomen: oblicuos',series:2,rmin:8,rmax:12,desc:45,rir:2,lado:' por lado',suma:'la dificultad: usá un obstáculo un poco más alto',tipo:'fig',pose:'obstaculo',mini:.5,centro:[172,62,.94],piso:[-24,366,118],mus:{oblicuo:1,abdomen:.7},
+ musculos:'Oblicuos y recto abdominal. También trabajan bastante los flexores de la cadera y el costado del glúteo.',
+ armado:'Acostado de costado, piernas juntas y estiradas. El brazo de abajo va estirado hacia adelante, apoyado en el piso, y la mano de arriba detrás de la cabeza. Poné una mancuerna parada a la altura de las pantorrillas. Una repetición es ida y vuelta.',
+ seguridad:'Empezá con un obstáculo bajo y blando, como una toalla enrollada. Pasá a la mancuerna cuando no lo toques nunca, así no te golpeás los tobillos.',
+ molestia:'Doblá un poco las rodillas y usá un obstáculo más bajo. Si el dolor sigue, pará y consultá.',zona:'la espalda baja o la cadera',
+ vistas:[['3/4',-28,.32],['Frente',0,.1],['Arriba',0,1]],giro:[-45,45],fases:[.4,1.3,.4,1.3],
+ pasos:[['Piernas adelante del obstáculo','Juntas y estiradas, con el abdomen firme.',0],['Levantá las dos juntas','Pasalas por arriba, sin separarlas. Exhalá.',.5],['Bajá del otro lado','Tocá apenas el piso, sin descansar el peso.',1],['Volvé por arriba','El mismo arco, a la misma velocidad. Inhalá al bajar.',.6]],
+ modos:[{n:'Técnica correcta',d:'Piernas juntas en arco y tronco quieto, de costado.'},
+ {n:'Error: rodar el tronco',d:'Si el pecho se abre hacia el techo, los oblicuos trabajan menos. Dejá un hombro arriba del otro.',gira:1},
+ {n:'Error: levantar poco',d:'Las piernas chocan el obstáculo. Bajá la altura del obstáculo antes que perder el arco.',bajo:1},
+ {n:'Error: revolear las piernas',d:'Con envión trabaja la inercia. Frená la bajada de cada lado.',fases:[.03,.4,.03,.4]}]
+},{
  id:'plancha-lateral',sp:true,nombre:'Plancha lateral',grupo:'Abdomen: oblicuos',series:2,rmin:15,rmax:30,desc:45,seg:true,lado:' por lado',suma:'la dificultad: levantá la pierna de arriba',tipo:'fig',pose:'lateral',centro:[172,72,1.02],piso:[-20,364,66],mus:{oblicuo:1,delt:.3},
  musculos:'Oblicuos y zona media. Ayudan el glúteo medio y el hombro de apoyo.',
  armado:'De costado, apoyado en un antebrazo, con el codo justo debajo del hombro y los pies uno sobre el otro. Una serie son los dos lados: anotá los segundos del lado que menos aguantó.',
@@ -314,6 +326,6 @@ const GRUPOS=[
  ['espalda','Espalda',['remo-polea','serrucho','jalon-pecho']],
  ['hombros','Hombros',['press-hombros','vuelos-laterales','face-pull']],
  ['brazos','Brazos',['biceps','triceps-polea']],
- ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral']],
+ ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral','piernas-obstaculo']],
  ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros']],
  ['otros','Otros',[]]];
