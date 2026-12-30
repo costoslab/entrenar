@@ -113,6 +113,18 @@ const EJERCICIOS=[{
  {n:'Error: alejar las mancuernas',d:'Multiplica la carga en la espalda baja. Tienen que rozar las piernas.',lejos:1},
  {n:'Error: hacerlo sentadilla',d:'Las rodillas se doblan de más. Mandá la cadera hacia atrás, no hacia abajo.',sentado:1}]
 },{
+ id:'banco-romano',nombre:'Extensión de cadera en banco romano',grupo:'Piernas: isquiotibiales y glúteos',series:3,rmin:10,rmax:15,desc:90,rir:2,suma:'el peso: abrazá un disco contra el pecho',tipo:'fig',pose:'romano',centro:[0,145,1.08],piso:[-150,125,60],mus:{isquio:1,gluteo:1,lumbar:.6},
+ musculos:'Isquiotibiales y glúteo mayor. La espalda baja trabaja para sostener la posición. Son los mismos que en el peso muerto rumano, pero sin peso en las manos.',
+ armado:'También se llama banco de hiperextensiones o de lumbares, a 45 grados. Regulá la almohadilla para que quede justo debajo del pliegue de la cadera: si queda más arriba, no te deja doblarte. Talones trabados, rodillas casi estiradas y brazos cruzados sobre el pecho.',
+ seguridad:'Empezá sin peso y dejá vacía la casilla de kilos. Subí y bajá lento. Si te mareás al tener la cabeza abajo, bajá menos o pará.',
+ molestia:'Bajá menos y no pases de la línea recta arriba. Si el dolor sigue o baja por la pierna, pará y consultá.',zona:'la espalda baja',
+ vistas:[['3/4',35,.12],['Lado',0,.05],['Atrás',70,.1]],giro:[-60,85],fases:[.4,1.4,.8,2.2],
+ pasos:[['Cuerpo en línea','De la cabeza a los talones, con el abdomen firme.',1],['Bajá doblando la cadera','La espalda sigue recta. Inhalá.',.45],['Sentí el estiramiento','Atrás del muslo. Bajá solo hasta donde la espalda siga recta.',0],['Subí apretando los glúteos','Empujá la cadera contra la almohadilla y frená en la línea. Exhalá.',.6]],
+ modos:[{n:'Técnica correcta',d:'Se dobla la cadera, no la espalda, y arriba frenás en línea recta.'},
+ {n:'Error: pasarse arriba',d:'Arquearte carga la espalda baja y no suma nada. Frená en la línea.',pasa:1},
+ {n:'Error: redondear la espalda',d:'Trabaja la espalda en lugar de los glúteos. Sacá pecho y bajá menos.',redonda:62},
+ {n:'Error: subir con envión',d:'Dos segundos para bajar y una subida pareja, sin rebotar abajo.',fases:[.05,.45,.05,.5]}]
+},{
  id:'jalon-pecho',nombre:'Jalón al pecho',grupo:'Espalda',series:3,rmin:8,rmax:12,desc:90,rir:2,tipo:'fig',pose:'jalon',centro:[42,178,1.06],piso:[-55,150,60],cab:40,mus:{dorsal:1,trapecio:.6,biceps:.6},
  musculos:'Dorsal ancho. Ayudan el trapecio medio e inferior, los romboides y el bíceps.',
  armado:'Ajustá el rodillo para que te trabe los muslos. Agarrá la barra un poco más ancho que los hombros, con las palmas hacia adelante, y sentate con los brazos estirados.',
@@ -297,7 +309,7 @@ const EJERCICIOS=[{
 }];
 // Grupos de la pantalla Ejercicios. Un ejercicio que no figure acá aparece en "Otros".
 const GRUPOS=[
- ['piernas','Piernas',['sentadilla-goblet','sentadilla-bulgara','estocadas','aductores-cajones','peso-muerto-rumano','camilla-isquios','gemelos']],
+ ['piernas','Piernas',['sentadilla-goblet','sentadilla-bulgara','estocadas','aductores-cajones','banco-romano','peso-muerto-rumano','camilla-isquios','gemelos']],
  ['pecho','Pecho',['press-plano-barra','press-inclinado','fondos']],
  ['espalda','Espalda',['remo-polea','serrucho','jalon-pecho']],
  ['hombros','Hombros',['press-hombros','vuelos-laterales','face-pull']],
