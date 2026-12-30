@@ -69,6 +69,11 @@ inclinado(t,m){const q=t*(m.corto||1),up=m.cola?24*q:0,asi=[0,66],cad=[0+up*.3,6
  vacio(t,m){return{cad:[0,18],le:-90+(m.arquea?14*t:0),cur:m.arquea?-46*t:0,hl:-90,vacio:m.infla?-1.1*t:m.arquea?.3*t:-.3+1.35*t,inten:t,pie:[96,9,17],rod:[0,1,0],man:[-12,9,50],codo:[0,-.1,1],guia:[[-88,m.infla?46:32,0],[-10,m.infla?46:32,0]]}},
  flexiones(t,m){const q=t*(m.corto||1),Sy=112-68*q,A=[-166,24],g=Math.asin((Sy-24)/276),S=[A[0]+276*Math.cos(g),Sy],cad=[A[0]+163*Math.cos(g),24+163*Math.sin(g)-(m.cae?26:0)],le=Math.atan2(S[0]-cad[0],S[1]-cad[1])*180/Math.PI;
   return{cad,le,cur:m.cae?-24:0,hl:76,pie:[...A,13],punta:[-162,4,14],rod:[0,-1,0],man:[98,9,m.abre?54:38],codo:m.abre?[.1,.1,1]:[-1,.15,.55],guia:m.corto?[[70,44,40],[150,44,40]]:[[A[0],A[1]+14,0],[S[0],Sy+18,0]]}},
+ soga(t,m,st){const k=.5-Math.sin(Math.asin(1-2*t)/3),a=(st===3?-1:1)*Math.PI*k,h=(m.alto?52:15)*Math.max(0,Math.cos(a))**.7,w=m.abre?92:50,H=[14,m.abre?205:184+h],r=H[1]-3;
+  // la soga gira por atrás, arriba y adelante; pasa bajo los pies en el punto más alto del salto
+  return{cad:[0,169+h],le:4,inten:.8,pie:[0,9+h,11],rod:[1,0,.1],man:[...H,w],codo:[-1,-.2,.5],
+   cuerda:Array.from({length:25},(_,i)=>{const f=i*Math.PI/24,q=r*Math.sin(f)**.55;return[H[0]-q*Math.sin(a),H[1]-q*Math.cos(a),(w+6)*Math.cos(f)]}),
+   guia:m.alto?[[-30,62,0],[45,62,0]]:m.abre?[[0,172,-95],[0,172,95]]:null}},
  jacks(t,m){const z=13+42*t,h=10*Math.sin(Math.PI*t),an=(8+(m.corto?82:160)*t)*Math.PI/180,y=9+Math.sqrt(163.5*163.5-(z-13)**2)+h-(m.mete?20*t:0);
   return{cad:[0,y],le:2,pie:[0,9+h,z],abre:5+9*t,rod:m.mete?[1,0,-1.4]:[.6,0,1],man:[8,y+113-103*Math.cos(an),27+103*Math.sin(an)],codo:[.3,.2,1],guia:m.corto?[[0,390,-60],[0,390,60]]:m.mete?[[20,10,z],[20,120,z]]:null}},
  circulos(t,m,st){const a=(st===3?-1:1)*Math.PI*t,r=m.grande?46:24,S=[Math.sin(.05)*113,285],su=m.encoge?15:0,pt=a=>[S[0]+6+r*Math.sin(a),S[1]+su+r*Math.cos(a),27+Math.sqrt(103*103-r*r)];
@@ -399,6 +404,7 @@ function dibFig(t,st){
    fd+=pol([-108,-108,102,102].flatMap((x,i)=>q(x,i%2?13:0)),INK)+tra([-104,y(-104)+1,0],[96,y(96)+1,0],3,'#7a6f5c');
    for(const z of[-37,37]){const A=[98,30,z],B=[104,228,z],C=[44,206,z],D=[103,206,z];put(med(A,B)+z*c*.1,tra(A,B,8,BR));put(med(C,D),bor(C,D,6,BR))}put(P([106,232,0])[2]-4,pol(caja(100,110,222,250,-37,37),VI))},
   escalador(){fd+=pol(caja(-176,140,0,3,-38,38),VI)},vacio(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},
+  soga(){const q=p.cuerda;for(let i=0;i<q.length-1;i++)put(med(q[i],q[i+1]),tra(q[i],q[i+1],4,VI));for(const z of[1,-1]){const h=[...p.man.slice(0,2),p.man[2]*z];put(P(h)[2]+16,tra(h,[h[0],h[1],h[2]+15*z],7,INK))}},
   lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
  gir=!!p.giro;// piernas

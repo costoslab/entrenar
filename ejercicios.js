@@ -364,6 +364,17 @@ const EJERCICIOS=[{
  {n:'Error: brazos a medias',d:'Calientan menos los hombros. Llevá las manos arriba de la cabeza.',corto:1},
  {n:'Error: rodillas hacia adentro',d:'Al caer, apuntalas hacia la punta de los pies.',mete:1}]
 },{
+ id:'cal-soga',nombre:'Saltar la soga',grupo:'Calentamiento general',series:2,rmin:30,rmax:30,seg:true,desc:20,cal:true,sp:true,tipo:'fig',pose:'soga',mini:.75,centro:[0,190,.98],piso:[-70,75,70],mus:{gemelo:1,cuad:.5,delt:.4},
+ musculos:'Sube las pulsaciones y calienta gemelos, tobillos y hombros.',
+ armado:'Medida de la soga: si la pisás con un pie en el medio, los mangos llegan a las axilas. Codos cerca del cuerpo y manos a la altura de la cintura. Si te enganchás seguido, hacé el mismo salto sin soga.',
+ seguridad:'Usá zapatillas con amortiguación y un piso que no sea de cemento, si podés. Las primeras veces, 2 vueltas de 15 a 20 segundos: los gemelos y el tendón de Aquiles tardan en acostumbrarse.',
+ molestia:'Cambialo por elevación de rodillas marchando, que no tiene impacto. Si el dolor sigue, pará y consultá.',zona:'la rodilla, el tobillo o el talón',
+ vistas:[['3/4',-45,.1],['Lado',0,.05],['Frente',-90,.05]],giro:[-90,10],fases:[0,.42,0,.42],
+ pasos:[['Saltito bajo','Apenas lo justo para que pase la soga.',.04],['Girá con las muñecas','Los brazos casi no se mueven.',.5],['Caé suave','Con la punta del pie y las rodillas flojas.',1],['Mantené el ritmo','Respirá parejo y mirá al frente.',.6]],
+ modos:[{n:'Técnica correcta',d:'Saltos bajos, codos cerca del cuerpo y giro de muñecas.'},
+ {n:'Error: saltar muy alto',d:'Te cansás antes y castigás las rodillas. Con 2 o 3 centímetros alcanza.',alto:1},
+ {n:'Error: abrir los brazos',d:'La soga se acorta y te enganchás. Acercá los codos al cuerpo.',abre:1}]
+},{
  id:'cal-circulos',nombre:'Círculos de brazos',grupo:'Calentamiento: hombros',series:2,rmin:20,rmax:20,desc:20,cal:true,sp:true,tipo:'fig',pose:'circulos',centro:[4,175,1.02],piso:[-60,70,80],mus:{delt:1,trapecio:.4},
  musculos:'Hombros y omóplatos. Viene bien antes de los press.',
  armado:'De pie, brazos abiertos a la altura de los hombros. Hacé 10 círculos hacia adelante y 10 hacia atrás.',
@@ -429,5 +440,5 @@ const GRUPOS=[
  ['brazos','Brazos',['biceps','triceps-polea']],
  ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral','piernas-obstaculo','vacio-abdominal']],
  ['cardio','Cardio',['cinta-inclinada','escaladores']],
- ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros','cal-jacks','cal-rodillas','cal-circulos','cal-sentadilla','cal-zancadas','cal-flexiones','cal-escaladores']],
+ ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros','cal-jacks','cal-soga','cal-rodillas','cal-circulos','cal-sentadilla','cal-zancadas','cal-flexiones','cal-escaladores']],
  ['otros','Otros',[]]];
