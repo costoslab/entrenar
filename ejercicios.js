@@ -431,6 +431,74 @@ EJERCICIOS.push({
 EJERCICIOS.push({...EJERCICIOS.at(-1),id:'cal-flexiones',nombre:'Flexiones suaves',grupo:'Calentamiento: pecho y brazos',cal:true,series:1,rmin:8,rmax:10,rir:null,desc:20,armado:'Para calentar, hacelas fáciles: manos apoyadas en un banco o en la pared. Tenés que terminar sin cansarte.'});
 // Escaladores para calentar: el mismo ejercicio, más corto y lento, con registro propio.
 EJERCICIOS.push({...EJERCICIOS.find(e=>e.id==='escaladores'),id:'cal-escaladores',nombre:'Escaladores suaves',grupo:'Calentamiento general',cal:true,series:1,rmin:20,rmax:20,desc:20,fases:[.15,.9,.15,.9]});
+// Preparación para fútbol 5
+EJERCICIOS.push({
+ id:'fut-pelota',nombre:'Apretar la pelota',grupo:'Aductores',series:5,rmin:10,rmax:10,seg:true,desc:30,suma:'la fuerza con la que apretás, sin que duela',sp:true,tipo:'fig',pose:'pelota',centro:[-20,58,1.15],piso:[-180,140,60],mus:{aductor:1},
+ musculos:'Aductores, la parte de adentro del muslo.',
+ armado:'Boca arriba, rodillas dobladas y pies apoyados. Poné una pelota de fútbol o un almohadón entre las rodillas.',
+ seguridad:'Sirve también como prueba: si apretar te duele más de 3 en una escala de 10, ese día no trotes ni juegues.',
+ molestia:'Apretá más suave o poné algo más blando. Si el dolor sigue, pará y consultá.',zona:'la ingle',
+ vistas:[['3/4',32,.3],['Lado',0,.08],['Arriba',0,1]],giro:[-30,60],fases:[.6,.8,2.4,.8],
+ pasos:[['Pelota entre las rodillas','Espalda baja apoyada y abdomen firme.',0],['Apretá de a poco','Subí la fuerza en 2 segundos.',.5],['Sostené 10 segundos','Respirando normal.',1],['Aflojá despacio','Sin que se caiga la pelota.',.3]],
+ modos:[{n:'Técnica correcta',d:'Presión pareja con las dos piernas y la espalda apoyada.'},
+ {n:'Error: arquear la espalda',d:'Estás ayudándote con otra zona. Apretá menos y apoyá la espalda.',arquea:1},
+ {n:'Error: apretar de golpe',d:'El tirón irrita la ingle. Subí la fuerza de a poco.',fases:[.2,.12,.5,.12]}]
+},{
+ id:'fut-copenhague',nombre:'Plancha Copenhague',grupo:'Aductores',series:2,rmin:10,rmax:20,seg:true,desc:60,lado:' por lado',suma:'la dificultad: apoyá el tobillo en lugar de la rodilla',sp:true,tipo:'fig',pose:'copen',centro:[172,72,1.02],piso:[-40,364,66],mus:{aductor:1,oblicuo:.7},
+ musculos:'Aductores de la pierna de arriba y oblicuos. Es de los ejercicios más estudiados para prevenir lesiones de ingle en futbolistas.',
+ armado:'De costado, antebrazo en el piso debajo del hombro. La pierna de arriba va sobre un banco, apoyada desde la rodilla; la de abajo queda debajo del banco.',
+ seguridad:'Es exigente. Empezala recién en la semana 3, cuando apretar la pelota no te moleste. No la hagas el día antes de jugar.',
+ molestia:'Volvé a apretar la pelota una semana más. Si el dolor sigue, pará y consultá.',zona:'la ingle o el hombro',
+ vistas:[['Frente',0,.08],['3/4',-28,.22],['Arriba',0,1]],giro:[-45,45],fases:[.5,1.1,2.2,1.1],
+ pasos:[['Rodilla sobre el banco','Toda la rodilla apoyada, no el borde.',0],['Levantá la cadera','Empujá el banco hacia abajo con la pierna de arriba.',.6],['Sostené en línea','Hombro, cadera y rodilla alineados. Respirá.',1],['Bajá controlado','Apoyá la cadera y cambiá de lado.',.3]],
+ modos:[{n:'Técnica correcta',d:'Cadera arriba y cuerpo en línea recta.'},
+ {n:'Error: dejar caer la cadera',d:'El aductor deja de sostener. Subila o cortá la serie.',cae:1},
+ {n:'Error: girar el pecho al piso',d:'Un hombro va justo arriba del otro.',gira:1}]
+},{
+ id:'fut-trote',nombre:'Trote y caminata',grupo:'Resistencia',min:true,series:1,rmin:24,rmax:24,desc:0,suma:'el tiempo de trote de cada vuelta, no la velocidad',sp:true,tipo:'fig',pose:'trote',mini:.15,centro:[0,175,1.05],piso:[-95,90,55],mus:{gemelo:.9,cuad:.7,gluteo:.6,isquio:.6},
+ musculos:'Corazón y pulmones, muslos y gemelos.',
+ armado:'Semanas 1 y 2: 1 minuto de trote y 2 caminando, 8 veces. Semanas 3 y 4: 2 de trote y 1 caminando, 8 veces. Mejor en césped o tierra que en cemento. El trote es suave: tenés que poder hablar.',
+ seguridad:'Si sentís dolor en el pecho, mareo o una falta de aire que no es normal, pará y consultá. Hacete el control médico antes de pasar a los piques.',
+ molestia:'Acortá el paso o volvé a caminar. Si el dolor sigue, pará y consultá.',zona:'la ingle, la rodilla o el talón',
+ vistas:[['3/4',-35,.1],['Lado',0,.05],['Frente',-85,.05]],giro:[-90,40],fases:[0,.42,0,.42],
+ pasos:[['Arrancá caminando','Dos o tres minutos para entrar en calor.',.1],['Trote corto','El pie cae debajo del cuerpo.',.4],['Brazos sueltos','Codos doblados, hombros flojos.',.8],['Caminá para recuperar','Sin frenar de golpe.',.5]],
+ modos:[{n:'Técnica correcta',d:'Pasos cortos, tronco apenas inclinado y ritmo parejo.'},
+ {n:'Error: pasos muy largos',d:'Frenás en cada apoyo y castigás la rodilla. Pasos más cortos y seguidos.',largo:1},
+ {n:'Error: tirarse hacia atrás',d:'Carga la espalda y los talones. Inclinate apenas hacia adelante.',atras:1}]
+},{
+ id:'fut-laterales',nombre:'Desplazamientos laterales',grupo:'Agilidad',series:4,rmin:20,rmax:30,seg:true,desc:45,suma:'la velocidad, de a poco',sp:true,tipo:'fig',pose:'laterales',mini:0,centro:[8,165,1.02],piso:[-70,75,125],mus:{gluteo:1,aductor:.9,cuad:.7},
+ musculos:'Glúteos, aductores y cuádriceps. Prepara la ingle para moverte de costado, que es lo que más la exige en el fútbol 5.',
+ armado:'Marcá dos puntos a 4 o 5 metros. Andá y volvé de costado, siempre mirando al frente.',
+ seguridad:'Las dos primeras semanas, al 50 %. Que el piso no patine.',
+ molestia:'Hacé pasos más cortos y lentos. Si el dolor sigue, pará y consultá.',zona:'la ingle',
+ vistas:[['Frente',-90,.08],['3/4',-50,.14],['Arriba',-90,.9]],giro:[-90,-30],fases:[.1,1,.1,1],
+ pasos:[['Posición baja','Rodillas flexionadas, peso en la parte de adelante del pie.',0],['Paso al costado','Separás una pierna y la otra la sigue.',.3],['Sin juntar los pies','Siempre queda espacio entre ellos.',.6],['Frená y volvé','Doblando las rodillas, sin quedarte duro.',1]],
+ modos:[{n:'Técnica correcta',d:'Cadera baja, pies que no se cruzan y pecho al frente.'},
+ {n:'Error: cruzar los pies',d:'Te podés tropezar y forzás la ingle. Pasos más cortos.',cruza:1},
+ {n:'Error: ir parado',d:'No podés frenar ni arrancar. Flexioná las rodillas.',parado:1}]
+},{
+ id:'fut-cambios',nombre:'Cambios de dirección',grupo:'Agilidad',series:3,rmin:6,rmax:10,desc:60,lado:' por lado',suma:'la velocidad de entrada, de a poco',sp:true,tipo:'fig',pose:'cambios',mini:0,centro:[4,160,1],piso:[-70,75,130],mus:{cuad:1,gluteo:1,aductor:.9},
+ musculos:'Cuádriceps, glúteos y aductores: los que frenan y vuelven a arrancar.',
+ armado:'Desde la semana 3. Trotá 5 metros, frená apoyando el pie de afuera y salí hacia el otro lado. Empezá al 60 %.',
+ seguridad:'Primero en calor. Suela que agarre, pero que no se trabe. No lo hagas cansado, al final de todo.',
+ molestia:'Bajá la velocidad y el ángulo del giro. Si el dolor sigue, pará y consultá.',zona:'la ingle o la rodilla',
+ vistas:[['Frente',-90,.08],['3/4',-50,.14],['Arriba',-90,.9]],giro:[-90,-30],fases:[.35,.7,.35,.7],
+ pasos:[['Frená con el pie de afuera','Rodilla flexionada y apuntando a la punta del pie.',0],['Bajá la cadera','Cargá el peso sobre esa pierna.',.15],['Empujá hacia el otro lado','Con toda la planta.',.5],['Repetí del otro lado','Mismo control en las dos piernas.',1]],
+ modos:[{n:'Técnica correcta',d:'Cadera baja, rodilla alineada con el pie y pecho al frente.'},
+ {n:'Error: rodilla hacia adentro',d:'Es el gesto que más lesiona la rodilla. Bajá la velocidad hasta que no pase.',mete:1},
+ {n:'Error: frenar con las piernas duras',d:'El golpe va a la rodilla y a la ingle. Flexioná para frenar.',dura:1}]
+},{
+ id:'fut-piques',nombre:'Piques progresivos',grupo:'Velocidad',series:3,rmin:4,rmax:6,desc:90,suma:'la velocidad, de a poco',sp:true,tipo:'fig',pose:'pique',mini:.1,centro:[6,172,1.02],piso:[-100,100,55],mus:{isquio:1,gluteo:.9,cuad:.8,gemelo:.9},
+ musculos:'Isquiotibiales, glúteos, cuádriceps y gemelos.',
+ armado:'Desde la semana 5. Piques de 15 a 20 metros: los primeros 5 metros suaves, después acelerás y al final frenás de a poco. Volvé caminando. Empezá al 70 %.',
+ seguridad:'Nunca en frío ni a fondo de entrada: ahí se desgarran los isquiotibiales. Hacelo con el control médico hecho.',
+ molestia:'Cortá la sesión y volvé al trote una semana más. Si el dolor sigue, consultá.',zona:'la ingle o atrás del muslo',
+ vistas:[['3/4',-35,.1],['Lado',0,.05],['Frente',-85,.05]],giro:[-90,40],fases:[0,.27,0,.27],
+ pasos:[['Salí suave','Pasos cortos y tronco inclinado.',.1],['Acelerá de a poco','Empujá el piso hacia atrás.',.4],['Movés fuerte los brazos','Codos doblados, sin apretar los puños.',.8],['Frená en varios pasos','Nunca de golpe.',.5]],
+ modos:[{n:'Técnica correcta',d:'Tronco apenas inclinado, rodillas al frente y brazos activos.'},
+ {n:'Error: correr tirado atrás',d:'Perdés fuerza y cargás la espalda. Inclinate desde los tobillos.',atras:1},
+ {n:'Error: doblarse por la cintura',d:'Carga los isquiotibiales estirados. Pecho arriba.',dobla:1}]
+});
 // Grupos de la pantalla Ejercicios. Un ejercicio que no figure acá aparece en "Otros".
 const GRUPOS=[
  ['piernas','Piernas',['sentadilla-goblet','sentadilla-bulgara','estocadas','aductores-cajones','banco-romano','peso-muerto-rumano','camilla-isquios','gemelos']],
@@ -441,4 +509,5 @@ const GRUPOS=[
  ['abdomen','Abdomen',['crunch','encogimiento-inverso','plancha','plancha-lateral','piernas-obstaculo','vacio-abdominal']],
  ['cardio','Cardio',['cinta-inclinada','escaladores']],
  ['calentamiento','Calentamiento',['mov-gato','mov-cadera','mov-hombros','cal-jacks','cal-soga','cal-rodillas','cal-circulos','cal-sentadilla','cal-zancadas','cal-flexiones','cal-escaladores']],
+ ['futbol','Fútbol',['fut-trote','fut-laterales','fut-cambios','fut-piques','fut-pelota','fut-copenhague']],
  ['otros','Otros',[]]];

@@ -74,6 +74,21 @@ inclinado(t,m){const q=t*(m.corto||1),up=m.cola?24*q:0,asi=[0,66],cad=[0+up*.3,6
   return{cad:[0,169+h],le:4,inten:.8,pie:[0,9+h,11],rod:[1,0,.1],man:[...H,w],codo:[-1,-.2,.5],
    cuerda:Array.from({length:25},(_,i)=>{const f=i*Math.PI/24,q=r*Math.sin(f)**.55;return[H[0]-q*Math.sin(a),H[1]-q*Math.cos(a),(w+6)*Math.cos(f)]}),
    guia:m.alto?[[-30,62,0],[45,62,0]]:m.abre?[[0,172,-95],[0,172,95]]:null}},
+ pelota(t,m){return{cad:[0,18],le:-90+(m.arquea?14*t:0),cur:m.arquea?-46*t:0,hl:-90,inten:t,pie:[92,9,22],rod:[0,1,.34-.1*t],man:[-12,9,50],codo:[0,-.1,1],bola:18-2.5*t,guia:m.arquea?[[-88,34,0],[-10,34,0]]:null}},
+ copen(t,m){const Sy=285.5,w=m.gira?34*t:0,dy=m.cae?-30:-30*(1-t),q=m.cae?.35:t;
+  // de costado, la pierna de arriba apoyada en el banco y la de abajo colgando por debajo
+  return{cad:[0,172.5],le:0,hl:0,inten:t,A:{pie:[0,9,8]},B:{pie:[-6,12,42-12*q],rod:[1,0,.1]},manA:[12,182,31],codo:[-.3,0,1],EB:[0,Sy,82],manB:[50,Sy+4,-82],
+   giro:([x,y,z])=>{const k=Math.max(0,Math.min(1,(y-70)/(Sy-70))),g=w*Math.max(0,Math.min(1,(y-90)/150))*Math.PI/180,X=x*Math.cos(g)-z*Math.sin(g)*(z>0?1:.25),Z=z*Math.cos(g)+x*Math.sin(g)*.4;return[y,Z+56+32*(y-9)/(Sy-9)+dy*Math.sin(Math.PI*k),X]},
+   guia:[[20,58,26],[Sy,88,26]]}},
+ trote(t,m,st){const v=st===3,pq=m.pique,a0=pq?46:30,a1=pq?-66:-44,ab=m.largo?26:0,x0=a0+ab,h=pq?56:38,sw=u=>{const x=a1+(x0-a1)*u;return[x-14*Math.sin(Math.PI*u),9+h*Math.sin(Math.PI*u)**.8+(1-u)*6]},ap=u=>{const x=x0+(a1-x0)*u;return[x,9+10*Math.max(0,u-.6)]},f=v?[sw(1-t),ap(1-t)]:[ap(t),sw(t)],hy=(pq?160:166)-(m.largo?9:0)+5*Math.sin(Math.PI*t),
+   le=m.atras?-12:m.dobla?34:pq?17:7,S=[Math.sin(le*Math.PI/180)*113,hy+Math.cos(le*Math.PI/180)*113],k=(1-2*t)*(pq?1.25:.9),br=k=>[S[0]+10+36*k,S[1]-68+32*Math.max(0,k)-4*Math.max(0,-k),28];
+  return{cad:[0,hy],le,hl:le*.3,inten:.8,A:{pie:[...f[0],12],rod:[1,.15,0]},B:{pie:[...f[1],12],rod:[1,.15,0]},manA:br(-k),manB:br(k).map((q,i)=>i===2?-q:q),codo:[-1,-.35,.1],
+   guia:m.largo?[[4,8,40],[4,120,40]]:m.atras||m.dobla?[[0,hy,0],[0,hy+150,0]]:null}},
+ pique(t,m,st){return POSES.trote(t,{...m,pique:1},st)},
+ laterales(t,m){const dz=-44+88*t,s=Math.abs(Math.sin(2*Math.PI*t)),u=m.parado,w=m.cruza?30-38*s:27+15*s,L=11*Math.max(0,Math.sin(4*Math.PI*t)),cad=[u?0:-20,u?171:145],le=u?2:25,S=[cad[0]+Math.sin(le*Math.PI/180)*113,cad[1]+Math.cos(le*Math.PI/180)*113];
+  return{cad,le,hl:6,inten:.8,A:{pie:[m.cruza?14*s:0,9+L,w],rod:[1,0,.3]},B:{pie:[m.cruza?-14*s:0,9+11*Math.max(0,-Math.sin(4*Math.PI*t)),w],rod:[1,0,.3]},abre:6,man:[S[0]+38,S[1]-52,30],codo:[-.4,-1,.7],giro:([x,y,z])=>[x,y,z+dz],guia:u?[[0,300,-70],[0,300,70]]:null}},
+ cambios(t,m){const d=m.dura?26:38,dz=-d+2*d*t,c=Math.sin(Math.PI*t),u=m.dura,cad=[u?-4:-22,(u?147:128)+(u?6:16)*c],le=u?3:27-6*c,S=[cad[0]+Math.sin(le*Math.PI/180)*113,cad[1]+Math.cos(le*Math.PI/180)*113],r=m.mete?[1,0,-.75]:[1,0,.45];
+  return{cad,le,hl:6,inten:.8,A:{pie:[0,9,62-dz],rod:r},B:{pie:[0,9,62+dz],rod:r},abre:8,man:[S[0]+36,S[1]-56,30],codo:[-.4,-1,.7],giro:([x,y,z])=>[x,y,z+dz],guia:m.mete?[[34,10,62],[34,115,62]]:null}},
  jacks(t,m){const z=13+42*t,h=10*Math.sin(Math.PI*t),an=(8+(m.corto?82:160)*t)*Math.PI/180,y=9+Math.sqrt(163.5*163.5-(z-13)**2)+h-(m.mete?20*t:0);
   return{cad:[0,y],le:2,pie:[0,9+h,z],abre:5+9*t,rod:m.mete?[1,0,-1.4]:[.6,0,1],man:[8,y+113-103*Math.cos(an),27+103*Math.sin(an)],codo:[.3,.2,1],guia:m.corto?[[0,390,-60],[0,390,60]]:m.mete?[[20,10,z],[20,120,z]]:null}},
  circulos(t,m,st){const a=(st===3?-1:1)*Math.PI*t,r=m.grande?46:24,S=[Math.sin(.05)*113,285],su=m.encoge?15:0,pt=a=>[S[0]+6+r*Math.sin(a),S[1]+su+r*Math.cos(a),27+Math.sqrt(103*103-r*r)];
@@ -405,6 +420,8 @@ function dibFig(t,st){
    for(const z of[-37,37]){const A=[98,30,z],B=[104,228,z],C=[44,206,z],D=[103,206,z];put(med(A,B)+z*c*.1,tra(A,B,8,BR));put(med(C,D),bor(C,D,6,BR))}put(P([106,232,0])[2]-4,pol(caja(100,110,222,250,-37,37),VI))},
   escalador(){fd+=pol(caja(-176,140,0,3,-38,38),VI)},vacio(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},
   soga(){const q=p.cuerda;for(let i=0;i<q.length-1;i++)put(med(q[i],q[i+1]),tra(q[i],q[i+1],4,VI));for(const z of[1,-1]){const h=[...p.man.slice(0,2),p.man[2]*z];put(P(h)[2]+16,tra(h,[h[0],h[1],h[2]+15*z],7,INK))}},
+  pelota(){fd+=pol(caja(-172,132,0,2,-46,46),VI);const q=P([60,74,0]),r=p.bola;put(q[2]+2,`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="${f(r)}" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M${f(q[0]-r*.8)} ${f(q[1]-r*.3)}Q${f(q[0])} ${f(q[1]+r*.35)} ${f(q[0]+r*.8)} ${f(q[1]-r*.3)}" stroke="${VI}" stroke-width="3"/>`)},
+  copen(){fd+=pol(caja(150,358,0,3,-40,60),VI);for(const x of[-22,84])for(const z of[-22,22])put(P([x,20,z])[2]-(z<0?30:-6),tra([x,3,z],[x,44,z],7,BR));put(P([30,46,0])[2]-1,pol(caja(-34,98,42,52,-25,25),VI))},
   lateral(){fd+=pol(caja(-14,358,0,3,-40,60),VI)},crunch(){fd+=pol(caja(-172,132,0,2,-42,42),VI)},inverso(){fd+=pol(caja(-172,60,0,2,-46,46),VI)},
   plancha(){fd+=pol(caja(-178,186,0,3,-38,38),VI)}}[E0.pose]||(()=>{}))();
  gir=!!p.giro;// piernas

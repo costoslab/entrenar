@@ -7,14 +7,21 @@ const ent=(x,a,b,d)=>{const n=Math.round(num(x)??d);return Math.min(b,Math.max(a
 const arr=x=>Array.isArray(x)?x:[];
 // Plan de 4 días. "pares" son los ejercicios que se hacen alternados, una serie de cada uno.
 const CALOR=['mov-gato','mov-cadera','mov-hombros'],ABD=['crunch','plancha-lateral','encogimiento-inverso','plancha'];
+// Rutina aparte: no entra en la vuelta automática de las de pesas.
+const FUTBOL=()=>({id:'futbol',nombre:'Fútbol',aparte:true,items:['cal-rodillas','mov-cadera','fut-pelota','fut-trote','fut-laterales'],pares:[],
+ nota:`Semanas 1 y 2: trote 1 min y caminata 2 min, 8 veces. Sin partido.
+Semanas 3 y 4: trote 2 min y caminata 1 min, 8 veces. Sumar Cambios de dirección al 60 % y cambiar Apretar la pelota por Plancha Copenhague.
+Semanas 5 y 6: sumar Piques progresivos al 70-80 %. Jugar 20 a 30 min.
+Semanas 7 y 8: piques casi a fondo y partido completo, con cambios.
+Si la ingle duele más de 3 sobre 10, volver a la etapa anterior.`});
 const PLAN=()=>[
  {id:'d13',nombre:'Días 1 y 3',items:[...CALOR,'crunch','plancha-lateral','press-plano-barra','sentadilla-goblet','press-inclinado','aductores-cajones','triceps-polea','gemelos','vuelos-laterales'],pares:[['crunch','plancha-lateral'],['press-plano-barra','sentadilla-goblet'],['press-inclinado','aductores-cajones'],['triceps-polea','gemelos']]},
- {id:'d24',nombre:'Días 2 y 4',items:[...CALOR,'encogimiento-inverso','plancha','banco-romano','jalon-pecho','remo-polea','camilla-isquios','face-pull','biceps'],pares:[['encogimiento-inverso','plancha'],['banco-romano','jalon-pecho'],['remo-polea','camilla-isquios'],['face-pull','biceps']]}];
+ {id:'d24',nombre:'Días 2 y 4',items:[...CALOR,'encogimiento-inverso','plancha','banco-romano','jalon-pecho','remo-polea','camilla-isquios','face-pull','biceps'],pares:[['encogimiento-inverso','plancha'],['banco-romano','jalon-pecho'],['remo-polea','camilla-isquios'],['face-pull','biceps']]},FUTBOL()];
 // ---- datos (quedan solo en este teléfono) ----
 function limpiar(o){
  o=o&&typeof o==='object'?o:{};
  const propios=arr(o.propios).map(e=>({id:String(e.id),nombre:String(e.nombre),grupo:'Sin animación',gr:String(e.gr||'otros'),series:ent(e.series,1,10,3),rmin:ent(e.rmin,1,100,8),rmax:ent(e.rmax,1,100,12),desc:ent(e.desc,0,600,60)}));
- let rutinas=arr(o.rutinas).map(r=>({id:String(r.id),nombre:String(r.nombre),nota:String(r.nota??'').slice(0,1000),items:arr(r.items).map(String),pares:arr(r.pares).filter(p=>Array.isArray(p)&&p.length===2).map(p=>p.map(String))}));
+ let rutinas=arr(o.rutinas).map(r=>({id:String(r.id),nombre:String(r.nombre),nota:String(r.nota??'').slice(0,1000),aparte:r.aparte===true,items:arr(r.items).map(String),pares:arr(r.pares).filter(p=>Array.isArray(p)&&p.length===2).map(p=>p.map(String))}));
  if(!rutinas.length)rutinas=PLAN();
  // Plan 2: suma los abdominales a las rutinas que ya estaban, sin tocar el resto.
  else if(o.plan===1)for(const[id,par]of[['d13',['crunch','plancha-lateral']],['d24',['encogimiento-inverso','plancha']]]){const r=rutinas.find(r=>r.id===id);if(r){r.items=[...r.items.filter(x=>!par.includes(x)),...par];r.pares.push(par)}}
@@ -22,12 +29,14 @@ function limpiar(o){
  if(o.plan<3)for(const r of rutinas)if(r.id==='d13'||r.id==='d24'){const q=r.items.filter(x=>!CALOR.includes(x));r.items=[...CALOR,...q.filter(x=>ABD.includes(x)),...q.filter(x=>!ABD.includes(x))]}
  // Plan 4: cambios en los días 1 y 3 (press inclinado, aductores y vuelos laterales).
  if(o.plan<4){const r=rutinas.find(r=>r.id==='d13'),C={'press-hombros':'press-inclinado','sentadilla-bulgara':'aductores-cajones'},f=x=>C[x]||x;if(r){r.items=[...new Set([...r.items.map(f),'vuelos-laterales'])];r.pares=r.pares.map(p=>p.map(f))}}
+ // Plan 6: agrega la rutina Fútbol, sin tocar las demás.
+ if(o.plan<6&&!rutinas.some(r=>r.id==='futbol'))rutinas.push(FUTBOL());
  // Plan 5: en los días 2 y 4, banco romano en el lugar del peso muerto rumano (y en su pareja).
  if(o.plan<5){const r=rutinas.find(r=>r.id==='d24'),f=x=>x==='peso-muerto-rumano'?'banco-romano':x;if(r){r.items=[...new Set(r.items.map(f))];r.pares=r.pares.map(p=>p.map(f))}}
  // Series elegidas por el usuario, por ejercicio
  const ser={};if(o.ser&&typeof o.ser==='object')for(const k in o.ser)ser[k]=ent(o.ser[k],1,10,3);
  const sesiones=arr(o.sesiones).map(s=>({id:String(s.id),fecha:Number(s.fecha)||0,rutina:String(s.rutina),items:arr(s.items).map(i=>({id:String(i.id),nombre:String(i.nombre),sets:arr(i.sets).map(t=>({kg:num(t.kg),reps:num(t.reps)||0}))}))}));
- return{v:1,plan:5,ser,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},copia:Number(o.copia)||0};
+ return{v:1,plan:6,ser,propios,rutinas,sesiones,actual:rutinas.some(r=>r.id===o.actual)?o.actual:rutinas[0].id,borr:o.borr&&typeof o.borr==='object'?o.borr:{},copia:Number(o.copia)||0};
 }
 let S;try{const g=localStorage.getItem(CL),o=JSON.parse(g);
  // Una sola vez: reemplaza los datos de prueba por el plan de 4 días y deja lo anterior guardado aparte.
@@ -71,6 +80,8 @@ const donde=id=>{const r=S.rutinas.filter(r=>r.items.includes(id)).map(r=>esc(r.
 function sumar(id){const e=ej(id);if(!e)return lista();return`<header><h1>Agregar a rutina</h1><p>${esc(e.nombre)}</p></header><section><p>Tocá los días en que hacés este ejercicio. Si lo tocás de nuevo, lo saca.</p><div class="lista">${S.rutinas.map(r=>{const y=r.items.includes(id);return`<button data-a="enrut" data-r="${esc(r.id)}" data-e="${esc(id)}" aria-pressed="${y}"><b>${esc(r.nombre)}</b>${y?'Agregado':'Tocá para agregar'}</button>`}).join('')}</div></section>
  <section class="fila"><button class="crece" data-a="nuevacon" data-e="${esc(id)}">Crear otra rutina</button><a class="btn crece pri" href="#grupo-${grupoDe(e)}">Listo</a></section>`}
 let abierto='';
+// La que toca: la siguiente a la última de pesas que guardaste.
+const sigue=()=>{const R=S.rutinas.filter(r=>!r.aparte);if(!R.length)return S.actual;const u=S.sesiones.findLast(s=>R.some(r=>r.nombre===s.rutina));return R[u?(R.findIndex(r=>r.nombre===u.rutina)+1)%R.length:0].id};
 const filas=(r,cal)=>r.items.map((id,i)=>{const e=ej(id),L=r.items.map(ej);return e&&!!e.cal===cal?`<div class="it" data-i="${i}"><button class="asa" data-asa aria-label="Mover ${esc(e.nombre)}. También con las flechas arriba y abajo"><i></i></button><span><b>${esc(e.nombre)}</b>${par(r,L,i)?`<button class="une" data-a="separa" data-i="${i}">Alterna con el de abajo. <u>Separar</u></button>`:par(r,L,i-1)?'<small>Alterna con el de arriba</small>':L[i+1]&&!e.cal&&!L[i+1].cal&&!par(r,L,i+1)?`<button class="une" data-a="combina" data-i="${i}"><u>Combinar con el de abajo</u></button>`:''}</span><button data-a="saca" data-i="${i}" aria-label="Sacar ${esc(e.nombre)}">Sacar</button></div>`:''}).join('');
 function rutina(){const r=rut();return`<header><h1>Editar rutina</h1></header><section><label>Nombre<input id="rn" maxlength="40" value="${esc(r.nombre)}"></label>${notas(r)}
  <h2 class="sep">Calentamiento</h2>${filas(r,true)?`<div class="orden">${filas(r,true)}</div>`:'<p class="mut">Esta rutina no tiene calentamiento.</p>'}${(L=>L.length?`<details class="gr" data-g="calentamiento" ${abierto==='calentamiento'?'open':''}><summary>Agregar calentamiento (${L.length})</summary><div class="lista">${L.map(e=>`<button data-a="suma" data-e="${esc(e.id)}"><b>${esc(e.nombre)}</b>${dosis(e)}</button>`).join('')}</div></details>`:'')(todos().filter(e=>e.cal&&!r.items.includes(e.id)))}
@@ -108,7 +119,7 @@ const A={
  terminar(){const r=rut(),L=r.items.map(ej).filter(Boolean),items=L.map(e=>({id:e.id,nombre:e.nombre,sets:series(e).filter(s=>s.ok).map(s=>({kg:num(s.kg),reps:num(s.reps)||0}))})).filter(i=>i.sets.length);
   if(!items.length)return avisar('Primero marcá al menos una serie.');
   const f=L.filter(e=>!e.cal).reduce((a,e)=>a+series(e).filter(s=>!s.ok).length,0);if(f&&!confirm(`Quedan ${f} series sin marcar y no se van a guardar. ¿Guardar el resto?`))return;
-  S.sesiones.push({id:uid(),fecha:Date.now(),rutina:r.nombre,items});L.forEach(e=>delete S.borr[e.id]);S.actual=S.rutinas[(S.rutinas.indexOf(r)+1)%S.rutinas.length].id;guardar();navigator.storage?.persist?.();location.hash='historial';avisar('Entrenamiento guardado.')},
+  S.sesiones.push({id:uid(),fecha:Date.now(),rutina:r.nombre,items});L.forEach(e=>delete S.borr[e.id]);S.actual=sigue();guardar();navigator.storage?.persist?.();location.hash='historial';avisar('Entrenamiento guardado.')},
  suma(b){abierto=b.closest('details')?.dataset.g||'';rut().items.push(b.dataset.e);calPrimero(rut());guardar();pintar()},saca(b){rut().items.splice(b.dataset.i,1);guardar();pintar()},
  enrut(b){const r=S.rutinas.find(r=>r.id===b.dataset.r),id=b.dataset.e;r.items=r.items.includes(id)?r.items.filter(x=>x!==id):[...r.items,id];calPrimero(r);guardar();pintar()},
  nuevacon(b){const n=prompt('Nombre de la rutina (por ejemplo, 3 días - B):','');if(!n?.trim())return;S.rutinas.push({id:uid(),nombre:n.trim().slice(0,40),items:[b.dataset.e],pares:[]});guardar();pintar()},
